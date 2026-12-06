@@ -136,7 +136,7 @@ public class CtmSheetSprite extends InterpolatedIcon {
                 int frameCount = animation == null ? 1 : Math.max(1, sheet.getHeight() / frameHeight);
                 List<int[][]> frames = new ArrayList<>(frameCount);
                 for (int frame = 0; frame < frameCount; frame++) {
-                    BufferedImage image = layout(frame * frameHeight);
+                    BufferedImage image = layoutFrame(sheet, frame);
                     int[][] data = { ((DataBufferInt) image.getRaster()
                         .getDataBuffer()).getData() };
                     ((AccessorTextureAtlasSprite) this).myctmlib$fixTransparentPixels(data);
@@ -200,25 +200,46 @@ public class CtmSheetSprite extends InterpolatedIcon {
         }
     }
 
-    private BufferedImage layout(int frameOffset) {
+    public ResourceLocation getSheetLocation() {
+        return sheetLocation;
+    }
+
+    public int getSourceFrameHeight(int imageWidth) {
+        if (imageWidth < columns || imageWidth % columns != 0) {
+            throw new IllegalArgumentException("Invalid connection sheet width: " + imageWidth);
+        }
+        return Math.multiplyExact(imageWidth / columns, rows);
+    }
+
+    public BufferedImage layoutFrame(BufferedImage source, int frame) {
+        int sourceFrameHeight = getSourceFrameHeight(source.getWidth());
+        int sourceUnit = source.getWidth() / columns;
+        int frameOffset = Math.multiplyExact(frame, sourceFrameHeight);
         int padding = (cellSize - unitSize) / 2;
         BufferedImage target = new BufferedImage(cellSize * columns, cellSize * rows, BufferedImage.TYPE_INT_ARGB);
         int targetWidth = target.getWidth();
         int[] pixels = ((DataBufferInt) target.getRaster()
             .getDataBuffer()).getData();
-        int sheetHeight = sheet.getHeight();
+        int[] scanline = sourceUnit == unitSize ? null : new int[sourceUnit];
         for (int unit = 0; unit < units.length; unit++) {
             int column = unit % columns;
             int row = unit / columns;
-            int sourceX = column * unitSize;
-            int sourceY = frameOffset + row * unitSize;
+            int sourceX = column * sourceUnit;
+            int sourceY = frameOffset + row * sourceUnit;
             int targetX = column * cellSize;
             int targetY = row * cellSize;
             for (int y = 0; y < cellSize; y++) {
                 // A sheet that is shorter than a whole frame keeps its last row instead of reading past the image.
-                int unitY = Math.min(sheetHeight - 1, sourceY + clamp(y - padding));
+                int unitY = Math.min(source.getHeight() - 1, sourceY + sourcePixel(clamp(y - padding), sourceUnit));
                 int offset = (targetY + y) * targetWidth + targetX;
-                sheet.getRGB(sourceX, unitY, unitSize, 1, pixels, offset + padding, targetWidth);
+                if (scanline == null) {
+                    source.getRGB(sourceX, unitY, unitSize, 1, pixels, offset + padding, targetWidth);
+                } else {
+                    source.getRGB(sourceX, unitY, sourceUnit, 1, scanline, 0, sourceUnit);
+                    for (int x = 0; x < unitSize; x++) {
+                        pixels[offset + padding + x] = scanline[sourcePixel(x, sourceUnit)];
+                    }
+                }
                 Arrays.fill(pixels, offset, offset + padding, pixels[offset + padding]);
                 Arrays.fill(
                     pixels,
@@ -228,6 +249,10 @@ public class CtmSheetSprite extends InterpolatedIcon {
             }
         }
         return target;
+    }
+
+    private int sourcePixel(int pixel, int sourceUnit) {
+        return sourceUnit == unitSize ? pixel : (int) (((2L * pixel + 1) * sourceUnit) / (2L * unitSize));
     }
 
     private int clamp(int offset) {
