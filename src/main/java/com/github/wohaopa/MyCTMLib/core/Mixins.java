@@ -71,7 +71,8 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.ProjectRedIllumination)),
 
-    ANGELICA(new MixinBuilder("Angelica connected texture priority mixin").addClientMixins("MixinCTMUtils")
+    ANGELICA(new MixinBuilder("Angelica connected texture priority mixin")
+        .addClientMixins("MixinCTMUtils", "MixinCtmResourceReload", "MixinTileOverrideIterator")
         .setPhase(Phase.EARLY)
         .addRequiredMod(Mods.Angelica));
 

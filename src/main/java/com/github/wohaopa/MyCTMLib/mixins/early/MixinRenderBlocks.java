@@ -124,21 +124,18 @@ public abstract class MixinRenderBlocks {
             return;
         }
 
-        IIcon faceIcon = icon;
         if (manager != null) {
+            AngelicaCtmBridge.dropQueuedFace();
             if (Textures.renderWorldBlock(renderer, blockAccess, block, x, y, z, icon, manager, direction)) {
-                AngelicaCtmBridge.dropQueuedFace();
                 return;
             }
-            faceIcon = AngelicaCtmBridge
-                .resolveIcon(icon, block, blockAccess, (int) x, (int) y, (int) z, direction.ordinal());
         }
 
         if (LayeredFaceRender.needsQuadrantSplit(renderer, direction, x, y, z)) {
             AngelicaCtmBridge.dropQueuedFace();
-            CtmFaceRenderer.renderMatchingSplitLayer(renderer, block, x, y, z, faceIcon, direction, original::call);
+            CtmFaceRenderer.renderMatchingSplitLayer(renderer, block, x, y, z, icon, direction, original::call);
             return;
         }
-        original.call(block, x, y, z, faceIcon);
+        original.call(block, x, y, z, icon);
     }
 }

@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
-import com.github.wohaopa.MyCTMLib.compat.angelica.AngelicaCtmBridge;
 import com.prupe.mcpatcher.ctm.CTMUtils;
 
 @Mixin(value = CTMUtils.class, remap = false)
@@ -18,7 +17,7 @@ public abstract class MixinCTMUtils {
     @Inject(method = "hasCandidates", at = @At("HEAD"), cancellable = true, require = 0)
     private static void myctmlib$yieldToOwnConnectionTexture(Block block, IIcon icon,
         CallbackInfoReturnable<Boolean> cir) {
-        if (!AngelicaCtmBridge.isYielding() && Textures.findConnectionManager(icon) != null) {
+        if (Textures.findConnectionManager(icon) != null) {
             cir.setReturnValue(false);
         }
     }
