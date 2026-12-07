@@ -80,6 +80,11 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.GalaxySpace)),
 
+    SG_CRAFT(
+        new MixinBuilder("SG Craft stargate base faces").addClientMixins("AccessorSGRenderTarget", "MixinSGBaseModel")
+            .setPhase(Phase.LATE)
+            .addRequiredMod(Mods.SGCraft)),
+
     PROJECT_RED_FABRICATION(
         new MixinBuilder("ProjectRedFabrication client models").addClientMixins("AccessorICComponentStore")
             .setPhase(Phase.LATE)

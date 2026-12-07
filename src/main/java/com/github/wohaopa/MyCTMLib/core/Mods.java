@@ -23,6 +23,7 @@ public enum Mods implements IMod, ITargetMod {
     Galacticraft("GalacticraftCore"),
     GalacticraftPlanets("GalacticraftMars"),
     GalaxySpace("GalaxySpace"),
+    SGCraft("SGCraft"),
     ProjectRedIntegration("ProjRed|Integration"),
     ProjectRedFabrication("ProjRed|Fabrication"),
     ProjectRedIllumination("ProjRed|Illumination"),
