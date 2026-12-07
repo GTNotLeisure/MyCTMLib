@@ -11,6 +11,7 @@ import com.github.wohaopa.MyCTMLib.mixins.late.AccessorGTMultiTextureRender;
 import com.github.wohaopa.MyCTMLib.mixins.late.AccessorGTSidedTextureRender;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
+import cpw.mods.fml.common.Optional;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.IBlockContainer;
 import gregtech.api.interfaces.IBlockWithTextures;
@@ -30,6 +31,7 @@ public class GTNHIntegrationHelper {
         return TessellatorManager.get();
     }
 
+    @Optional.Method(modid = "gregtech_nh")
     public static IIcon getIcon(IBlockAccess blockAccess, int x, int y, int z, ForgeDirection forgeDirection) {
         Block block = blockAccess.getBlock(x, y, z);
 

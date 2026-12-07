@@ -4,14 +4,14 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
 
-import com.github.wohaopa.MyCTMLib.client.render.item.SinglePassItemRenderer;
+import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
 import com.github.wohaopa.MyCTMLib.compat.forestry.BeeJsonModelItemRenderer;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
-public class BeekeeperUpgradeItemRenderer implements SinglePassItemRenderer {
+public class BeekeeperUpgradeItemRenderer implements ISinglePassItemRenderer {
 
     private final Item item;
     private final int metadata;

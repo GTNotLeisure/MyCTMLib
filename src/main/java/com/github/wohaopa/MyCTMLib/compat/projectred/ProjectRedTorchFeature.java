@@ -1,7 +1,6 @@
 package com.github.wohaopa.MyCTMLib.compat.projectred;
 
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,15 +18,19 @@ import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
 import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
 import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
 import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
+import com.github.wohaopa.MyCTMLib.core.Mods;
 import com.github.wohaopa.MyCTMLib.mixins.early.AccessorMinecraft;
 import com.github.wohaopa.MyCTMLib.mixins.early.AccessorTextureMap;
+import com.github.wohaopa.MyCTMLib.mixins.late.AccessorComponentStore;
+import com.github.wohaopa.MyCTMLib.mixins.late.AccessorICComponentStore;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import mrtjp.projectred.fabrication.ICComponentStore$;
+import mrtjp.projectred.integration.ComponentStore$;
 
-public final class ProjectRedTorchFeature {
+public class ProjectRedTorchFeature {
 
     public static final ProjectRedTorchFeature INSTANCE = new ProjectRedTorchFeature();
     private static final String SETTING = "enableProjectRedJsonModels";
@@ -51,7 +54,7 @@ public final class ProjectRedTorchFeature {
         if (event.map.getTextureType() != 0) return;
         enabled = false;
         onIcon = null;
-        ProjectRedTorchModelRenderer.reset();
+        if (Mods.ProjectRedIntegration.isModLoaded()) ProjectRedTorchModelRenderer.reset();
         if (((AccessorTextureMap) event.map).myctmlib$isSkippingFirstLoad()) return;
         if (!isProjectRedLoaded() || !isSettingEnabled()) return;
         enabled = true;
@@ -71,14 +74,16 @@ public final class ProjectRedTorchFeature {
             return;
         }
         onIcon = on;
-        applyIcons("mrtjp.projectred.integration.ComponentStore$", "redstoneTorchIcons_$eq", new IIcon[] { off, on });
-        applyIcon("mrtjp.projectred.fabrication.ICComponentStore$", "torchOffIcon_$eq", off);
-        applyIcon("mrtjp.projectred.fabrication.ICComponentStore$", "torchOnIcon_$eq", on);
-        loadLitTorchModel();
+        if (Mods.ProjectRedIntegration.isModLoaded()) {
+            IntegrationIcons.replace(off, on);
+            loadLitTorchModel();
+        }
+        if (Mods.ProjectRedFabrication.isModLoaded()) {
+            FabricationIcons.replace(off, on);
+        }
     }
 
     private static void loadLitTorchModel() {
-        if (!Loader.isModLoaded("ProjRed|Integration")) return;
         try {
             JsonModelResources resources = new JsonModelResources(
                 Minecraft.getMinecraft()
@@ -87,15 +92,15 @@ public final class ProjectRedTorchFeature {
             Geometry geometry = baked.orientations()[UNROTATED];
             if (geometry == null) throw new IllegalStateException("Missing redstone torch orientation");
             ProjectRedTorchModelRenderer.initialize(geometry);
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
+        } catch (RuntimeException | LinkageError exception) {
             ProjectRedTorchModelRenderer.reset();
             MyCTMLib.LOG.error("Cannot load the ProjectRed lit torch JSON model", exception);
         }
     }
 
     private static boolean isProjectRedLoaded() {
-        return Loader.isModLoaded("ProjRed|Integration") || Loader.isModLoaded("ProjRed|Fabrication")
-            || Loader.isModLoaded("ProjRed|Illumination");
+        return Mods.ProjectRedIntegration.isModLoaded() || Mods.ProjectRedFabrication.isModLoaded()
+            || Mods.ProjectRedIllumination.isModLoaded();
     }
 
     private static boolean isSettingEnabled() {
@@ -125,27 +130,20 @@ public final class ProjectRedTorchFeature {
         return false;
     }
 
-    private static void applyIcons(String className, String setterName, IIcon[] icons) {
-        try {
-            Class<?> type = Class.forName(className);
-            Object module = type.getField("MODULE$")
-                .get(null);
-            Method setter = type.getMethod(setterName, IIcon[].class);
-            setter.invoke(module, (Object) icons);
-        } catch (ClassNotFoundException | LinkageError ignored) {} catch (ReflectiveOperationException exception) {
-            MyCTMLib.LOG.error("Cannot replace ProjectRed torch icons in {}", className, exception);
+    private static class IntegrationIcons {
+
+        private static void replace(IIcon off, IIcon on) {
+            ((AccessorComponentStore) (Object) ComponentStore$.MODULE$)
+                .myctmlib$setRedstoneTorchIcons(new IIcon[] { off, on });
         }
     }
 
-    private static void applyIcon(String className, String setterName, IIcon icon) {
-        try {
-            Class<?> type = Class.forName(className);
-            Object module = type.getField("MODULE$")
-                .get(null);
-            Method setter = type.getMethod(setterName, IIcon.class);
-            setter.invoke(module, icon);
-        } catch (ClassNotFoundException | LinkageError ignored) {} catch (ReflectiveOperationException exception) {
-            MyCTMLib.LOG.error("Cannot replace ProjectRed torch icon in {}", className, exception);
+    private static class FabricationIcons {
+
+        private static void replace(IIcon off, IIcon on) {
+            AccessorICComponentStore store = (AccessorICComponentStore) (Object) ICComponentStore$.MODULE$;
+            store.myctmlib$setTorchOffIcon(off);
+            store.myctmlib$setTorchOnIcon(on);
         }
     }
 }

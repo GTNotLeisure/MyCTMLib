@@ -16,22 +16,22 @@ public class PaneCtmRenderer {
     private static final double EDGE_OFFSET = 0.005D;
 
     public static boolean render(RenderBlocks renderBlocks, IBlockAccess blockAccess, BlockPane pane, int x, int y,
-        int z, IIcon icon, CTMIconManager manager) {
+        int z, IIcon icon, CtmIconManager manager) {
         return renderThin(renderBlocks, blockAccess, pane, x, y, z, icon, manager);
     }
 
     public static boolean renderThin(RenderBlocks renderBlocks, IBlockAccess blockAccess, BlockPane pane, int x, int y,
-        int z, IIcon icon, CTMIconManager manager) {
+        int z, IIcon icon, CtmIconManager manager) {
         return renderPane(renderBlocks, blockAccess, pane, x, y, z, icon, manager, 0.0D, 0.0D);
     }
 
     public static boolean renderThick(RenderBlocks renderBlocks, IBlockAccess blockAccess, BlockPane pane, int x, int y,
-        int z, IIcon icon, CTMIconManager manager) {
+        int z, IIcon icon, CtmIconManager manager) {
         return renderPane(renderBlocks, blockAccess, pane, x, y, z, icon, manager, HALF_THICKNESS, VERTICAL_OFFSET);
     }
 
     private static boolean renderPane(RenderBlocks renderBlocks, IBlockAccess blockAccess, BlockPane pane, int x, int y,
-        int z, IIcon icon, CTMIconManager manager, double thickness, double verticalInset) {
+        int z, IIcon icon, CtmIconManager manager, double thickness, double verticalInset) {
         if (renderBlocks == null || blockAccess == null
             || pane == null
             || icon == null
@@ -55,7 +55,7 @@ public class PaneCtmRenderer {
             east = true;
         }
 
-        CTMIconManager selectedManager = Textures
+        CtmIconManager selectedManager = Textures
             .selectTextureManager(blockAccess, x, y, z, icon.getIconName(), manager);
         double minY = y + verticalInset;
         double maxY = y + 1.0D - verticalInset;
@@ -142,7 +142,7 @@ public class PaneCtmRenderer {
     }
 
     private static void drawEastWestPanel(IBlockAccess blockAccess, int x, int y, int z, IIcon icon,
-        CTMIconManager manager, double minY, double maxY, double thickness, boolean north, boolean south, boolean west,
+        CtmIconManager manager, double minY, double maxY, double thickness, boolean north, boolean south, boolean west,
         boolean east, boolean isolated) {
         double westX = x;
         double westThin = x + 0.5D - thickness;
@@ -321,7 +321,7 @@ public class PaneCtmRenderer {
     }
 
     private static void drawNorthSouthPanel(IBlockAccess blockAccess, int x, int y, int z, IIcon icon,
-        CTMIconManager manager, double minY, double maxY, double thickness, boolean north, boolean south, boolean west,
+        CtmIconManager manager, double minY, double maxY, double thickness, boolean north, boolean south, boolean west,
         boolean east, boolean isolated) {
         double wallWestX = x + 0.5D - thickness;
         double wallEastX = x + 0.5D + thickness;
@@ -500,7 +500,7 @@ public class PaneCtmRenderer {
     }
 
     private static void drawHorizontalEdges(IBlockAccess blockAccess, BlockPane pane, int x, int y, int z, IIcon icon,
-        CTMIconManager manager, boolean west, boolean east, boolean north, boolean south, double eastWestMinX,
+        CtmIconManager manager, boolean west, boolean east, boolean north, boolean south, double eastWestMinX,
         double eastWestMaxX, double northSouthMinZ, double northSouthMaxZ) {
         IIcon trim = pane.func_150097_e();
         if (trim == null) {
@@ -548,7 +548,7 @@ public class PaneCtmRenderer {
     }
 
     private static void drawHorizontalTopOrBottom(IBlockAccess blockAccess, int x, int y, int z, IIcon icon,
-        CTMIconManager manager, ForgeDirection direction, double faceY, boolean west, boolean east, boolean north,
+        CtmIconManager manager, ForgeDirection direction, double faceY, boolean west, boolean east, boolean north,
         boolean south, double eastWestMinX, double eastWestMaxX, double northSouthMinZ, double northSouthMaxZ) {
         double edgeMinZ = z + 0.5D - HALF_THICKNESS;
         double edgeMaxZ = z + 0.5D + HALF_THICKNESS;
@@ -627,7 +627,7 @@ public class PaneCtmRenderer {
     /**
      * Draws a pane end strip from the texture frame of the panel it terminates, so the strip continues that panel.
      */
-    private static void drawPanelEnd(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CTMIconManager manager,
+    private static void drawPanelEnd(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CtmIconManager manager,
         ForgeDirection panelFace, int adjacentHorizontal, double minY, double maxY, double depthMin, double depthMax,
         double faceCoordinate, boolean perpendicularToX) {
         int[] indices = Textures.threadLocalIconIdx.get();
@@ -699,7 +699,7 @@ public class PaneCtmRenderer {
         return Math.min(fraction, 1.0D);
     }
 
-    private static void drawFaceZ(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CTMIconManager manager,
+    private static void drawFaceZ(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CtmIconManager manager,
         ForgeDirection direction, double minX, double maxX, double minY, double maxY, double faceZ, boolean twoSided) {
         int[] indices = Textures.threadLocalIconIdx.get();
         int tile = -1;
@@ -742,7 +742,7 @@ public class PaneCtmRenderer {
         }
     }
 
-    private static void drawFaceX(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CTMIconManager manager,
+    private static void drawFaceX(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CtmIconManager manager,
         ForgeDirection direction, double faceX, double minZ, double maxZ, double minY, double maxY, boolean twoSided) {
         int[] indices = Textures.threadLocalIconIdx.get();
         int tile = -1;
@@ -785,7 +785,7 @@ public class PaneCtmRenderer {
         }
     }
 
-    private static void drawFaceY(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CTMIconManager manager,
+    private static void drawFaceY(IBlockAccess blockAccess, int x, int y, int z, IIcon icon, CtmIconManager manager,
         ForgeDirection direction, double minX, double maxX, double minZ, double maxZ, double faceY) {
         if (minX >= maxX || minZ >= maxZ) {
             return;
@@ -835,7 +835,7 @@ public class PaneCtmRenderer {
      * A layout driven method covers the whole face with one tile, so each drawn quarter samples that tile. Without a
      * tile the face keeps the base texture, exactly like an unconnected quarter of the compact layout.
      */
-    private static IIcon getPaneQuadrant(CTMIconManager manager, int tile, ForgeDirection direction, int horizontal,
+    private static IIcon getPaneQuadrant(CtmIconManager manager, int tile, ForgeDirection direction, int horizontal,
         int vertical, int[] indices) {
         if (tile >= 0) {
             return manager.getTileQuadrantIcon(tile, getQuadrantIndex(direction, horizontal, vertical, TILE_QUADRANTS));

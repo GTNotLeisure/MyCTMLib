@@ -16,8 +16,8 @@ import org.lwjgl.opengl.GL11;
 
 import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel;
 import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel.BakedItem;
+import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
 import com.github.wohaopa.MyCTMLib.client.render.item.JsonItemModelRenderer;
-import com.github.wohaopa.MyCTMLib.client.render.item.SinglePassItemRenderer;
 import com.github.wohaopa.MyCTMLib.client.resource.BeeJsonModelPackState;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
@@ -29,7 +29,7 @@ import forestry.api.apiculture.BeeManager;
 import forestry.api.apiculture.EnumBeeType;
 
 @SideOnly(Side.CLIENT)
-public class BeeJsonModelItemRenderer implements SinglePassItemRenderer, IResourceManagerReloadListener {
+public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResourceManagerReloadListener {
 
     public static final BeeJsonModelItemRenderer INSTANCE = new BeeJsonModelItemRenderer();
 

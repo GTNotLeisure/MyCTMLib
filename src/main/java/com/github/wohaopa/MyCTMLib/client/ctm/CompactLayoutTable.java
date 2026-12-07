@@ -17,8 +17,9 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.github.wohaopa.MyCTMLib.core.Mods;
+
 import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.Phase;
@@ -57,7 +58,7 @@ public class CompactLayoutTable {
 
     // Each entry describes four existing atlas rectangles. No material pixels are duplicated.
     public static void register(IReloadableResourceManager resources) {
-        if (Loader.isModLoaded("angelica")) {
+        if (Mods.Angelica.isModLoaded()) {
             FMLCommonHandler.instance()
                 .bus()
                 .register(new CompactLayoutTable());
@@ -89,12 +90,12 @@ public class CompactLayoutTable {
             atlasHeight = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_HEIGHT);
             if (atlasWidth <= 0 || atlasHeight <= 0 || Math.max(atlasWidth, atlasHeight) > 16384) return;
 
-            Set<CTMIconManager> managers = new LinkedHashSet<>(new TreeMap<>(Textures.ctmIconMap).values());
-            for (List<CTMIconManager> variants : new TreeMap<>(Textures.ctmRandomMap).values())
+            Set<CtmIconManager> managers = new LinkedHashSet<>(new TreeMap<>(Textures.ctmIconMap).values());
+            for (List<CtmIconManager> variants : new TreeMap<>(Textures.ctmRandomMap).values())
                 managers.addAll(variants);
             List<int[]> records = new ArrayList<>();
             records.add(new int[8]);
-            for (CTMIconManager manager : managers) {
+            for (CtmIconManager manager : managers) {
                 if (manager.getIcon(1) != null && !manager.hasFaceTiles() && !manager.hasFaceTile()) {
                     collect(manager, records);
                 }
@@ -121,7 +122,7 @@ public class CompactLayoutTable {
         }
     }
 
-    private static void collect(CTMIconManager manager, List<int[]> records) {
+    private static void collect(CtmIconManager manager, List<int[]> records) {
         Int2IntOpenHashMap layouts = new Int2IntOpenHashMap();
         int[] indices = new int[4];
         boolean[] connections = new boolean[8];

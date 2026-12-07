@@ -16,8 +16,8 @@ import net.minecraft.client.resources.SimpleResource;
 import net.minecraft.util.ResourceLocation;
 
 import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.ctm.CTMConfig;
-import com.github.wohaopa.MyCTMLib.client.ctm.CTMIconManager;
+import com.github.wohaopa.MyCTMLib.client.ctm.CtmConfig;
+import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
 import com.github.wohaopa.MyCTMLib.client.texture.InterpolatedIcon;
 import com.github.wohaopa.MyCTMLib.client.texture.NewTextureAtlasSprite;
 import com.github.wohaopa.MyCTMLib.config.ModConfig;
@@ -40,13 +40,13 @@ public class IC2TextureLoader {
                         continue;
                     JsonObject json = ((AccessorSimpleResource) simple).getMcMetaJson()
                         .getAsJsonObject("myctmlib");
-                    CTMConfig config = new CTMConfig(json);
+                    CtmConfig config = new CtmConfig(json);
                     TextureAtlasSprite base = registerSprite(atlas, textureName, 2, useInterpolation(simple));
                     TextureAtlasSprite connection = loadSprite(atlas, config.connectionTexture, json, "connection", 4);
                     TextureAtlasSprite alternate = loadSprite(atlas, config.altTexture, json, "alt", 2);
                     if (connection == null && alternate == null) continue;
 
-                    CTMIconManager manager = CTMIconManager.builder()
+                    CtmIconManager manager = CtmIconManager.builder()
                         .setIconSmall(base)
                         .setIconCTM(connection)
                         .setIconAlt(alternate)

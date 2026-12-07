@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.client.render.item.SinglePassItemRenderer;
+import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
 
 @Mixin(ItemRenderer.class)
 public abstract class MixinItemRenderer {
@@ -23,7 +23,7 @@ public abstract class MixinItemRenderer {
         remap = false)
     private void skipCompletedItemPass(EntityLivingBase entity, ItemStack stack, int pass, ItemRenderType type,
         CallbackInfo ci) {
-        if (pass > 0 && MinecraftForgeClient.getItemRenderer(stack, type) instanceof SinglePassItemRenderer renderer
+        if (pass > 0 && MinecraftForgeClient.getItemRenderer(stack, type) instanceof ISinglePassItemRenderer renderer
             && renderer.rendersAllPasses(stack, type)) {
             ci.cancel();
         }

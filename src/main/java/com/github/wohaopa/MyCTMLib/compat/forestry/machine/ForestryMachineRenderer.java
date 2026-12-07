@@ -1,7 +1,6 @@
 package com.github.wohaopa.MyCTMLib.compat.forestry.machine;
 
 import java.awt.Color;
-import java.lang.reflect.Method;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderHelper;
@@ -18,6 +17,7 @@ import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
 import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
 import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Machine;
 import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Snapshot;
+import com.github.wohaopa.MyCTMLib.mixins.late.AccessorTileForestry;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import cpw.mods.fml.relauncher.Side;
@@ -32,18 +32,6 @@ public class ForestryMachineRenderer extends TileEntitySpecialRenderer {
     private static final int UNTINTED = 0xFFFFFF;
     private static final int[] NO_TINTS = new int[0];
     public static final int UNROTATED = ModelOrientation.index(ForgeDirection.NORTH, ForgeDirection.UP);
-
-    private static final ClassValue<Method> ORIENTATION = new ClassValue<>() {
-
-        @Override
-        protected Method computeValue(Class<?> type) {
-            try {
-                return type.getMethod("getOrientation");
-            } catch (NoSuchMethodException exception) {
-                return null;
-            }
-        }
-    };
 
     private final String model;
     private final TileEntitySpecialRenderer fallback;
@@ -71,8 +59,8 @@ public class ForestryMachineRenderer extends TileEntitySpecialRenderer {
             if (renderable.getOrientation() != null) front = renderable.getOrientation();
             if (renderable.getResourceTankInfo() != null) resourceTank = renderable.getResourceTankInfo();
             if (renderable.getProductTankInfo() != null) productTank = renderable.getProductTankInfo();
-        } else {
-            ForgeDirection orientation = orientation(tile);
+        } else if (tile instanceof AccessorTileForestry forestry) {
+            ForgeDirection orientation = forestry.myctmlib$getOrientation();
             if (orientation != null) front = orientation;
         }
         int orientation = ModelOrientation.index(front, ForgeDirection.UP);
@@ -125,16 +113,6 @@ public class ForestryMachineRenderer extends TileEntitySpecialRenderer {
         tessellator.startDrawingQuads();
         renderer.renderTankLayer(geometry, layer, color(tank.getFluidColor()));
         tessellator.draw();
-    }
-
-    private static ForgeDirection orientation(TileEntity tile) {
-        Method method = ORIENTATION.get(tile.getClass());
-        if (method == null) return null;
-        try {
-            return method.invoke(tile) instanceof ForgeDirection direction ? direction : null;
-        } catch (ReflectiveOperationException exception) {
-            return null;
-        }
     }
 
     private static int clamp(EnumTankLevel level) {

@@ -10,6 +10,7 @@ import cpw.mods.fml.common.Loader;
 
 public enum Mods implements IMod, ITargetMod {
 
+    Automagy("Automagy"),
     Forestry("Forestry"),
     LogisticsPipes("LogisticsPipes"),
     Gendustry("gendustry"),
@@ -20,8 +21,10 @@ public enum Mods implements IMod, ITargetMod {
     IndustrialCraft2("IC2", "ic2.core.coremod.IC2core"),
     Gregtech("gregtech"),
     Galacticraft("GalacticraftCore"),
+    GalacticraftPlanets("GalacticraftMars"),
     GalaxySpace("GalaxySpace"),
     ProjectRedIntegration("ProjRed|Integration"),
+    ProjectRedFabrication("ProjRed|Fabrication"),
     ProjectRedIllumination("ProjRed|Illumination"),
     Angelica("angelica", "com.gtnewhorizons.angelica.loading.AngelicaTweaker");
 
@@ -30,11 +33,11 @@ public enum Mods implements IMod, ITargetMod {
     private final TargetModBuilder targetModBuilder;
     private Boolean loaded;
 
-    private Mods(String id) {
+    Mods(String id) {
         this(id, null);
     }
 
-    private Mods(String id, String coreModClass) {
+    Mods(String id, String coreModClass) {
         this.id = id;
         this.resourceDomain = id.toLowerCase(Locale.ROOT);
         this.targetModBuilder = new TargetModBuilder().setModId(id)

@@ -9,7 +9,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntMaps;
 
-public class CTMIconManager {
+public class CtmIconManager {
 
     public enum DetectionDiameter {
 
@@ -151,14 +151,14 @@ public class CTMIconManager {
     /**
      * Creates an empty manager for the builder.
      */
-    private CTMIconManager() {}
+    private CtmIconManager() {}
 
     /**
      * Creates a fallback-only manager for compatibility.
      *
      * @param iconSmall the source icon for the fallback sheet
      */
-    public CTMIconManager(IIcon iconSmall) {
+    public CtmIconManager(IIcon iconSmall) {
         this.iconSmall = iconSmall;
     }
 
@@ -643,10 +643,10 @@ public class CTMIconManager {
 
     public static class Builder {
 
-        private final CTMIconManager manager;
+        private final CtmIconManager manager;
 
         public Builder() {
-            this.manager = new CTMIconManager();
+            this.manager = new CtmIconManager();
         }
 
         public Builder setIconCTM(IIcon iconCTM) {
@@ -703,7 +703,7 @@ public class CTMIconManager {
             return this;
         }
 
-        public CTMIconManager build() {
+        public CtmIconManager build() {
             if (manager.iconSmall == null) {
                 throw new IllegalStateException("iconSmall is required");
             }
@@ -723,8 +723,8 @@ public class CTMIconManager {
             return manager;
         }
 
-        public CTMIconManager buildAndInit() {
-            CTMIconManager result = build();
+        public CtmIconManager buildAndInit() {
+            CtmIconManager result = build();
             result.init();
             return result;
         }

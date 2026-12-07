@@ -13,19 +13,17 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.github.wohaopa.MyCTMLib.compat.gregtech.GTNHIntegrationHelper;
+import com.github.wohaopa.MyCTMLib.core.Mods;
 import com.github.wohaopa.MyCTMLib.util.FastRandom;
-
-import cpw.mods.fml.common.Loader;
 
 public class Textures {
 
-    private static volatile Boolean gregTechLoaded;
     private static final ThreadLocal<int[]> planningIconIndices = ThreadLocal.withInitial(() -> new int[4]);
 
-    public static Map<String, CTMIconManager> ctmIconMap = new ConcurrentHashMap<>();
+    public static Map<String, CtmIconManager> ctmIconMap = new ConcurrentHashMap<>();
     public static Map<String, String[]> ctmReplaceMap = new ConcurrentHashMap<>();
     public static Map<String, String> ctmAltMap = new ConcurrentHashMap<>();
-    public static Map<String, List<CTMIconManager>> ctmRandomMap = new ConcurrentHashMap<>();
+    public static Map<String, List<CtmIconManager>> ctmRandomMap = new ConcurrentHashMap<>();
 
     public static final ForgeDirection[][] forgeDirections = new ForgeDirection[][] {
         { ForgeDirection.NORTH, ForgeDirection.EAST, ForgeDirection.SOUTH, ForgeDirection.WEST },
@@ -48,15 +46,15 @@ public class Textures {
         return findConnectionManager(iconName) != null;
     }
 
-    public static CTMIconManager findConnectionManager(IIcon icon) {
+    public static CtmIconManager findConnectionManager(IIcon icon) {
         return icon == null ? null : findConnectionManager(icon.getIconName());
     }
 
-    public static CTMIconManager findConnectionManager(String iconName) {
+    public static CtmIconManager findConnectionManager(String iconName) {
         if (iconName == null) {
             return null;
         }
-        CTMIconManager manager = ctmIconMap.get(normalizeIconName(iconName));
+        CtmIconManager manager = ctmIconMap.get(normalizeIconName(iconName));
         return manager != null && manager.hasConnectionTexture() ? manager : null;
     }
 
@@ -73,7 +71,7 @@ public class Textures {
 
     public static boolean renderWorldBlock(RenderBlocks renderBlocks, IBlockAccess blockAccess, Block block, double x,
         double y, double z, IIcon iIcon, ForgeDirection forgeDirection) {
-        CTMIconManager manager = findConnectionManager(iIcon);
+        CtmIconManager manager = findConnectionManager(iIcon);
         if (manager == null) {
             return false;
         }
@@ -81,7 +79,7 @@ public class Textures {
     }
 
     public static boolean renderInventoryBlock(RenderBlocks renderBlocks, Block block, double x, double y, double z,
-        IIcon iIcon, CTMIconManager manager, ForgeDirection forgeDirection) {
+        IIcon iIcon, CtmIconManager manager, ForgeDirection forgeDirection) {
         if (renderBlocks == null || block == null
             || iIcon == null
             || manager == null
@@ -119,7 +117,7 @@ public class Textures {
     }
 
     public static boolean renderWorldBlock(RenderBlocks renderBlocks, IBlockAccess blockAccess, Block block, double x,
-        double y, double z, IIcon iIcon, CTMIconManager manager, ForgeDirection forgeDirection) {
+        double y, double z, IIcon iIcon, CtmIconManager manager, ForgeDirection forgeDirection) {
         if (renderBlocks == null || blockAccess == null
             || block == null
             || iIcon == null
@@ -150,7 +148,7 @@ public class Textures {
             return CtmFaceRenderer.render(renderBlocks, block, x, y, z, manager, forgeDirection, iconIdx);
         }
 
-        if (manager.detectionDiameter == CTMIconManager.DetectionDiameter.DIAMETER_1) {
+        if (manager.detectionDiameter == CtmIconManager.DetectionDiameter.DIAMETER_1) {
             iconIdx[0] = 17;
             iconIdx[1] = 18;
             iconIdx[2] = 19;
@@ -168,7 +166,7 @@ public class Textures {
             return false;
         }
 
-        CTMIconManager manager = findConnectionManager(iIcon);
+        CtmIconManager manager = findConnectionManager(iIcon);
         if (manager == null || !manager.hasConnectionTexture()) {
             return false;
         }
@@ -182,7 +180,7 @@ public class Textures {
         }
 
         int[] iconIdx = planningIconIndices.get();
-        if (manager.detectionDiameter == CTMIconManager.DetectionDiameter.DIAMETER_1) {
+        if (manager.detectionDiameter == CtmIconManager.DetectionDiameter.DIAMETER_1) {
             iconIdx[0] = 17;
             iconIdx[1] = 18;
             iconIdx[2] = 19;
@@ -194,9 +192,9 @@ public class Textures {
         return manager.getWholeFaceIcon(iconIdx) == null;
     }
 
-    public static CTMIconManager selectTextureManager(IBlockAccess blockAccess, int x, int y, int z, String iconName,
-        CTMIconManager primaryManager) {
-        List<CTMIconManager> randomManagers = ctmRandomMap.get(normalizeIconName(iconName));
+    public static CtmIconManager selectTextureManager(IBlockAccess blockAccess, int x, int y, int z, String iconName,
+        CtmIconManager primaryManager) {
+        List<CtmIconManager> randomManagers = ctmRandomMap.get(normalizeIconName(iconName));
         if (randomManagers == null || randomManagers.isEmpty()) {
             return primaryManager;
         }
@@ -210,7 +208,7 @@ public class Textures {
         return randomIndex < randomManagers.size() ? randomManagers.get(randomIndex) : primaryManager;
     }
 
-    private static int selectInventoryTile(CTMIconManager manager, int x, int y, int z, ForgeDirection forgeDirection) {
+    private static int selectInventoryTile(CtmIconManager manager, int x, int y, int z, ForgeDirection forgeDirection) {
         if (manager.usesRepeatTiles()) {
             return manager.selectRepeatTile(x, y, z, forgeDirection);
         }
@@ -246,7 +244,7 @@ public class Textures {
      * @param forgeDirection the face being rendered
      * @return the tile number, or -1 when the face keeps its original texture
      */
-    public static int selectFaceTile(IBlockAccess blockAccess, int x, int y, int z, IIcon iIcon, CTMIconManager manager,
+    public static int selectFaceTile(IBlockAccess blockAccess, int x, int y, int z, IIcon iIcon, CtmIconManager manager,
         ForgeDirection forgeDirection) {
         if (manager == null || iIcon == null || forgeDirection == null || !manager.hasFaceTiles()) {
             return -1;
@@ -277,10 +275,10 @@ public class Textures {
         int[] iconIdx = threadLocalIconIdx.get();
         buildConnect(blockAccess, x, y, z, iIcon, forgeDirection, iconIdx, slotMask);
         int tile = manager.selectFaceTile(threadLocalConnections.get(), forgeDirection, slotMask);
-        if (tile == CTMIconManager.NEED_MORE_CONNECTIONS) {
+        if (tile == CtmIconManager.NEED_MORE_CONNECTIONS) {
             buildConnect(blockAccess, x, y, z, iIcon, forgeDirection, iconIdx);
             tile = manager
-                .selectFaceTile(threadLocalConnections.get(), forgeDirection, CTMIconManager.ALL_CONNECT_SLOTS);
+                .selectFaceTile(threadLocalConnections.get(), forgeDirection, CtmIconManager.ALL_CONNECT_SLOTS);
         }
         return tile;
     }
@@ -292,7 +290,7 @@ public class Textures {
      */
     public static void buildConnect(IBlockAccess blockAccess, int x, int y, int z, IIcon iIcon,
         ForgeDirection forgeDirection, int[] iconIdxOut) {
-        buildConnect(blockAccess, x, y, z, iIcon, forgeDirection, iconIdxOut, CTMIconManager.ALL_CONNECT_SLOTS);
+        buildConnect(blockAccess, x, y, z, iIcon, forgeDirection, iconIdxOut, CtmIconManager.ALL_CONNECT_SLOTS);
     }
 
     /**
@@ -455,7 +453,7 @@ public class Textures {
         Block block = blockAccess.getBlock(x, y, z);
         if (block == null || block instanceof BlockAir) return null;
 
-        if (isGregTechLoaded()) {
+        if (Mods.Gregtech.isModLoaded()) {
             try {
                 return GTNHIntegrationHelper.getIcon(blockAccess, x, y, z, direction);
             } catch (RuntimeException | LinkageError t) {
@@ -464,22 +462,5 @@ public class Textures {
         }
 
         return block.getIcon(blockAccess, x, y, z, direction.ordinal());
-    }
-
-    public static boolean isGregTechLoaded() {
-        Boolean cached = gregTechLoaded;
-        if (cached != null) {
-            return cached;
-        }
-
-        boolean loaded;
-        try {
-            loaded = Loader.isModLoaded("gregtech");
-        } catch (RuntimeException | LinkageError t) {
-            return false;
-        }
-
-        gregTechLoaded = loaded;
-        return loaded;
     }
 }

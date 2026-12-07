@@ -24,7 +24,7 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.EARLY)
         .addRequiredMod(Mods.IndustrialCraft2)),
 
-    FORESTRY(new MixinBuilder("Forestry bee GUI item layer mixin").addClientMixins("MixinForestryLedger")
+    FORESTRY(new MixinBuilder("Forestry client mixins").addClientMixins("MixinForestryLedger", "AccessorTileForestry")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Forestry)),
 
@@ -62,10 +62,33 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Gregtech)),
 
-    PROJECT_RED_INTEGRATION(
-        new MixinBuilder("ProjectRed lit torch JSON model mixin").addClientMixins("MixinSingleComponentModel")
+    AUTOMAGY(new MixinBuilder("Automagy client models").addClientMixins("AccessorBlockTorchInversion")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Automagy)),
+
+    GALACTICRAFT(new MixinBuilder("Galacticraft client models")
+        .addClientMixins("MixinRenderTier1Rocket", "MixinItemRendererTier1Rocket")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Galacticraft)),
+
+    GALACTICRAFT_PLANETS(new MixinBuilder("GalacticraftPlanets client models")
+        .addClientMixins("MixinRenderTier3Rocket", "MixinItemRendererTier3Rocket")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.GalacticraftPlanets)),
+
+    GALAXY_SPACE(new MixinBuilder("GalaxySpace client models").addClientMixins("MixinGalaxySpaceRocketRenderer")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.GalaxySpace)),
+
+    PROJECT_RED_FABRICATION(
+        new MixinBuilder("ProjectRedFabrication client models").addClientMixins("AccessorICComponentStore")
             .setPhase(Phase.LATE)
-            .addRequiredMod(Mods.ProjectRedIntegration)),
+            .addRequiredMod(Mods.ProjectRedFabrication)),
+
+    PROJECT_RED_INTEGRATION(new MixinBuilder("ProjectRed lit torch JSON model mixin")
+        .addClientMixins("MixinSingleComponentModel", "AccessorComponentStore")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.ProjectRedIntegration)),
 
     PROJECT_RED(new MixinBuilder("ProjectRed torch texture mixin").addClientMixins("MixinRenderFButton")
         .setPhase(Phase.LATE)

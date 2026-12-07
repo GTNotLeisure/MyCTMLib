@@ -37,8 +37,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.ctm.CTMConfig;
-import com.github.wohaopa.MyCTMLib.client.ctm.CTMIconManager;
+import com.github.wohaopa.MyCTMLib.client.ctm.CtmConfig;
+import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
 import com.github.wohaopa.MyCTMLib.client.ctm.CtmMethod;
 import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
 import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
@@ -84,7 +84,7 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                 TextureAtlasSprite currentBase;
                 TextureAtlasSprite currentCTM;
                 TextureAtlasSprite currentAlt = null;
-                List<CTMIconManager> randomManagers = new ArrayList<>();
+                List<CtmIconManager> randomManagers = new ArrayList<>();
 
                 if (!(resource instanceof SimpleResource simple)) {
                     return;
@@ -101,8 +101,8 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                     return;
                 }
 
-                CTMIconManager.Builder builder = CTMIconManager.builder();
-                CTMConfig config = new CTMConfig(ctmObj);
+                CtmIconManager.Builder builder = CtmIconManager.builder();
+                CtmConfig config = new CtmConfig(ctmObj);
 
                 CtmMethod method = CtmMethod.fromName(config.method);
                 if (method != null && !method.isImplemented()) return;
@@ -274,7 +274,7 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                             randomSprite = registerSprite(randomSprite);
 
                             randomManagers.add(
-                                CTMIconManager.builder()
+                                CtmIconManager.builder()
                                     .setIconSmall(baseSprite)
                                     .setIconCTM(randomSprite)
                                     .buildAndInit());
@@ -290,7 +290,7 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                             randomSprite = registerSprite(randomSprite);
 
                             randomManagers.add(
-                                CTMIconManager.builder()
+                                CtmIconManager.builder()
                                     .setIconSmall(randomSprite)
                                     .buildAndInit());
                         }
@@ -316,7 +316,7 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
 
                 }
 
-                CTMIconManager ctmManager = builder.buildAndInit();
+                CtmIconManager ctmManager = builder.buildAndInit();
                 if (!ctmManager.hasConnectionTexture()) {
                     cir.setReturnValue(currentBase);
                     return;

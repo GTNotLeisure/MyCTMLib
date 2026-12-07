@@ -18,8 +18,8 @@ import org.lwjgl.opengl.GL11;
 
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
 import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel.BakedItem;
+import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
 import com.github.wohaopa.MyCTMLib.client.render.item.JsonItemModelRenderer;
-import com.github.wohaopa.MyCTMLib.client.render.item.SinglePassItemRenderer;
 import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary;
 import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
 
@@ -29,7 +29,7 @@ import appeng.hooks.CompassManager;
 import appeng.hooks.CompassResult;
 import appeng.items.tools.powered.ToolColorApplicator;
 
-public class Ae2ItemRenderer implements SinglePassItemRenderer {
+public class Ae2ItemRenderer implements ISinglePassItemRenderer {
 
     public static final Ae2ItemRenderer INSTANCE = new Ae2ItemRenderer();
     private static final String COLORED_APPLICATOR = "color_applicator_colored_item";

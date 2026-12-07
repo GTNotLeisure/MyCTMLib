@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.github.wohaopa.MyCTMLib.client.ctm.CTMIconManager;
 import com.github.wohaopa.MyCTMLib.client.ctm.CtmFaceRenderer;
+import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
 import com.github.wohaopa.MyCTMLib.client.ctm.LayeredFaceRender;
 import com.github.wohaopa.MyCTMLib.client.ctm.PaneCtmRenderer;
 import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
@@ -81,7 +81,7 @@ public abstract class MixinRenderBlocks {
         }
 
         IIcon icon = pane.getIcon(ForgeDirection.DOWN.ordinal(), blockAccess.getBlockMetadata(x, y, z));
-        CTMIconManager manager = Textures.findConnectionManager(icon);
+        CtmIconManager manager = Textures.findConnectionManager(icon);
         if (manager == null) {
             return;
         }
@@ -100,7 +100,7 @@ public abstract class MixinRenderBlocks {
         }
 
         IIcon icon = pane.getIcon(ForgeDirection.DOWN.ordinal(), blockAccess.getBlockMetadata(x, y, z));
-        CTMIconManager manager = Textures.findConnectionManager(icon);
+        CtmIconManager manager = Textures.findConnectionManager(icon);
         if (manager != null
             && PaneCtmRenderer.renderThick((RenderBlocks) (Object) this, blockAccess, pane, x, y, z, icon, manager)) {
             cir.setReturnValue(true);
@@ -116,7 +116,7 @@ public abstract class MixinRenderBlocks {
         }
 
         RenderBlocks renderer = (RenderBlocks) (Object) this;
-        CTMIconManager manager = Textures.findConnectionManager(icon);
+        CtmIconManager manager = Textures.findConnectionManager(icon);
         if (blockAccess == null) {
             if (manager == null || !Textures.renderInventoryBlock(renderer, block, x, y, z, icon, manager, direction)) {
                 original.call(block, x, y, z, icon);

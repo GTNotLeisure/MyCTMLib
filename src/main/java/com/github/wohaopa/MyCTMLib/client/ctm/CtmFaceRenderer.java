@@ -13,7 +13,7 @@ public class CtmFaceRenderer {
     private static final int[] QUADRANT_ORDER = { 0, 1, 3, 2 };
 
     public static boolean render(RenderBlocks renderBlocks, Block block, double x, double y, double z,
-        CTMIconManager manager, ForgeDirection direction, int[] iconIndices) {
+        CtmIconManager manager, ForgeDirection direction, int[] iconIndices) {
         if (renderBlocks == null || block == null || manager == null || direction == null || iconIndices == null) {
             return false;
         }

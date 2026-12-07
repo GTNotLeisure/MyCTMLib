@@ -1,8 +1,5 @@
 package com.github.wohaopa.MyCTMLib.compat.projectred;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -14,144 +11,61 @@ import com.github.wohaopa.MyCTMLib.MyCTMLib;
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
 import com.gtnewhorizon.gtnhlib.client.renderer.cel.model.quad.ModelQuadView;
 
-public final class ProjectRedTorchModelRenderer {
+import codechicken.lib.render.CCModel;
+import codechicken.lib.render.CCRenderState.IVertexOperation;
+import codechicken.lib.render.Vertex5;
+import codechicken.lib.vec.Vector3;
+import mrtjp.projectred.integration.FlippedRSTorchModel;
+import mrtjp.projectred.integration.OnOffModel;
+import mrtjp.projectred.integration.TRedstoneTorchModel;
 
-    private static final String TORCH_INTERFACE = "mrtjp.projectred.integration.TRedstoneTorchModel";
-    private static final Map<TorchKey, Object[]> MODELS = new ConcurrentHashMap<>();
-    private static final Map<Class<?>, Method> ON_METHODS = new ConcurrentHashMap<>();
-    private static final Map<Class<?>, Method> LIGHT_METHODS = new ConcurrentHashMap<>();
+public class ProjectRedTorchModelRenderer {
 
+    private static final Map<TorchKey, CCModel[]> MODELS = new ConcurrentHashMap<>();
     private static volatile Geometry geometry;
-    private static Method quadModelMethod;
-    private static Method computeNormalsMethod;
-    private static Method normalsMethod;
-    private static Method renderMethod;
-    private static Field vertsField;
-    private static Field normalX;
-    private static Field normalY;
-    private static Field normalZ;
-    private static Constructor<?> vertexConstructor;
 
     private ProjectRedTorchModelRenderer() {}
 
-    public static void initialize(Geometry litGeometry) throws ReflectiveOperationException {
-        geometry = litGeometry;
+    public static void initialize(Geometry litGeometry) {
         MODELS.clear();
-        Class<?> modelClass = Class.forName("codechicken.lib.render.CCModel");
-        Class<?> vertexClass = Class.forName("codechicken.lib.render.Vertex5");
-        Class<?> vectorClass = Class.forName("codechicken.lib.vec.Vector3");
-        Class<?> operationClass = Class.forName("codechicken.lib.render.CCRenderState$IVertexOperation");
-        Class<?> operationArrayClass = java.lang.reflect.Array.newInstance(operationClass, 0)
-            .getClass();
-        quadModelMethod = modelClass.getMethod("quadModel", int.class);
-        computeNormalsMethod = modelClass.getMethod("computeNormals");
-        normalsMethod = modelClass.getMethod("normals");
-        renderMethod = modelClass.getMethod("render", operationArrayClass);
-        vertsField = modelClass.getField("verts");
-        normalX = vectorClass.getField("x");
-        normalY = vectorClass.getField("y");
-        normalZ = vectorClass.getField("z");
-        vertexConstructor = vertexClass
-            .getConstructor(double.class, double.class, double.class, double.class, double.class);
+        geometry = litGeometry;
     }
 
     public static void reset() {
         geometry = null;
         MODELS.clear();
-        ON_METHODS.clear();
-        LIGHT_METHODS.clear();
-        quadModelMethod = null;
-        computeNormalsMethod = null;
-        normalsMethod = null;
-        renderMethod = null;
-        vertsField = null;
-        normalX = null;
-        normalY = null;
-        normalZ = null;
-        vertexConstructor = null;
     }
 
     public static boolean render(Object subject, Object operations) {
-        if (geometry == null || quadModelMethod == null || !isLitTorch(subject)) return false;
-        Object[] models = modelFor(subject);
-        if (models == null) return false;
+        Geometry current = geometry;
+        if (current == null || !(operations instanceof IVertexOperation[]pipeline)
+            || !(subject instanceof TRedstoneTorchModel torch)
+            || !(subject instanceof OnOffModel state)
+            || !state.on()) return false;
         try {
-            for (Object model : models) {
-                if (model != null) renderMethod.invoke(model, operations);
+            Vector3 light = torch.getLightPos();
+            boolean flipped = subject instanceof FlippedRSTorchModel;
+            int height = flipped ? 5 : (int) Math.round(light.y * 16.0D) + 2;
+            TorchKey key = new TorchKey(current, light.x, light.z, height, flipped);
+            CCModel[] models = MODELS.computeIfAbsent(key, ProjectRedTorchModelRenderer::buildModel);
+            if (models == null) return false;
+            for (CCModel model : models) {
+                if (model != null) model.render(pipeline);
             }
             return true;
-        } catch (ReflectiveOperationException exception) {
+        } catch (RuntimeException exception) {
             MyCTMLib.LOG.error("Cannot render the ProjectRed lit torch JSON model", exception);
             return false;
         }
     }
 
-    private static boolean isLitTorch(Object subject) {
-        boolean torch = false;
-        for (Class<?> type = subject.getClass(); type != null && !torch; type = type.getSuperclass()) {
-            for (Class<?> iface : type.getInterfaces()) {
-                if (TORCH_INTERFACE.equals(iface.getName())) {
-                    torch = true;
-                    break;
-                }
-            }
-        }
-        if (!torch) return false;
-        try {
-            Method on = ON_METHODS.computeIfAbsent(subject.getClass(), type -> {
-                try {
-                    return type.getMethod("on");
-                } catch (NoSuchMethodException exception) {
-                    throw new IllegalStateException(exception);
-                }
-            });
-            return Boolean.TRUE.equals(on.invoke(subject));
-        } catch (ReflectiveOperationException | RuntimeException exception) {
-            return false;
-        }
-    }
-
-    private static Object[] modelFor(Object subject) {
-        try {
-            Method getLightPos = LIGHT_METHODS.computeIfAbsent(subject.getClass(), type -> {
-                try {
-                    return type.getMethod("getLightPos");
-                } catch (NoSuchMethodException exception) {
-                    throw new IllegalStateException(exception);
-                }
-            });
-            Object light = getLightPos.invoke(subject);
-            Class<?> lightClass = light.getClass();
-            double x = lightClass.getField("x")
-                .getDouble(light);
-            double y = lightClass.getField("y")
-                .getDouble(light);
-            double z = lightClass.getField("z")
-                .getDouble(light);
-            boolean flipped = subject.getClass()
-                .getName()
-                .contains("FlippedRSTorchModel");
-            int heightPixels = flipped ? 5 : (int) Math.round(y * 16.0D) + 2;
-            TorchKey key = new TorchKey(x, z, heightPixels, flipped);
-            Object[] cached = MODELS.get(key);
-            if (cached != null) return cached;
-            Object[] models = buildModel(x, z, heightPixels, flipped);
-            if (models == null) return null;
-            MODELS.put(key, models);
-            return models;
-        } catch (ReflectiveOperationException | RuntimeException exception) {
-            MyCTMLib.LOG.error("Cannot build the ProjectRed lit torch JSON model", exception);
-            return null;
-        }
-    }
-
-    private static Object[] buildModel(double lightX, double lightZ, int heightPixels, boolean flipped)
-        throws ReflectiveOperationException {
-        ModelQuadView[] quads = geometry.quads();
+    private static CCModel[] buildModel(TorchKey key) {
+        ModelQuadView[] quads = key.geometry.quads();
         if (quads.length == 0) return null;
-        double dx = lightX - 0.5D;
-        double dz = lightZ - 0.5D;
-        double cutY = Math.max(0, 11 - heightPixels) / 16.0D;
+        boolean flipped = key.flipped;
+        double dx = key.x - 0.5D;
+        double dz = key.z - 0.5D;
+        double cutY = Math.max(0, 11 - key.heightPixels) / 16.0D;
         double minY = flipped ? cutY : 0.0D;
         List<Vertex> body = new ArrayList<>();
         List<Vertex> glow = new ArrayList<>();
@@ -178,23 +92,20 @@ public final class ProjectRedTorchModelRenderer {
             appendPolygon(quad.hasDirectionalShading() ? body : glow, clip(input, minY));
         }
         if (body.isEmpty() && glow.isEmpty()) return null;
-        return new Object[] { createModel(body, false), createModel(glow, true) };
+        return new CCModel[] { createModel(body, false), createModel(glow, true) };
     }
 
-    private static Object createModel(List<Vertex> vertices, boolean flatNormals) throws ReflectiveOperationException {
+    private static CCModel createModel(List<Vertex> vertices, boolean flatNormals) {
         if (vertices.isEmpty()) return null;
-        Object model = quadModelMethod.invoke(null, vertices.size());
-        Object[] verts = (Object[]) vertsField.get(model);
+        CCModel model = CCModel.quadModel(vertices.size());
         for (int index = 0; index < vertices.size(); index++) {
             Vertex vertex = vertices.get(index);
-            verts[index] = vertexConstructor.newInstance(vertex.x, vertex.y, vertex.z, vertex.u, vertex.v);
+            model.verts[index] = new Vertex5(vertex.x, vertex.y, vertex.z, vertex.u, vertex.v);
         }
-        computeNormalsMethod.invoke(model);
+        model.computeNormals();
         if (flatNormals) {
-            for (Object normal : (Object[]) normalsMethod.invoke(model)) {
-                normalX.setDouble(normal, 0.0D);
-                normalY.setDouble(normal, 1.0D);
-                normalZ.setDouble(normal, 0.0D);
+            for (Vector3 normal : model.normals()) {
+                normal.set(0.0D, 1.0D, 0.0D);
             }
         }
         return model;
@@ -244,5 +155,5 @@ public final class ProjectRedTorchModelRenderer {
 
     private record Vertex(double x, double y, double z, double u, double v) {}
 
-    private record TorchKey(double x, double z, int heightPixels, boolean flipped) {}
+    private record TorchKey(Geometry geometry, double x, double z, int heightPixels, boolean flipped) {}
 }

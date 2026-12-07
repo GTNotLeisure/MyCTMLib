@@ -8,7 +8,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 
-public class CTMConfig {
+public class CtmConfig {
 
     public final String connectionTexture;
     public final String altTexture;
@@ -21,7 +21,7 @@ public class CTMConfig {
     public final int width;
     public final int height;
 
-    public CTMConfig(JsonObject ctmObj) {
+    public CtmConfig(JsonObject ctmObj) {
         this.connectionTexture = parseStringField(ctmObj, "connection");
         this.altTexture = parseStringField(ctmObj, "alt");
         this.randomTextures = parseStringArray(ctmObj, "random");

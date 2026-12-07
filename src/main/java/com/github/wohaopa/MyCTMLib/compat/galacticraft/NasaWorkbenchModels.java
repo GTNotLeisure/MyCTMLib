@@ -3,11 +3,9 @@ package com.github.wohaopa.MyCTMLib.compat.galacticraft;
 import java.util.Map;
 import java.util.Set;
 
-import net.minecraft.block.Block;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
@@ -24,15 +22,13 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import micdoodle8.mods.galacticraft.core.blocks.GCBlocks;
+import micdoodle8.mods.galacticraft.core.tile.TileEntityNasaWorkbench;
 
 @SideOnly(Side.CLIENT)
 public class NasaWorkbenchModels {
 
     public static final NasaWorkbenchModels INSTANCE = new NasaWorkbenchModels();
-
-    private static final String TILE_ENTITY = "micdoodle8.mods.galacticraft.core.tile.TileEntityNasaWorkbench";
-
-    private static final String BLOCK = "micdoodle8.mods.galacticraft.core.blocks.BlockNasaWorkbench";
 
     private static final ResourceLocation MANIFEST = new ResourceLocation("myctmlib", "workbench/models.json");
 
@@ -47,8 +43,6 @@ public class NasaWorkbenchModels {
     private static volatile QuadModel model;
 
     private static Object original;
-
-    private static Item item;
 
     private static IItemRenderer previousItemRenderer;
 
@@ -108,8 +102,7 @@ public class NasaWorkbenchModels {
         if (TileEntityRendererDispatcher.instance == null) return;
         Map<?, ?> renderers = TileEntityRendererDispatcher.instance.mapSpecialRenderers;
         if (renderers == null) return;
-        Class<?> type = tileEntityClass();
-        if (type == null) return;
+        Class<?> type = TileEntityNasaWorkbench.class;
         synchronized (renderers) {
             Object current = renderers.get(type);
             Object wanted = model == null ? original : RENDERER;
@@ -120,7 +113,7 @@ public class NasaWorkbenchModels {
     }
 
     private static void installItemRenderer() {
-        Item blockItem = item();
+        Item blockItem = Item.getItemFromBlock(GCBlocks.nasaWorkbench);
         if (blockItem == null) return;
         if (model == null) {
             if (!itemRendererInstalled) return;
@@ -143,28 +136,5 @@ public class NasaWorkbenchModels {
         for (Map.Entry<Object, Object> entry : map.entrySet()) {
             if (entry.getKey() != type && entry.getValue() == current) entry.setValue(wanted);
         }
-    }
-
-    private static Class<?> tileEntityClass() {
-        try {
-            return Class.forName(TILE_ENTITY);
-        } catch (ClassNotFoundException | LinkageError exception) {
-            return null;
-        }
-    }
-
-    private static Item item() {
-        if (item != null) return item;
-        for (Object candidate : Item.itemRegistry) {
-            if (!(candidate instanceof ItemBlock)) continue;
-            Block block = Block.getBlockFromItem((Item) candidate);
-            if (block != null && BLOCK.equals(
-                block.getClass()
-                    .getName())) {
-                item = (Item) candidate;
-                return item;
-            }
-        }
-        return null;
     }
 }
