@@ -341,7 +341,10 @@ public class Textures {
             }
         }
 
-        boolean hasThird = ctmAltMap.containsKey(targetName);
+        fillCompactIndices(connections, ctmAltMap.containsKey(targetName), iconIdxOut);
+    }
+
+    static void fillCompactIndices(boolean[] connections, boolean hasThird, int[] iconIdxOut) {
 
         if (connections[7]) {
             iconIdxOut[0] = 1;

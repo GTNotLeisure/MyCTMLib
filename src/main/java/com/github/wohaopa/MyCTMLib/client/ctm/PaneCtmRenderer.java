@@ -845,7 +845,10 @@ public class PaneCtmRenderer {
             return manager.getIcon(getQuadrantIndex(direction, horizontal, vertical, FALLBACK_QUADRANTS));
         }
 
-        return manager.getIcon(getQuadrantIndex(direction, horizontal, vertical, indices));
+        IIcon source = manager.getIcon(getQuadrantIndex(direction, horizontal, vertical, indices));
+        return source != null && CompactLayoutTable.enabled()
+            ? CompactLayoutTable.tag(source, manager.compactLayout(indices))
+            : source;
     }
 
     private static int getQuadrantIndex(ForgeDirection direction, int horizontal, int vertical, int[] indices) {

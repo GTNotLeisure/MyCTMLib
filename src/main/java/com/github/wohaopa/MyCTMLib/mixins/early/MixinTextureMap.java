@@ -227,7 +227,7 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                             try (InputStream stream = resourceCTM.getInputStream()) {
                                 if (resourceCTM instanceof SimpleResource simpleCTM) {
                                     BufferedImage sheet = ImageIO.read(stream);
-                                    if (sheet != null && sheet.getWidth() == sheet.getHeight()
+                                    if (sheet != null && sheet.getHeight() % sheet.getWidth() == 0
                                         && sheet.getWidth() >= 4
                                         && (sheet.getWidth() & 1) == 0) {
                                         CtmSheetSprite sheetSprite = registerSheet(

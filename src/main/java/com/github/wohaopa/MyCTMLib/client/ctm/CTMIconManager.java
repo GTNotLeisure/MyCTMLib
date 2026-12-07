@@ -6,6 +6,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import it.unimi.dsi.fastutil.ints.Int2IntMap;
+import it.unimi.dsi.fastutil.ints.Int2IntMaps;
 
 public class CTMIconManager {
 
@@ -44,6 +46,7 @@ public class CTMIconManager {
     public IIcon iconRing;
 
     private IIcon[] iconVariants;
+    private volatile Int2IntMap compactLayouts = Int2IntMaps.EMPTY_MAP;
 
     // Maps every sub-icon index to the variant icon it belongs to, or null when the index is unused.
     private IIcon[] variantIcons = new IIcon[25];
@@ -182,7 +185,7 @@ public class CTMIconManager {
         } else if (iconCTM != null) {
             IIcon[] variants = new IIcon[4];
             for (int variant = 0; variant < variants.length; variant++) {
-                variants[variant] = new CTMIcon(iconCTM, 2, 2, variant % 2, variant / 2);
+                variants[variant] = new CTMIcon(iconCTM, 2, 2, variant % 2, variant / 2, 1);
             }
 
             for (int i = 1; i <= 4; i++) {
@@ -310,6 +313,14 @@ public class CTMIconManager {
         }
         int index = tile * 4 + quadrant;
         return index < tileQuadrants.length ? tileQuadrants[index] : null;
+    }
+
+    void setCompactLayouts(Int2IntMap layouts) {
+        compactLayouts = layouts;
+    }
+
+    int compactLayout(int[] indices) {
+        return compactLayouts.get(CompactLayoutTable.key(indices));
     }
 
     private void setIcon(int index, IIcon icon) {
@@ -730,6 +741,7 @@ public class CTMIconManager {
 
         private final int gridWidth;
         private final int gridHeight;
+        private final int cellsPerTile;
 
         private final IIcon parentIcon;
 
@@ -751,6 +763,11 @@ public class CTMIconManager {
          * @param y      the vertical grid position
          */
         private CTMIcon(IIcon parent, int w, int h, int x, int y) {
+            this(parent, w, h, x, y, 2);
+        }
+
+        private CTMIcon(IIcon parent, int w, int h, int x, int y, int cellsPerTile) {
+            this.cellsPerTile = cellsPerTile;
             this.parentIcon = parent;
             this.gridWidth = w;
             this.gridHeight = h;
@@ -791,10 +808,13 @@ public class CTMIconManager {
 
             float insetU = getPixelInset(spanU, parentIcon.getIconWidth());
             float insetV = getPixelInset(spanV, parentIcon.getIconHeight());
-            minU = parentMinU + spanU * subTextureX / gridWidth + insetU;
-            maxU = parentMinU + spanU * (subTextureX + 1) / gridWidth - insetU;
-            minV = parentMinV + spanV * subTextureY / gridHeight + insetV;
-            maxV = parentMinV + spanV * (subTextureY + 1) / gridHeight - insetV;
+            // Inset only the outside of a tile. Adjacent quarters share an exact texture coordinate.
+            minU = parentMinU + spanU * subTextureX / gridWidth + (subTextureX % cellsPerTile == 0 ? insetU : 0);
+            maxU = parentMinU + spanU * (subTextureX + 1) / gridWidth
+                - ((subTextureX + 1) % cellsPerTile == 0 ? insetU : 0);
+            minV = parentMinV + spanV * subTextureY / gridHeight + (subTextureY % cellsPerTile == 0 ? insetV : 0);
+            maxV = parentMinV + spanV * (subTextureY + 1) / gridHeight
+                - ((subTextureY + 1) % cellsPerTile == 0 ? insetV : 0);
             boundsResolved = true;
         }
 

@@ -54,6 +54,13 @@ public class CtmFaceRenderer {
             }
         }
 
+        int layout = 0;
+        if (CompactLayoutTable.enabled() && manager.iconSmall != null) {
+            int size = manager.iconSmall.getIconWidth();
+            if (texelAligned(minX, maxX, size) && texelAligned(minY, maxY, size) && texelAligned(minZ, maxZ, size)) {
+                layout = manager.compactLayout(iconIndices);
+            }
+        }
         IIcon previousOverride = renderBlocks.overrideBlockTexture;
         boolean previousFaceFlip = renderBlocks.field_152631_f;
         FaceLighting lighting = renderBlocks.enableAO ? faceLighting.get() : null;
@@ -69,6 +76,7 @@ public class CtmFaceRenderer {
                 if (sourceIcon == null) {
                     continue;
                 }
+                if (layout != 0) sourceIcon = CompactLayoutTable.tag(sourceIcon, layout);
                 IIcon icon = quadrantIcons.get()
                     .setSource(sourceIcon, quadrant == 1 || quadrant == 2 ? 8.0D : 0.0D, quadrant >= 2 ? 8.0D : 0.0D);
                 if (lighting != null) {
@@ -90,6 +98,12 @@ public class CtmFaceRenderer {
         }
     }
 
+    private static boolean texelAligned(double min, double max, int size) {
+        double first = min * size;
+        double middle = (max + min) * size * 0.5;
+        return first == Math.rint(first) && middle == Math.rint(middle);
+    }
+
     public static void renderMatchingSplitLayer(RenderBlocks renderBlocks, Block block, double x, double y, double z,
         IIcon icon, ForgeDirection direction, FaceDrawer drawer) {
         double minX = renderBlocks.renderMinX;
@@ -104,6 +118,9 @@ public class CtmFaceRenderer {
             lighting.capture(renderBlocks);
         }
 
+        if (minX == 0 && minY == 0 && minZ == 0 && maxX == 1 && maxY == 1 && maxZ == 1) {
+            icon = CompactLayoutTable.tagSplitLayer(icon);
+        }
         RotatedFaceIcon rotatedIcon = rotatedFaceIcons.get();
 
         try {

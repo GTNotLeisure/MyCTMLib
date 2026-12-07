@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.github.wohaopa.MyCTMLib.client.ctm.CompactLayoutTable;
 import com.github.wohaopa.MyCTMLib.client.model.AutomagyTorchModel;
 import com.github.wohaopa.MyCTMLib.client.model.RedstoneComparatorModel;
 import com.github.wohaopa.MyCTMLib.client.model.RedstoneRepeaterModel;
@@ -66,6 +67,10 @@ public class ClientLifecycle {
     }
 
     public static void loadComplete() {
+        if (Minecraft.getMinecraft()
+            .getResourceManager() instanceof IReloadableResourceManager resources) {
+            CompactLayoutTable.register(resources);
+        }
         if (Mods.Galacticraft.isModLoaded()) {
             GalacticraftIntegration.reset();
             GalacticraftIntegration.apply();
