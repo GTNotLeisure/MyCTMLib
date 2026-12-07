@@ -5,6 +5,8 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 import gcewing.sg.renderers.BaseRenderTarget;
 
+/** @deprecated SG Craft renders quad models natively. */
+@Deprecated
 @Mixin(value = BaseRenderTarget.class, remap = false)
 public interface AccessorSGRenderTarget {
 

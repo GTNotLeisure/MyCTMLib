@@ -19,6 +19,8 @@ import gcewing.sg.interfaces.ITexture;
 import gcewing.sg.utils.Face;
 import gcewing.sg.utils.Trans3;
 
+/** @deprecated SG Craft renders quad models natively. */
+@Deprecated
 @Mixin(value = BaseModel.class, remap = false)
 public abstract class MixinSGBaseModel {
 
