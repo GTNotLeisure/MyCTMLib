@@ -10,6 +10,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,6 +28,7 @@ import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.SimpleResource;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.util.ForgeDirection;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -213,6 +216,10 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                                         for (int tile = 0; tile < tiles.length; tile++) {
                                             tiles[tile] = units[method.getCellIndex(tile)];
                                         }
+                                        if (method == CtmMethod.FULL) {
+                                            builder.setIsolatedBase(config.isolatedBase);
+                                            tiles = registerFaceConnections(textureName, config, tiles, builder);
+                                        }
                                         builder.setFaceTiles(method, tiles);
                                     }
                                 }
@@ -348,6 +355,49 @@ public abstract class MixinTextureMap extends AbstractTexture implements ITickab
                 MyCTMLib.LOG.warn("[MyCTMLib] Ignoring resource metadata for texture {}.", textureName, e);
             }
         }
+    }
+
+    @Unique
+    private IIcon[] registerFaceConnections(String owner, CtmConfig config, IIcon[] defaults,
+        CtmIconManager.Builder builder) {
+        Map<String, Integer> loaded = new HashMap<>();
+        loaded.put(config.connectionTexture, 0);
+        List<IIcon> tiles = new ArrayList<>(Arrays.asList(defaults));
+        int[] offsets = new int[ForgeDirection.VALID_DIRECTIONS.length];
+        for (ForgeDirection face : ForgeDirection.VALID_DIRECTIONS) {
+            String name = config.getFaceConnection(face);
+            if (name == null) continue;
+            Integer offset = loaded.get(name);
+            if (offset == null) {
+                offset = 0;
+                try {
+                    IResource resource = getResourceFromTextureName(name);
+                    try (InputStream stream = resource.getInputStream()) {
+                        BufferedImage image = ImageIO.read(stream);
+                        int columns = CtmMethod.FULL.getColumns();
+                        int rows = CtmMethod.FULL.getRows();
+                        if (image != null && image.getWidth() % columns == 0
+                            && image.getHeight() % (image.getWidth() / columns * rows) == 0
+                            && resource instanceof SimpleResource simple) {
+                            CtmSheetSprite sheet = registerSheet(
+                                owner,
+                                name,
+                                image,
+                                columns,
+                                rows,
+                                useInterpolation(simple));
+                            offset = tiles.size();
+                            tiles.addAll(Arrays.asList(sheet.getUnitIcons()));
+                        }
+                    }
+                } catch (IOException ignored) {}
+                loaded.put(name, offset);
+            }
+            offsets[face.ordinal()] = offset;
+        }
+        if (tiles.size() == defaults.length) return defaults;
+        builder.setFaceTileOffsets(offsets);
+        return tiles.toArray(new IIcon[0]);
     }
 
     @Unique

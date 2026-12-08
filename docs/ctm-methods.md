@@ -28,6 +28,7 @@ valid for `full`).
 | Field | Scope | Meaning |
 | --- | --- | --- |
 | `connection` | all | the sheet holding every state |
+| `faceConnections` | `full` | Optional object mapping `down`, `up`, `north`, `south`, `west`, or `east` to a replacement 12 × 4 sheet. Other faces use `connection`. Multiple faces may share one sheet. |
 | `method` | all | layout of that sheet, defaults to `compact` |
 | `columns` | `random` | overrides the automatic column count, default is one row (`1 x N`) |
 | `width`, `height` | `repeat` | tile grid of the pattern, also the sheet layout |

@@ -57,6 +57,12 @@ public class CtmIconManager {
     private IIcon faceTile;
 
     private IIcon[] tileIcons;
+    private int[] faceTileOffsets;
+    private boolean isolatedBase;
+
+    boolean usesIsolatedBase() {
+        return isolatedBase;
+    }
 
     private CtmMethod faceMethod;
 
@@ -584,7 +590,9 @@ public class CtmIconManager {
         boolean down = connections[CONNECT_DOWN];
         boolean left = connections[CONNECT_LEFT];
 
-        int[] slots = direction == ForgeDirection.DOWN ? BOTTOM_CONNECT_SLOTS : FACE_CONNECT_SLOTS;
+        boolean reverseBottom = direction == ForgeDirection.DOWN
+            && (faceTileOffsets == null || !bottomFaceIsFlipped(direction.ordinal()));
+        int[] slots = reverseBottom ? BOTTOM_CONNECT_SLOTS : FACE_CONNECT_SLOTS;
         int neighborBits = 0;
         for (int bit = 0; bit < slots.length; bit++) {
             if (connections[slots[bit]]) {
@@ -634,6 +642,9 @@ public class CtmIconManager {
             return NEED_MORE_CONNECTIONS;
         }
 
+        if (tile >= 0 && faceTileOffsets != null && direction != ForgeDirection.UNKNOWN) {
+            tile += faceTileOffsets[direction.ordinal()];
+        }
         return tile >= 0 && tile < tileIcons.length ? tile : -1;
     }
 
@@ -670,6 +681,17 @@ public class CtmIconManager {
         public Builder setFaceTiles(CtmMethod method, IIcon[] tiles) {
             manager.faceMethod = method;
             manager.tileIcons = tiles;
+            return this;
+        }
+
+        /** Offsets into the combined tile array for full layouts with per-face sheets. */
+        public Builder setFaceTileOffsets(int[] offsets) {
+            manager.faceTileOffsets = offsets;
+            return this;
+        }
+
+        public Builder setIsolatedBase(boolean enabled) {
+            manager.isolatedBase = enabled;
             return this;
         }
 

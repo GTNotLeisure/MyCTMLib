@@ -26,6 +26,7 @@ MyCTMLib 从**一张包含全部状态的贴图**里取连接纹理。这张图�
 | 字段 | 适用方法 | 含义 |
 | --- | --- | --- |
 | `connection` | 全部 | 含全部状态的那张图 |
+| `faceConnections` | `full` | 可按 `down`、`up`、`north`、`south`、`west`、`east` 指定 12 × 4 的替换图集。其余面读取 `connection`，多个面可以共用一张图集。 |
 | `method` | 全部 | 该图的排布，缺省为 `compact` |
 | `columns` | `random` | 覆盖自动列数，缺省是单行（`1 x N`） |
 | `width`、`height` | `repeat` | 图案的格子数，同时也是整图的切片比例 |

@@ -209,6 +209,7 @@ public class Textures {
     }
 
     private static int selectInventoryTile(CtmIconManager manager, int x, int y, int z, ForgeDirection forgeDirection) {
+        if (manager.usesIsolatedBase()) return -1;
         if (manager.usesRepeatTiles()) {
             return manager.selectRepeatTile(x, y, z, forgeDirection);
         }
@@ -274,7 +275,19 @@ public class Textures {
 
         int[] iconIdx = threadLocalIconIdx.get();
         buildConnect(blockAccess, x, y, z, iIcon, forgeDirection, iconIdx, slotMask);
-        int tile = manager.selectFaceTile(threadLocalConnections.get(), forgeDirection, slotMask);
+        boolean[] connections = threadLocalConnections.get();
+        if (manager.usesIsolatedBase() && !connections[0] && !connections[1] && !connections[2] && !connections[3]) {
+            // An isolated block and the end of a connected run have the same in-plane mask.
+            String name = normalizeIconName(iIcon.getIconName());
+            int dx = forgeDirection.offsetX;
+            int dy = forgeDirection.offsetY;
+            int dz = forgeDirection.offsetZ;
+            if (!isIconMatch(name, getIcon(blockAccess, x + dx, y + dy, z + dz, forgeDirection))
+                && !isIconMatch(name, getIcon(blockAccess, x - dx, y - dy, z - dz, forgeDirection))) {
+                return -1;
+            }
+        }
+        int tile = manager.selectFaceTile(connections, forgeDirection, slotMask);
         if (tile == CtmIconManager.NEED_MORE_CONNECTIONS) {
             buildConnect(blockAccess, x, y, z, iIcon, forgeDirection, iconIdx);
             tile = manager

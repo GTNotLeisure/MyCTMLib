@@ -2,6 +2,9 @@ package com.github.wohaopa.MyCTMLib.client.ctm;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+
+import net.minecraftforge.common.util.ForgeDirection;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -10,6 +13,8 @@ import com.google.gson.JsonPrimitive;
 
 public class CtmConfig {
 
+    private final JsonObject faceConnections;
+    public final boolean isolatedBase;
     public final String connectionTexture;
     public final String altTexture;
     public final List<String> randomTextures;
@@ -22,6 +27,11 @@ public class CtmConfig {
     public final int height;
 
     public CtmConfig(JsonObject ctmObj) {
+        JsonElement isolated = ctmObj.get("isolatedBase");
+        isolatedBase = isolated != null && isolated.isJsonPrimitive() && isolated.getAsJsonPrimitive().isBoolean()
+            && isolated.getAsBoolean();
+        JsonElement faces = ctmObj.get("faceConnections");
+        faceConnections = faces != null && faces.isJsonObject() ? faces.getAsJsonObject() : null;
         this.connectionTexture = parseStringField(ctmObj, "connection");
         this.altTexture = parseStringField(ctmObj, "alt");
         this.randomTextures = parseStringArray(ctmObj, "random");
@@ -32,6 +42,15 @@ public class CtmConfig {
         this.columns = parseRawIntField(ctmObj, "columns", 0);
         this.width = parseRawIntField(ctmObj, "width", 0);
         this.height = parseRawIntField(ctmObj, "height", 0);
+    }
+
+    /** Optional replacement full-CTM sheets, keyed by Forge face name. */
+    public String getFaceConnection(ForgeDirection direction) {
+        return faceConnections == null ? null
+            : parseStringField(
+                faceConnections,
+                direction.name()
+                    .toLowerCase(Locale.ROOT));
     }
 
     private int parseRawIntField(JsonObject ctmObj, String fieldName, int fallback) {
