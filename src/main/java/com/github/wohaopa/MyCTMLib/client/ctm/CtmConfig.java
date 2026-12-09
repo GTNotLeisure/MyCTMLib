@@ -28,7 +28,9 @@ public class CtmConfig {
 
     public CtmConfig(JsonObject ctmObj) {
         JsonElement isolated = ctmObj.get("isolatedBase");
-        isolatedBase = isolated != null && isolated.isJsonPrimitive() && isolated.getAsJsonPrimitive().isBoolean()
+        isolatedBase = isolated != null && isolated.isJsonPrimitive()
+            && isolated.getAsJsonPrimitive()
+                .isBoolean()
             && isolated.getAsBoolean();
         JsonElement faces = ctmObj.get("faceConnections");
         faceConnections = faces != null && faces.isJsonObject() ? faces.getAsJsonObject() : null;
