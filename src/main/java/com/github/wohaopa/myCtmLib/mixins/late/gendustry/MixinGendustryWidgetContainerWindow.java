@@ -30,7 +30,7 @@ public abstract class MixinGendustryWidgetContainerWindow {
         }
         int x = Math.round(((Number) rect.x1()).floatValue());
         int y = Math.round(((Number) rect.y1()).floatValue());
-        if (BeeGuiItemLayerRenderer.render(icon.getIconName(), x, y, getZLevel())) {
+        if (BeeGuiItemLayerRenderer.renderIcon(icon, x, y, getZLevel(), color.asARGB())) {
             callbackInfo.cancel();
         }
     }

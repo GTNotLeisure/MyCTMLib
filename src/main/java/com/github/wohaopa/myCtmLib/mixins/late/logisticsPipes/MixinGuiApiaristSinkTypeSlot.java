@@ -20,7 +20,8 @@ public abstract class MixinGuiApiaristSinkTypeSlot {
     private void renderBeeItemLayer(Minecraft minecraft, float zLevel, CallbackInfoReturnable<Boolean> callbackInfo) {
         IIcon icon = getTextureIcon();
         if (icon != null) {
-            boolean rendered = BeeGuiItemLayerRenderer.render(icon.getIconName(), getXPos() + 1, getYPos() + 1, zLevel);
+            boolean rendered = BeeGuiItemLayerRenderer
+                .renderIcon(icon, getXPos() + 1, getYPos() + 1, zLevel, 0xFFFFFFFF);
             if (rendered) {
                 callbackInfo.setReturnValue(true);
             }

@@ -16,7 +16,7 @@ public abstract class MixinForestryLedger {
 
     @Inject(method = "drawIcon", at = @At("HEAD"), cancellable = true, require = 0)
     private void renderBeeItemLayer(IIcon icon, int x, int y, CallbackInfo callbackInfo) {
-        if (icon != null && BeeGuiItemLayerRenderer.render(icon.getIconName(), x, y, 0.0F)) {
+        if (BeeGuiItemLayerRenderer.renderIcon(icon, x, y, 0.0F, 0xFFFFFFFF)) {
             callbackInfo.cancel();
         }
     }

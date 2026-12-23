@@ -1,6 +1,7 @@
 package com.github.wohaopa.myCtmLib.client.render.item;
 
 import java.util.Arrays;
+import java.util.function.IntPredicate;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
@@ -21,8 +22,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class JsonItemModelRenderer {
 
     private static final int UNTINTED = 0xFFFFFF;
+    private static final int[] NO_TINTS = new int[0];
 
-    private int[] tintColors = new int[0];
+    private int[] tintColors = NO_TINTS;
     private final ItemIconOverlayRenderer overlayRenderer = new ItemIconOverlayRenderer();
 
     public void render(ItemRenderType type, ItemStack stack, BakedItem model) {
@@ -40,20 +42,48 @@ public class JsonItemModelRenderer {
         });
     }
 
+    public void renderCentered(BakedItem model, int[] tints) {
+        renderModel(null, model, tints == null ? NO_TINTS : tints, () -> GL11.glTranslatef(-0.5F, -0.5F, -0.5F));
+    }
+
     public void renderWithOverlay(ItemRenderType type, ItemStack stack, BakedItem model, IIcon overlay) {
-        overlayRenderer.renderUnderlay(type, model, overlay);
+        if (type != ItemRenderType.INVENTORY) overlayRenderer.renderUnderlay(type, model, overlay);
         render(type, stack, model);
+        if (type == ItemRenderType.INVENTORY) ItemIconOverlayRenderer.drawGuiIcon(overlay, 0, 0, 0, 0xFFFFFFFF);
     }
 
     public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel) {
-        renderModel(stack, model, null, () -> {
-            GL11.glTranslatef(x + 8.0F, y + 8.0F, zLevel);
+        renderGui(stack, model, x, y, zLevel, null, 0xFFFFFFFF, null, 1.0F);
+    }
+
+    public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel, int[] tints, int argb,
+        IntPredicate preserveColor) {
+        renderGui(stack, model, x, y, zLevel, tints, argb, preserveColor, 1.0F);
+    }
+
+    public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel, int[] tints, int argb,
+        IntPredicate preserveColor, float scale) {
+        renderGui(stack, model, x, y, zLevel, tints, argb, preserveColor, scale, null);
+    }
+
+    public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel, int[] tints, int argb,
+        IntPredicate preserveColor, float scale, IntPredicate backgroundPass) {
+        renderModel(stack, model, tints, argb, preserveColor, false, backgroundPass, () -> {
+            // Keep the model beside the slot layer so the original species texture can remain the top pass.
+            // Depth testing is disabled below because container backgrounds may already occupy this depth.
+            GL11.glTranslatef(x + 8.0F, y + 8.0F, zLevel + 0.01F);
             GL11.glScalef(16.0F, -16.0F, 16.0F);
+            GL11.glScalef(scale, scale, scale);
             JsonItemDisplayTransform.applyGui(model.model());
         });
     }
 
     private void renderModel(ItemStack stack, BakedItem model, int[] tints, Runnable transform) {
+        renderModel(stack, model, tints, 0xFFFFFFFF, null, true, null, transform);
+    }
+
+    private void renderModel(ItemStack stack, BakedItem model, int[] tints, int argb, IntPredicate preserveColor,
+        boolean depthTest, IntPredicate backgroundPass, Runnable transform) {
         Tessellator tessellator = Tessellator.instance;
         GL11.glPushAttrib(
             GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT | GL11.GL_DEPTH_BUFFER_BIT);
@@ -67,10 +97,18 @@ public class JsonItemModelRenderer {
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glEnable(GL11.GL_ALPHA_TEST);
             GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
-            GL11.glEnable(GL11.GL_CULL_FACE);
-            GL11.glEnable(GL11.GL_DEPTH_TEST);
-            GL11.glDepthMask(true);
-            GL11.glDepthFunc(GL11.GL_LEQUAL);
+            if (depthTest) {
+                GL11.glEnable(GL11.GL_CULL_FACE);
+                GL11.glEnable(GL11.GL_DEPTH_TEST);
+                GL11.glDepthMask(true);
+                GL11.glDepthFunc(GL11.GL_LEQUAL);
+            } else {
+                // GUI slots are already clipped by their container. Depth testing here cuts wings and antennae
+                // against the slot background, especially when a resource pack rotates the bee display pose.
+                GL11.glDisable(GL11.GL_CULL_FACE);
+                GL11.glDisable(GL11.GL_DEPTH_TEST);
+                GL11.glDepthMask(false);
+            }
             GL11.glDisable(GL11.GL_LIGHTING);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             transform.run();
@@ -82,8 +120,12 @@ public class JsonItemModelRenderer {
 
             ModelQuadView[] quads = model.quads();
             float[] shades = model.shades();
-            for (int index = 0; index < quads.length; index++) {
-                renderQuad(tessellator, quads[index], shades[index], colors);
+            for (int pass = 0; pass < (backgroundPass == null ? 1 : 2); pass++) {
+                for (int index = 0; index < quads.length; index++) {
+                    if (backgroundPass != null && backgroundPass.test(index) != (pass == 0)) continue;
+                    int modulation = preserveColor != null && preserveColor.test(index) ? argb | 0xFFFFFF : argb;
+                    renderQuad(tessellator, quads[index], shades[index], colors, modulation);
+                }
             }
 
             tessellator.draw();
@@ -112,13 +154,21 @@ public class JsonItemModelRenderer {
         }
     }
 
-    private void renderQuad(Tessellator tessellator, ModelQuadView quad, float shade, int[] colors) {
+    private void renderQuad(Tessellator tessellator, ModelQuadView quad, float shade, int[] colors, int argb) {
         int tintIndex = quad.getColorIndex();
         int color = tintIndex >= 0 && tintIndex < colors.length ? colors[tintIndex] : UNTINTED;
-        tessellator.setColorOpaque_F(
-            ((color >> 16) & 255) / 255.0F * shade,
-            ((color >> 8) & 255) / 255.0F * shade,
-            (color & 255) / 255.0F * shade);
+        float red = ((color >> 16) & 255) / 255F * shade;
+        float green = ((color >> 8) & 255) / 255F * shade;
+        float blue = (color & 255) / 255F * shade;
+        if (argb == 0xFFFFFFFF) {
+            tessellator.setColorOpaque_F(red, green, blue);
+        } else {
+            tessellator.setColorRGBA_F(
+                red * ((argb >> 16) & 255) / 255F,
+                green * ((argb >> 8) & 255) / 255F,
+                blue * (argb & 255) / 255F,
+                (argb >>> 24) / 255F);
+        }
 
         for (int index = 0; index < 4; index++) {
             tessellator.addVertexWithUV(

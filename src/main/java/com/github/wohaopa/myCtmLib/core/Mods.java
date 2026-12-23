@@ -13,6 +13,7 @@ public enum Mods implements IMod, ITargetMod {
     Automagy("Automagy"),
     Botania("Botania"),
     Forestry("Forestry"),
+    BuildCraftCompat("BuildCraft|Compat"),
     LogisticsPipes("LogisticsPipes"),
     Gendustry("gendustry"),
     OpenComputers("OpenComputers"),

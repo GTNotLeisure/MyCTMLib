@@ -1,8 +1,11 @@
 package com.github.wohaopa.myCtmLib.compat.forestry;
 
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
@@ -14,15 +17,17 @@ import net.minecraftforge.client.MinecraftForgeClient;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.myCtmLib.client.model.JsonItemModel;
-import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
 import com.github.wohaopa.myCtmLib.client.render.item.ISinglePassItemRenderer;
+import com.github.wohaopa.myCtmLib.client.render.item.ItemIconOverlayRenderer;
 import com.github.wohaopa.myCtmLib.client.render.item.JsonItemModelRenderer;
 import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
 
 import cpw.mods.fml.common.Optional;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import forestry.api.apiculture.BeeManager;
@@ -33,18 +38,18 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
 
     public static final BeeJsonModelItemRenderer INSTANCE = new BeeJsonModelItemRenderer();
 
-    private static final String RESOURCE_DOMAIN = "myctmlib";
-    private static final ModelLoc DRONE_MODEL_LOCATION = new ModelLoc(RESOURCE_DOMAIN, "item/bees/drone");
-    private static final ModelLoc PRINCESS_MODEL_LOCATION = new ModelLoc(RESOURCE_DOMAIN, "item/bees/princess");
-    private static final ModelLoc QUEEN_MODEL_LOCATION = new ModelLoc(RESOURCE_DOMAIN, "item/bees/queen");
-    private static final ModelLoc LARVAE_MODEL_LOCATION = new ModelLoc(RESOURCE_DOMAIN, "item/bees/larvae");
-
-    private BakedItem droneModel;
-    private BakedItem princessModel;
-    private BakedItem queenModel;
-    private BakedItem larvaeModel;
+    private final Map<EnumBeeType, BeeFlightModel> models = new EnumMap<>(EnumBeeType.class);
+    private final EnumSet<EnumBeeType> failed = EnumSet.noneOf(EnumBeeType.class);
+    private float tick;
     private final Map<Item, IItemRenderer> fallbackRenderers = new IdentityHashMap<>();
     private final JsonItemModelRenderer modelRenderer = new JsonItemModelRenderer();
+
+    @SubscribeEvent
+    public void startFrame(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.START || !BeeJsonModelPackState.INSTANCE.isEnabled()) return;
+        var gui = Minecraft.getMinecraft().ingameGUI;
+        if (gui != null) tick = gui.getUpdateCounter() + event.renderTickTime;
+    }
 
     public void register(ItemStack stack) {
         IItemRenderer fallback = MinecraftForgeClient.getItemRenderer(stack, ItemRenderType.INVENTORY);
@@ -61,7 +66,7 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
 
     @Override
     public boolean rendersAllPasses(ItemStack stack, ItemRenderType type) {
-        return type != ItemRenderType.FIRST_PERSON_MAP && isJsonModelEnabled(stack);
+        return getModel(stack, type) != null;
     }
 
     @Override
@@ -79,8 +84,10 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
 
     @Override
     public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
-        if (rendersAllPasses(stack, type)) {
-            renderJsonModel(type, stack);
+        BeeFlightModel model = getModel(stack, type);
+        if (model != null) {
+            renderWithEntityRotation(type, () -> modelRenderer.render(type, stack, model.pose(tick)));
+            if (type == ItemRenderType.INVENTORY) drawSpeciesIcons(stack, 0, 0, 0);
             return;
         }
         IItemRenderer fallback = getFallbackRenderer(stack, type);
@@ -90,39 +97,35 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     }
 
     public boolean renderGui(ItemStack stack, int x, int y, float zLevel) {
-        if (!BeeJsonModelPackState.INSTANCE.isEnabled() || stack == null) {
-            return false;
-        }
-        EnumBeeType beeType = getBeeType(stack);
-        if (beeType == null) {
-            return false;
-        }
-        BakedItem model = getModel(beeType);
-        if (model == null) {
-            return false;
-        }
-        modelRenderer.renderGui(stack, model, x, y, zLevel);
+        return renderGui(stack, x, y, zLevel, null, 0xFFFFFFFF);
+    }
+
+    public boolean renderGui(ItemStack stack, int x, int y, float zLevel, int[] tints, int argb) {
+        BeeFlightModel model = getModel(stack, ItemRenderType.INVENTORY);
+        if (model == null) return false;
+        modelRenderer.renderGui(
+            stack,
+            model.pose(tick),
+            x,
+            y,
+            zLevel,
+            tints,
+            argb,
+            argb == 0xFFFFFFFF ? null : model::isCrown,
+            0.82F,
+            model::isGlow);
+        drawSpeciesIcons(stack, x, y, zLevel);
         return true;
     }
 
     @Optional.Method(modid = "Forestry")
     public void renderWithOverlay(ItemRenderType type, ItemStack stack, IIcon overlay) {
-        if (!rendersAllPasses(stack, type)) {
-            return;
-        }
-        EnumBeeType beeType = getBeeType(stack);
-        if (beeType == null) {
-            return;
-        }
-        BakedItem model = getModel(beeType);
+        BeeFlightModel model = getModel(stack, type);
         if (model != null) {
-            renderWithEntityRotation(type, () -> modelRenderer.renderWithOverlay(type, stack, model, overlay));
+            renderWithEntityRotation(
+                type,
+                () -> modelRenderer.renderWithOverlay(type, stack, model.pose(tick), overlay));
         }
-    }
-
-    private boolean isJsonModelEnabled(ItemStack stack) {
-        return BeeJsonModelPackState.INSTANCE.isEnabled() && stack != null
-            && fallbackRenderers.containsKey(stack.getItem());
     }
 
     private IItemRenderer getFallbackRenderer(ItemStack stack, ItemRenderType type) {
@@ -133,17 +136,19 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
         return fallback != null && fallback.handleRenderType(stack, type) ? fallback : null;
     }
 
-    private void renderJsonModel(ItemRenderType type, ItemStack stack) {
-        EnumBeeType beeType = getBeeType(stack);
-        if (beeType == null) {
-            return;
+    private static void drawSpeciesIcons(ItemStack stack, int x, int y, float z) {
+        if (!stack.hasTagCompound()) return;
+        Item item = stack.getItem();
+        IIcon outline = item.getIcon(stack, 0);
+        // Only species with their own sprites add a foreground to the shared Forestry model.
+        if (outline == null || outline.getIconName()
+            .startsWith("forestry:bees/default/")) return;
+        int passes = item.getRenderPasses(stack.getItemDamage());
+        for (int pass = 0; pass < passes; pass++) {
+            IIcon icon = pass == 0 ? outline : item.getIcon(stack, pass);
+            int color = item.getColorFromItemStack(stack, pass);
+            ItemIconOverlayRenderer.drawGuiIcon(icon, x, y, z, 0xFF000000 | color);
         }
-        BakedItem model = getModel(beeType);
-        if (model == null) {
-            return;
-        }
-
-        renderWithEntityRotation(type, () -> modelRenderer.render(type, stack, model));
     }
 
     private void renderWithEntityRotation(ItemRenderType type, Runnable render) {
@@ -169,53 +174,32 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     }
 
     public void clearModels() {
-        droneModel = null;
-        princessModel = null;
-        queenModel = null;
-        larvaeModel = null;
+        models.clear();
+        failed.clear();
+        BeeGuiItemLayerRenderer.clearSpecies();
     }
 
     @Optional.Method(modid = "Forestry")
-    private BakedItem getModel(EnumBeeType beeType) {
-        return switch (beeType) {
-            case DRONE -> getDroneModel();
-            case PRINCESS -> getPrincessModel();
-            case QUEEN -> getQueenModel();
-            case LARVAE -> getLarvaeModel();
-            default -> null;
-        };
-    }
-
-    private BakedItem getDroneModel() {
-        if (droneModel == null) {
-            droneModel = bake(DRONE_MODEL_LOCATION);
+    private BeeFlightModel getModel(ItemStack stack, ItemRenderType renderType) {
+        if (renderType == ItemRenderType.FIRST_PERSON_MAP || !BeeJsonModelPackState.INSTANCE.isEnabled()
+            || stack == null
+            || !fallbackRenderers.containsKey(stack.getItem())) return null;
+        EnumBeeType type = getBeeType(stack);
+        if (type == null || type == EnumBeeType.NONE || failed.contains(type)) return null;
+        BeeFlightModel model = models.get(type);
+        if (model == null) {
+            try {
+                var location = new ModelLoc(MyCTMLib.MODID, "item/bees/" + type.getName());
+                var json = ModelRegistry.getJSONModel(location);
+                if (json == null) return null;
+                model = new BeeFlightModel(json);
+                models.put(type, model);
+            } catch (RuntimeException exception) {
+                failed.add(type);
+                MyCTMLib.LOG.warn("Cannot bake {} bee model, keeping the original renderer", type, exception);
+                return null;
+            }
         }
-        return droneModel;
+        return model;
     }
-
-    private BakedItem getPrincessModel() {
-        if (princessModel == null) {
-            princessModel = bake(PRINCESS_MODEL_LOCATION);
-        }
-        return princessModel;
-    }
-
-    private BakedItem getQueenModel() {
-        if (queenModel == null) {
-            queenModel = bake(QUEEN_MODEL_LOCATION);
-        }
-        return queenModel;
-    }
-
-    private BakedItem getLarvaeModel() {
-        if (larvaeModel == null) {
-            larvaeModel = bake(LARVAE_MODEL_LOCATION);
-        }
-        return larvaeModel;
-    }
-
-    private BakedItem bake(ModelLoc location) {
-        return new JsonItemModel(ModelRegistry.getJSONModel(location)).bakeItem();
-    }
-
 }

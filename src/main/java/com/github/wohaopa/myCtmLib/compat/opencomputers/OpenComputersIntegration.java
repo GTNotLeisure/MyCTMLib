@@ -20,7 +20,7 @@ public class OpenComputersIntegration {
     @Optional.Method(modid = "OpenComputers")
     public static void registerItemRenderer() {
         ItemInfo descriptor = Items.get("beekeeperUpgrade");
-        ItemStack bee = ForestryIntegration.getGuiIconStack("analyzer/drone");
+        ItemStack bee = ForestryIntegration.getGuiIconStack("forestry:analyzer/drone");
         if (descriptor == null || bee == null) {
             return;
         }

@@ -24,6 +24,7 @@ import com.github.wohaopa.myCtmLib.compat.galacticraft.GalacticraftIntegration;
 import com.github.wohaopa.myCtmLib.compat.galacticraft.GalacticraftModels;
 import com.github.wohaopa.myCtmLib.compat.galacticraft.NasaWorkbenchModels;
 import com.github.wohaopa.myCtmLib.compat.galacticraft.RocketModels;
+import com.github.wohaopa.myCtmLib.compat.kubaTech.MegaApiaryBeeRenderer;
 import com.github.wohaopa.myCtmLib.compat.opencomputers.OpenComputersIntegration;
 import com.github.wohaopa.myCtmLib.compat.projectred.ProjectRedTorchFeature;
 import com.github.wohaopa.myCtmLib.core.Mods;
@@ -67,6 +68,7 @@ public class ClientLifecycle {
             manager.registerReloadListener(BeeJsonModelPackState.INSTANCE);
             if (Mods.Forestry.isModLoaded()) {
                 ForestryIntegration.registerResources(manager);
+                if (Mods.Gregtech.isModLoaded()) manager.registerReloadListener(MegaApiaryBeeRenderer.INSTANCE);
             }
         }
         if (Mods.Forestry.isModLoaded()) {

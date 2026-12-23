@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 
 import org.lwjgl.opengl.GL11;
@@ -19,6 +20,52 @@ public class ItemIconOverlayRenderer {
 
     private BakedItem cachedModel;
     private float backZ;
+
+    public static void drawGuiIcon(IIcon icon, float x, float y, float z, int argb) {
+        if (icon == null) return;
+        GL11.glPushMatrix();
+        GL11.glPushAttrib(GL11.GL_CURRENT_BIT);
+        try {
+            GL11.glTranslatef(x, y, z);
+            GL11.glColor4ub((byte) (argb >> 16), (byte) (argb >> 8), (byte) argb, (byte) (argb >>> 24));
+            drawGuiTexture(
+                TextureMap.locationItemsTexture,
+                icon.getMinU(),
+                icon.getMinV(),
+                icon.getMaxU(),
+                icon.getMaxV());
+        } finally {
+            GL11.glPopAttrib();
+            GL11.glPopMatrix();
+        }
+    }
+
+    public static void drawGuiTexture(ResourceLocation texture, float u0, float v0, float u1, float v1) {
+        GL11.glPushAttrib(
+            GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+        try {
+            Minecraft.getMinecraft()
+                .getTextureManager()
+                .bindTexture(texture);
+            GL11.glEnable(GL11.GL_TEXTURE_2D);
+            GL11.glEnable(GL11.GL_BLEND);
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glDisable(GL11.GL_CULL_FACE);
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
+            GL11.glDepthMask(false);
+            GL11.glDisable(GL11.GL_ALPHA_TEST);
+            Tessellator tessellator = Tessellator.instance;
+            tessellator.startDrawingQuads();
+            tessellator.addVertexWithUV(0, 16, 0, u0, v1);
+            tessellator.addVertexWithUV(16, 16, 0, u1, v1);
+            tessellator.addVertexWithUV(16, 0, 0, u1, v0);
+            tessellator.addVertexWithUV(0, 0, 0, u0, v0);
+            tessellator.draw();
+        } finally {
+            GL11.glPopAttrib();
+        }
+    }
 
     public void renderUnderlay(ItemRenderType type, BakedItem model, IIcon icon) {
         if (icon == null) {

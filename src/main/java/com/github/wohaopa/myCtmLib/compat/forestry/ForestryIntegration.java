@@ -4,8 +4,10 @@ import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.item.ItemStack;
 
 import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.core.Mods;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -24,19 +26,22 @@ public class ForestryIntegration {
     private static ItemStack droneGuiStack;
     private static ItemStack queenGuiStack;
     private static ItemStack princessGuiStack;
-    private static ItemStack larvaeGuiStack;
 
     @Optional.Method(modid = "Forestry")
     public static ItemStack getGuiIconStack(String iconName) {
         if (iconName == null || PluginApiculture.items == null) {
             return null;
         }
-        String normalized = iconName.startsWith("forestry:") ? iconName.substring("forestry:".length()) : iconName;
-        return switch (normalized) {
-            case "errors/noDrone", "errors/noSpecimen", "analyzer/bee", "analyzer/drone", "analyzer/item", "analyzer/pure_breed" -> droneGuiStack;
-            case "errors/noQueen", "analyzer/queen" -> queenGuiStack;
-            case "analyzer/princess" -> princessGuiStack;
-            case "analyzer/larvae" -> larvaeGuiStack;
+        // Match only the sprites depicting bees, including crossed-out bees on filter and error icons.
+        return switch (iconName) {
+            case "forestry:errors/noDrone", "forestry:errors/noSpecimen" -> droneGuiStack;
+            case "forestry:errors/noQueen" -> queenGuiStack;
+            case "forestry:analyzer/bee", "buildcraftcompat:propolisPipe/bee" -> droneGuiStack;
+            case "forestry:analyzer/drone", "buildcraftcompat:propolisPipe/drone" -> droneGuiStack;
+            case "forestry:analyzer/item", "buildcraftcompat:propolisPipe/item" -> droneGuiStack;
+            case "forestry:analyzer/pure_breed", "buildcraftcompat:propolisPipe/pure_breed" -> droneGuiStack;
+            case "forestry:analyzer/queen", "buildcraftcompat:propolisPipe/queen" -> queenGuiStack;
+            case "forestry:analyzer/princess", "buildcraftcompat:propolisPipe/princess" -> princessGuiStack;
             default -> null;
         };
     }
@@ -60,6 +65,10 @@ public class ForestryIntegration {
     public static void registerResources(IReloadableResourceManager manager) {
         ModelRegistry.registerModid(MyCTMLib.MODID);
         manager.registerReloadListener(BeeJsonModelItemRenderer.INSTANCE);
+        if (Mods.Gregtech.isModLoaded()) manager.registerReloadListener(BeeGuiTexture::reload);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(BeeJsonModelItemRenderer.INSTANCE);
     }
 
     @Optional.Method(modid = "Forestry")
@@ -71,11 +80,10 @@ public class ForestryIntegration {
         droneGuiStack = new ItemStack(PluginApiculture.items.beeDroneGE);
         princessGuiStack = new ItemStack(PluginApiculture.items.beePrincessGE);
         queenGuiStack = new ItemStack(PluginApiculture.items.beeQueenGE);
-        larvaeGuiStack = new ItemStack(PluginApiculture.items.beeLarvaeGE);
         renderer.register(droneGuiStack);
         renderer.register(princessGuiStack);
         renderer.register(queenGuiStack);
-        renderer.register(larvaeGuiStack);
+        renderer.register(new ItemStack(PluginApiculture.items.beeLarvaeGE));
         MyCTMLib.LOG.info("Registered JSON bee item renderer.");
     }
 }

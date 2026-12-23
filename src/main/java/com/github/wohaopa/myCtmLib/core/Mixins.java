@@ -11,6 +11,7 @@ public enum Mixins implements IMixins {
             "minecraft.AccessorTextureMap",
             "minecraft.AccessorMinecraft",
             "minecraft.AccessorSimpleResource",
+            "minecraft.MixinGuiBeeHint",
             "minecraft.MixinItemRenderer",
             "minecraft.MixinRenderBlocks",
             "minecraft.MixinRenderBlocksComparator",
@@ -28,6 +29,21 @@ public enum Mixins implements IMixins {
     FORESTRY(new MixinBuilder("Forestry client mixins")
         .addClientMixins("forestry.MixinForestryLedger", "forestry.AccessorTileForestry")
         .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Forestry)),
+
+    BUILDCRAFT_FORESTRY(new MixinBuilder("BuildCraft Compat propolis pipe bee icons")
+        .addClientMixins(
+            "buildCraftCompat.AccessorWidget",
+            "buildCraftCompat.MixinPropolisTypeSlot",
+            "buildCraftCompat.MixinPropolisSpeciesSlot")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.BuildCraftCompat)
+        .addRequiredMod(Mods.Forestry)),
+
+    GREGTECH_FORESTRY(new MixinBuilder("GregTech bee icons and mega apiary flight")
+        .addClientMixins("modularUI.MixinBeeSlotTexture", "kubaTech.MixinMegaApiaryBeesRenderer")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Gregtech)
         .addRequiredMod(Mods.Forestry)),
 
     BOTANIA(new MixinBuilder("Botania JSON block models")
@@ -70,12 +86,14 @@ public enum Mixins implements IMixins {
     LOGISTICS_PIPES(new MixinBuilder("LogisticsPipes bee GUI item layer mixins")
         .addClientMixins("logisticsPipes.MixinGuiApiaristSinkTypeSlot", "logisticsPipes.MixinGuiApiaristSink")
         .setPhase(Phase.LATE)
-        .addRequiredMod(Mods.LogisticsPipes)),
+        .addRequiredMod(Mods.LogisticsPipes)
+        .addRequiredMod(Mods.Forestry)),
 
     GENDUSTRY(new MixinBuilder("gendustry bee GUI item layer mixin")
         .addClientMixins("gendustry.MixinGendustryWidgetContainerWindow")
         .setPhase(Phase.LATE)
-        .addRequiredMod(Mods.Gendustry)),
+        .addRequiredMod(Mods.Gendustry)
+        .addRequiredMod(Mods.Forestry)),
 
     GREGTECH(new MixinBuilder("GregTech compatibility mixins")
         .addCommonMixins("gregtech.AccessorGTSidedTextureRender", "gregtech.AccessorGTMultiTextureRender")

@@ -20,6 +20,9 @@ Edit `pack.mcmeta` at the root of an active resource pack using UTF-8. For an ex
     },
     "enableProjectRedJsonModels": true,
     "enableBeeJsonModels": true,
+    "enableKubaTechJsonModels": {
+      "mega_industrial_apiary": true
+    },
     "enableAe2JsonModels": {
       "drive": true,
       "chest": true,
@@ -89,6 +92,27 @@ Edit `pack.mcmeta` at the root of an active resource pack using UTF-8. For an ex
 - Enable the pack under **Options > Resource Packs**, then press **F3 + T** to apply changes.
 - Higher-priority packs override individual switches. An omitted switch can inherit a lower-priority value; use `false` to explicitly disable it. Server packs have the highest priority.
 - Models will fall back to their original rendering if loading fails.
+- `enableKubaTechJsonModels.mega_industrial_apiary` enables four flying bees inside an active KubaTech Mega Industrial Apiary. It defaults to `false` and works independently of `enableBeeJsonModels`.
+
+Bee slot colors can be supplied by the same `pack.mcmeta`. The `light` and `dark` objects are selected from the slot texture brightness, so resource packs can keep separate colors for bright and dark UI themes.
+
+```json
+{
+  "myctmlib": {
+    "enableBeeJsonModels": true,
+    "beeGuiColors": {
+      "light": {
+        "drone_slot": "#C7C7C7",
+        "queen_slot": "#C7C7C7"
+      },
+      "dark": {
+        "drone_slot": "#686868",
+        "queen_slot": "#686868"
+      }
+    }
+  }
+}
+```
 
 ## Credit
 
