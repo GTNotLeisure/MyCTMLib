@@ -156,10 +156,6 @@ These two skins are opt-in. The existing drone, princess, queen and larvae model
 }
 ```
 
-The four switches above default to `false`. Each `_effects` switch adds Avaritia's inventory halo and a masked star field to the corresponding enabled skin. Without Avaritia, both animated skins work on their own. White multipliers preserve the original palette. The outline multiplier also affects the rim.
-
-Override files under `assets/myctmlib/textures/items/bees/cosmic_neutronium/` or `assets/myctmlib/textures/items/bees/infinity/`. Each directory contains `bee_body.png`, `bee_outline.png` (stripes and legs), `bee_rim.png` (outer edge), `bee_body2.png` (drone and larvae details), `princess_body2.png` and `queen_body2.png`. Packs can replace individual files. Include matching `.png.mcmeta` files for animated layers. Infinity uses nine synchronized frames and `animation.interpolate` to transition from a diagonal rainbow to silver and back in 32 ticks (1.6 seconds at 20 TPS).
-
 ## Credit
 
 | Model and Texture Original Repositories | License |
