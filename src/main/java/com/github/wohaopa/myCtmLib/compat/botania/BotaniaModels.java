@@ -16,6 +16,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.github.wohaopa.myCtmLib.MyCTMLib;
 import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel;
 import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
 import com.github.wohaopa.myCtmLib.client.model.ModelOrientation;
 import com.github.wohaopa.myCtmLib.client.resource.JsonModelResources;
 import com.github.wohaopa.myCtmLib.client.resource.ResourcePackFeatureGroup;
@@ -81,8 +83,9 @@ public class BotaniaModels {
         "enableBotaniaJsonModels",
         GROUPS.keySet());
 
-    private final Map<String, JsonBlockModel> pending = new HashMap<>();
+    private final Map<String, JsonItemModel> pending = new HashMap<>();
     private volatile Map<String, BakedBlock> models = Map.of();
+    private volatile Map<String, BakedItem> items = Map.of();
 
     private BotaniaModels() {}
 
@@ -94,6 +97,7 @@ public class BotaniaModels {
         groups.put("mana_pool", POOLS);
         groups.put("pump", List.of("pump", "pump_head"));
         groups.put("brewery", List.of("brewery", "brewery_plate"));
+        groups.put("mana_blaster", List.of("item/mana_blaster_noclip", "item/mana_blaster_clip"));
         groups.put("eye_of_the_ancients", List.of("eye_of_the_ancients"));
         groups.put("life_imbuer", List.of("life_imbuer"));
         groups.put("corporea_index", List.of("corporea_index", "corporea_index_cube"));
@@ -153,6 +157,10 @@ public class BotaniaModels {
         return INSTANCE.models.get(name);
     }
 
+    public static BakedItem item(String name) {
+        return INSTANCE.items.get(name);
+    }
+
     public static BakedBlock apothecary(int meta, boolean mossy) {
         if (mossy) return get("apothecary_mossy");
         return meta >= 0 && meta < APOTHECARIES.size() - 1 ? get(APOTHECARIES.get(meta)) : null;
@@ -166,6 +174,7 @@ public class BotaniaModels {
     public void beforeStitch(TextureStitchEvent.Pre event) {
         if (event.map.getTextureType() != 0) return;
         models = Map.of();
+        items = Map.of();
         pending.clear();
         if (((AccessorTextureMap) event.map).myctmlib$isSkippingFirstLoad()) return;
         var manager = Minecraft.getMinecraft()
@@ -179,9 +188,14 @@ public class BotaniaModels {
 
     private void load(JsonModelResources resources, TextureMap atlas, String name) {
         try {
-            var model = new JsonBlockModel(resources.load(ModelLoc.fromStr("myctmlib:block/botania/" + name)));
+            boolean item = name.startsWith("item/");
+            String path = item ? "item/botania/" + name.substring("item/".length()) : "block/botania/" + name;
+            var source = resources.load(new ModelLoc("myctmlib", path));
+            JsonItemModel model = item ? new JsonItemModel(source) : new JsonBlockModel(source);
             for (String texture : model.getTextures()
-                .values()) JsonModelResources.registerTexture(atlas, texture);
+                .values()) {
+                if (!texture.startsWith("#")) JsonModelResources.registerTexture(atlas, texture);
+            }
             pending.put(name, model);
         } catch (RuntimeException exception) {
             MyCTMLib.LOG.warn("Cannot load Botania model {}", name, exception);
@@ -192,25 +206,33 @@ public class BotaniaModels {
     public void afterStitch(TextureStitchEvent.Post event) {
         if (event.map.getTextureType() != 0 || pending.isEmpty()) return;
         Map<String, BakedBlock> baked = new HashMap<>();
+        Map<String, BakedItem> bakedItems = new HashMap<>();
         pending.forEach((name, model) -> {
             try {
                 for (String texture : model.getTextures()
                     .values()) {
-                    if ("missingno".equals(
+                    if (!texture.startsWith("#") && "missingno".equals(
                         event.map.getAtlasSprite(texture)
                             .getIconName())) {
                         throw new JsonParseException("Missing Botania texture " + texture);
                     }
                 }
-                var block = model.bakeBlock(UNROTATED);
-                if (block.item()
-                    .quads().length == 0) throw new JsonParseException("Empty Botania model " + name);
-                baked.put(name, block);
+                if (model instanceof JsonBlockModel block) {
+                    var result = block.bakeBlock(UNROTATED);
+                    if (result.item()
+                        .quads().length == 0) throw new JsonParseException("Empty Botania model " + name);
+                    baked.put(name, result);
+                } else {
+                    var result = model.bakeItem();
+                    if (result.quads().length == 0) throw new JsonParseException("Empty Botania model " + name);
+                    bakedItems.put(name.substring("item/".length()), result);
+                }
             } catch (RuntimeException exception) {
                 MyCTMLib.LOG.warn("Cannot bake Botania model {}", name, exception);
             }
         });
         pending.clear();
         models = Map.copyOf(baked);
+        items = Map.copyOf(bakedItems);
     }
 }

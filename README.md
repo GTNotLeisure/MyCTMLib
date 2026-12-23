@@ -50,6 +50,7 @@ Edit `pack.mcmeta` at the root of an active resource pack using UTF-8. For an ex
       "corporea_crystal_cube": true,
       "hovering_hourglass": true,
       "livingwood_avatar": true,
+      "mana_blaster": true,
       "mana_spreader": true,
       "redstone_spreader": true,
       "elven_spreader": true,

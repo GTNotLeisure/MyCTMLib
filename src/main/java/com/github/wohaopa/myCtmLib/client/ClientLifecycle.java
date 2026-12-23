@@ -14,6 +14,7 @@ import com.github.wohaopa.myCtmLib.client.resource.MinecraftModelPackState;
 import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer;
 import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
 import com.github.wohaopa.myCtmLib.compat.ae2.Ae2Integration;
+import com.github.wohaopa.myCtmLib.compat.botania.BotaniaBlasterRenderer;
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaBlockRenderer;
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaModels;
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaSpreaderRenderer;
@@ -74,7 +75,10 @@ public class ClientLifecycle {
     }
 
     public static void loadComplete() {
-        if (Mods.Botania.isModLoaded()) BotaniaSpreaderRenderer.register();
+        if (Mods.Botania.isModLoaded()) {
+            BotaniaSpreaderRenderer.register();
+            BotaniaBlasterRenderer.register();
+        }
         if (Minecraft.getMinecraft()
             .getResourceManager() instanceof IReloadableResourceManager resources) {
             CompactLayoutTable.register(resources);
