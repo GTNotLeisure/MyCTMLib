@@ -15,6 +15,7 @@ public class BotaniaBlockRenderer implements ISimpleBlockRenderingHandler {
 
     public static final BotaniaBlockRenderer RUNIC_ALTAR = new BotaniaBlockRenderer("runic_altar");
     public static final BotaniaBlockRenderer DISTRIBUTOR = new BotaniaBlockRenderer("mana_distributor");
+    public static final BotaniaBlockRenderer ANCIENT_EYE = new BotaniaBlockRenderer("eye_of_the_ancients");
 
     private static final int[] NO_TINTS = {};
     private static final ThreadLocal<JsonBlockModelRenderer> RENDERER = ThreadLocal
@@ -30,6 +31,7 @@ public class BotaniaBlockRenderer implements ISimpleBlockRenderingHandler {
     public static void register() {
         RenderingRegistry.registerBlockHandler(RUNIC_ALTAR);
         RenderingRegistry.registerBlockHandler(DISTRIBUTOR);
+        RenderingRegistry.registerBlockHandler(ANCIENT_EYE);
     }
 
     public boolean isEnabled() {

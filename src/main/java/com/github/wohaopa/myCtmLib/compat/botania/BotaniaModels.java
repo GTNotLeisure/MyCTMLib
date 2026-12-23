@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -24,6 +25,7 @@ import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import vazkii.botania.client.lib.LibResources;
 
 public class BotaniaModels {
 
@@ -43,6 +45,17 @@ public class BotaniaModels {
         "apothecary_mesa",
         "apothecary_mossy");
     private static final List<String> POOLS = List.of("mana_pool", "creative_pool", "diluted_pool", "fabulous_pool");
+    private static final Map<ResourceLocation, String> AVATAR_OVERLAYS = Map.of(
+        new ResourceLocation(LibResources.MODEL_AVATAR_DIVINING),
+        "avatar_divining",
+        new ResourceLocation(LibResources.MODEL_AVATAR_FIRE),
+        "avatar_fire",
+        new ResourceLocation(LibResources.MODEL_AVATAR_MISSILE),
+        "avatar_missile",
+        new ResourceLocation(LibResources.MODEL_AVATAR_RAINBOW),
+        "avatar_rainbow",
+        new ResourceLocation(LibResources.MODEL_AVATAR_TORNADO),
+        "avatar_tornado");
     private static final List<String> PADDING = Stream
         .of(
             "white",
@@ -81,6 +94,16 @@ public class BotaniaModels {
         groups.put("mana_pool", POOLS);
         groups.put("pump", List.of("pump", "pump_head"));
         groups.put("brewery", List.of("brewery", "brewery_plate"));
+        groups.put("eye_of_the_ancients", List.of("eye_of_the_ancients"));
+        groups.put("life_imbuer", List.of("life_imbuer"));
+        groups.put("corporea_index", List.of("corporea_index", "corporea_index_cube"));
+        groups.put("corporea_crystal_cube", List.of("corporea_crystal_cube", "corporea_crystal_cube_glass"));
+        groups.put(
+            "hovering_hourglass",
+            List.of("hovering_hourglass", "hovering_hourglass_glass", "hovering_hourglass_sand"));
+        var avatar = new ArrayList<>(AVATAR_OVERLAYS.values());
+        avatar.add("livingwood_avatar");
+        groups.put("livingwood_avatar", List.copyOf(avatar));
         for (String pylon : List.of("mana_pylon", "natura_pylon", "gaia_pylon")) {
             groups.put(pylon, List.of(pylon, pylon + "_ring"));
         }
@@ -119,6 +142,11 @@ public class BotaniaModels {
 
     public static BakedBlock padding(int color) {
         return color >= 0 && color < PADDING.size() ? get(PADDING.get(color)) : null;
+    }
+
+    public static BakedBlock avatarOverlay(ResourceLocation texture) {
+        String name = AVATAR_OVERLAYS.get(texture);
+        return name == null ? null : get(name);
     }
 
     public static BakedBlock get(String name) {

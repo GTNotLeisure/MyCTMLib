@@ -34,7 +34,13 @@ public enum Mixins implements IMixins {
         .addClientMixins(
             "botania.MixinBlockRuneAltar",
             "botania.MixinBlockDistributor",
+            "botania.MixinBlockForestEye",
             "botania.MixinModelBrewery",
+            "botania.MixinModelSpawnerClaw",
+            "botania.MixinModelCrystalCube",
+            "botania.MixinRenderTileAvatar",
+            "botania.MixinRenderTileCorporeaIndex",
+            "botania.MixinRenderTileHourglass",
             "botania.MixinRenderTileSpreader",
             "botania.MixinRenderTileAltar",
             "botania.MixinRenderTilePool",

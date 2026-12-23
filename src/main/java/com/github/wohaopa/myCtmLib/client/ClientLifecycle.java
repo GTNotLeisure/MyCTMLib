@@ -16,6 +16,7 @@ import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerial
 import com.github.wohaopa.myCtmLib.compat.ae2.Ae2Integration;
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaBlockRenderer;
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaModels;
+import com.github.wohaopa.myCtmLib.compat.botania.BotaniaSpreaderRenderer;
 import com.github.wohaopa.myCtmLib.compat.forestry.ForestryIntegration;
 import com.github.wohaopa.myCtmLib.compat.forestry.machine.ForestryMachineIntegration;
 import com.github.wohaopa.myCtmLib.compat.galacticraft.GalacticraftIntegration;
@@ -73,6 +74,7 @@ public class ClientLifecycle {
     }
 
     public static void loadComplete() {
+        if (Mods.Botania.isModLoaded()) BotaniaSpreaderRenderer.register();
         if (Minecraft.getMinecraft()
             .getResourceManager() instanceof IReloadableResourceManager resources) {
             CompactLayoutTable.register(resources);

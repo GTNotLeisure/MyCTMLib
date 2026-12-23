@@ -5,12 +5,14 @@ import net.minecraft.client.model.ModelRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaModels;
 import com.github.wohaopa.myCtmLib.compat.botania.BotaniaTileRenderer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
+import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.client.model.ModelBrewery;
 
 @Mixin(value = ModelBrewery.class, remap = false)
@@ -21,6 +23,14 @@ public abstract class MixinModelBrewery {
 
     @Shadow
     private ModelRenderer Plate;
+
+    @ModifyVariable(method = "render", at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 1)
+    private double myctmlib$animateInventory(double time) {
+        // The legacy inventory renderer passes -1 to freeze the stand and all trays.
+        if (time != -1 || BotaniaModels.get("brewery") == null || BotaniaModels.get("brewery_plate") == null)
+            return time;
+        return ClientTickHandler.ticksInGame + ClientTickHandler.partialTicks;
+    }
 
     @WrapOperation(
         method = "render",

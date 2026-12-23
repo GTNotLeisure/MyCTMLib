@@ -1,0 +1,6 @@
+{
+  "parent": "myctmlib:block/botania/livingwood_avatar",
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/avatar_fire"
+  }
+}

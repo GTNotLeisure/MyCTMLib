@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "bottom": "myctmlib:blocks/botania/eye_of_the_ancients_bottom",
+    "east": "myctmlib:blocks/botania/eye_of_the_ancients_east",
+    "north": "myctmlib:blocks/botania/eye_of_the_ancients_north",
+    "south": "myctmlib:blocks/botania/eye_of_the_ancients_south",
+    "top": "myctmlib:blocks/botania/eye_of_the_ancients_top",
+    "west": "myctmlib:blocks/botania/eye_of_the_ancients_west",
+    "particle": "#top"
+  },
+  "elements": [
+    {
+      "name": "Cube",
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "down": { "texture": "#top", "uv": [4, 4, 12, 12] },
+        "up": { "texture": "#bottom", "uv": [4, 4, 12, 12] },
+        "north": { "texture": "#north", "uv": [4, 4, 12, 12] },
+        "south": { "texture": "#south", "uv": [4, 4, 12, 12] },
+        "west": { "texture": "#west", "uv": [4, 4, 12, 12] },
+        "east": { "texture": "#east", "uv": [4, 4, 12, 12] }
+      }
+    }
+  ]
+}
