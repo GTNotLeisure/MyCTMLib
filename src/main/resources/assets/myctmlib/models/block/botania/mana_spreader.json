@@ -1,0 +1,9 @@
+{
+  "parent": "myctmlib:block/botania/shapes/spreader",
+  "textures": {
+    "back": "myctmlib:blocks/botania/mana_spreader_back",
+    "inside": "myctmlib:blocks/botania/stripped_livingwood_log",
+    "outside": "myctmlib:blocks/botania/livingwood_log",
+    "side": "myctmlib:blocks/botania/mana_spreader_side"
+  }
+}

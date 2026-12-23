@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.minecraft;
+package com.github.wohaopa.myCtmLib.mixins.early.minecraft;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.github.wohaopa.MyCTMLib.client.render.block.AutomagyTorchRenderer;
-import com.github.wohaopa.MyCTMLib.client.render.block.RedstoneTorchRenderer;
+import com.github.wohaopa.myCtmLib.client.render.block.AutomagyTorchRenderer;
+import com.github.wohaopa.myCtmLib.client.render.block.RedstoneTorchRenderer;
 
 @Mixin(value = RenderBlocks.class, priority = 1100, remap = true)
 public abstract class MixinRenderBlocksTorch {

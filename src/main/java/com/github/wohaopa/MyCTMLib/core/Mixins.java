@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.core;
+package com.github.wohaopa.myCtmLib.core;
 
 import com.gtnewhorizon.gtnhmixins.builders.IMixins;
 import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
@@ -34,6 +34,8 @@ public enum Mixins implements IMixins {
         .addClientMixins(
             "botania.MixinBlockRuneAltar",
             "botania.MixinBlockDistributor",
+            "botania.MixinModelBrewery",
+            "botania.MixinRenderTileSpreader",
             "botania.MixinRenderTileAltar",
             "botania.MixinRenderTilePool",
             "botania.MixinRenderTilePump",

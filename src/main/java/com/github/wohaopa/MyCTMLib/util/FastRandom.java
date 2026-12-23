@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.util;
+package com.github.wohaopa.myCtmLib.util;
 
 public class FastRandom {
 

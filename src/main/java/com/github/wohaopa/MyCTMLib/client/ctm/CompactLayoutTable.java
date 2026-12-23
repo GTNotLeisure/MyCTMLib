@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.ctm;
+package com.github.wohaopa.myCtmLib.client.ctm;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -17,7 +17,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.core.Mods;
+import com.github.wohaopa.myCtmLib.core.Mods;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

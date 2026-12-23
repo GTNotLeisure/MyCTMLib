@@ -1,0 +1,9 @@
+{
+  "parent": "myctmlib:block/botania/shapes/spreader",
+  "textures": {
+    "back": "myctmlib:blocks/botania/elven_spreader_back",
+    "inside": "myctmlib:blocks/botania/stripped_dreamwood_log_3",
+    "outside": "myctmlib:blocks/botania/dreamwood_log_3",
+    "side": "myctmlib:blocks/botania/elven_spreader_side"
+  }
+}

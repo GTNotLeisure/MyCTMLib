@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.angelica;
+package com.github.wohaopa.myCtmLib.mixins.early.angelica;
 
 import net.minecraft.util.IIcon;
 
@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
-import com.github.wohaopa.MyCTMLib.compat.angelica.CtmPackPriority;
+import com.github.wohaopa.myCtmLib.client.ctm.Textures;
+import com.github.wohaopa.myCtmLib.compat.angelica.CtmPackPriority;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.prupe.mcpatcher.ctm.RenderBlockState;

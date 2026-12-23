@@ -1,8 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8.3-GTNH",
-  "package": "com.github.wohaopa.MyCTMLib.mixins.early",
-  "refmap": "mixins.MyCTMLib.refmap.json",
+  "package": "com.github.wohaopa.myCtmLib.mixins.early",
+  "refmap": "mixins.myctmlib.refmap.json",
   "target": "@env(DEFAULT)",
   "injectors":{
     "maxShiftBy": 5

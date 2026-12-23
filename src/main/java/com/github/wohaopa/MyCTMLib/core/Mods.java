@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.core;
+package com.github.wohaopa.myCtmLib.core;
 
 import java.util.Locale;
 

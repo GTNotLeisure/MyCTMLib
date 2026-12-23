@@ -1,14 +1,14 @@
-package com.github.wohaopa.MyCTMLib.compat.ae2.model;
+package com.github.wohaopa.myCtmLib.compat.ae2.model;
 
 import java.util.Map;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.compat.thaumicenergistics.EssentiaCellModels;
-import com.github.wohaopa.MyCTMLib.core.Mods;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.compat.thaumicenergistics.EssentiaCellModels;
+import com.github.wohaopa.myCtmLib.core.Mods;
 
 import appeng.api.AEApi;
 import appeng.api.definitions.IItems;

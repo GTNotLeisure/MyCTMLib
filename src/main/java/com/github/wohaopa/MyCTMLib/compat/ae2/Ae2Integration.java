@@ -1,9 +1,9 @@
-package com.github.wohaopa.MyCTMLib.compat.ae2;
+package com.github.wohaopa.myCtmLib.compat.ae2;
 
 import net.minecraftforge.common.MinecraftForge;
 
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary;
-import com.github.wohaopa.MyCTMLib.compat.ae2.render.Ae2ItemRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary;
+import com.github.wohaopa.myCtmLib.compat.ae2.render.Ae2ItemRenderer;
 
 import appeng.api.AEApi;
 import appeng.api.definitions.IBlocks;

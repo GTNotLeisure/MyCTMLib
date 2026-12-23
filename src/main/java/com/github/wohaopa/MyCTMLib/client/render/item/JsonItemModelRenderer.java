@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.render.item;
+package com.github.wohaopa.myCtmLib.client.render.item;
 
 import java.util.Arrays;
 
@@ -11,7 +11,7 @@ import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel.BakedItem;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
 import com.gtnewhorizon.gtnhlib.client.renderer.cel.model.quad.ModelQuadView;
 
 import cpw.mods.fml.relauncher.Side;

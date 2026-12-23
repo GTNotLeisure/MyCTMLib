@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.gregtech;
+package com.github.wohaopa.myCtmLib.mixins.late.gregtech;
 
 import net.minecraft.util.IIcon;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -6,9 +6,9 @@ import net.minecraftforge.common.util.ForgeDirection;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-import com.github.wohaopa.MyCTMLib.client.ctm.LayeredFaceRender;
-import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
-import com.github.wohaopa.MyCTMLib.compat.gregtech.GTNHIntegrationHelper;
+import com.github.wohaopa.myCtmLib.client.ctm.LayeredFaceRender;
+import com.github.wohaopa.myCtmLib.client.ctm.Textures;
+import com.github.wohaopa.myCtmLib.compat.gregtech.GTNHIntegrationHelper;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 

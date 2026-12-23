@@ -1,8 +1,8 @@
-package com.github.wohaopa.MyCTMLib.compat.ic2;
+package com.github.wohaopa.myCtmLib.compat.ic2;
 
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmAltMap;
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmIconMap;
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmReplaceMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmAltMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmIconMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmReplaceMap;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,13 +15,13 @@ import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.SimpleResource;
 import net.minecraft.util.ResourceLocation;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmConfig;
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
-import com.github.wohaopa.MyCTMLib.client.texture.InterpolatedIcon;
-import com.github.wohaopa.MyCTMLib.client.texture.NewTextureAtlasSprite;
-import com.github.wohaopa.MyCTMLib.config.ModConfig;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorSimpleResource;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmConfig;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmIconManager;
+import com.github.wohaopa.myCtmLib.client.texture.InterpolatedIcon;
+import com.github.wohaopa.myCtmLib.client.texture.NewTextureAtlasSprite;
+import com.github.wohaopa.myCtmLib.config.ModConfig;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorSimpleResource;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 

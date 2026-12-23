@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.entity.Entity;

@@ -1,6 +1,6 @@
-package com.github.wohaopa.MyCTMLib.config;
+package com.github.wohaopa.myCtmLib.config;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
 import com.gtnewhorizon.gtnhlib.config.Config;
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;

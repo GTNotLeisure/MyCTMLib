@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import java.util.Map;
 import java.util.Set;
@@ -12,9 +12,9 @@ import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 import net.minecraftforge.client.MinecraftForgeClient;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.model.QuadModel;
-import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.QuadModel;
+import com.github.wohaopa.myCtmLib.client.resource.JsonModelResources;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 

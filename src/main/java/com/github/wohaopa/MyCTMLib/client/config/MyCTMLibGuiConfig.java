@@ -1,9 +1,9 @@
-package com.github.wohaopa.MyCTMLib.client.config;
+package com.github.wohaopa.myCtmLib.client.config;
 
 import net.minecraft.client.gui.GuiScreen;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.config.ModConfig;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.config.ModConfig;
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.SimpleGuiConfig;
 

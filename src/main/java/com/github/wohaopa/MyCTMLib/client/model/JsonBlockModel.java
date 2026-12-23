@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.model;
+package com.github.wohaopa.myCtmLib.client.model;
 
 import static org.joml.Math.fma;
 

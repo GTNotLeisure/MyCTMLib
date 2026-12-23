@@ -1,11 +1,11 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.appliedEnergistics;
+package com.github.wohaopa.myCtmLib.mixins.late.appliedEnergistics;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.ae2.render.Ae2EntityModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.render.Ae2EntityModelRenderer;
 
 import appeng.client.render.model.ModelCompass;
 

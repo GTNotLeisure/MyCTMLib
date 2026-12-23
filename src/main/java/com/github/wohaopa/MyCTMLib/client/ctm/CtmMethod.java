@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.ctm;
+package com.github.wohaopa.myCtmLib.client.ctm;
 
 public enum CtmMethod {
 

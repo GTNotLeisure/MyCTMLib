@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
@@ -6,7 +6,7 @@ import net.minecraft.tileentity.TileEntity;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
-import com.github.wohaopa.MyCTMLib.client.model.QuadModel;
+import com.github.wohaopa.myCtmLib.client.model.QuadModel;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

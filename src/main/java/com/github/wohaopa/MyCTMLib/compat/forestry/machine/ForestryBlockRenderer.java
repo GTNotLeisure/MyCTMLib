@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry.machine;
+package com.github.wohaopa.myCtmLib.compat.forestry.machine;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
@@ -6,9 +6,9 @@ import net.minecraft.client.renderer.texture.TextureMap;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
-import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Machine;
-import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Snapshot;
+import com.github.wohaopa.myCtmLib.client.render.block.JsonBlockModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.forestry.machine.ForestryMachineModels.Machine;
+import com.github.wohaopa.myCtmLib.compat.forestry.machine.ForestryMachineModels.Snapshot;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import cpw.mods.fml.relauncher.Side;

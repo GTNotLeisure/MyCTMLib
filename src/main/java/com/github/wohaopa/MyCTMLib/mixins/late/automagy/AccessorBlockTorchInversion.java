@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.automagy;
+package com.github.wohaopa.myCtmLib.mixins.late.automagy;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;

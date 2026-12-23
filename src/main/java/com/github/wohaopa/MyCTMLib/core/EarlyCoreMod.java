@@ -1,4 +1,6 @@
-package com.github.wohaopa.MyCTMLib.core;
+package com.github.wohaopa.myCtmLib.core;
+
+import static com.github.wohaopa.myCtmLib.Tags.MODID;
 
 import java.util.List;
 import java.util.Map;
@@ -11,7 +13,7 @@ import cpw.mods.fml.relauncher.IFMLCallHook;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.MCVersion("1.7.10")
-@IFMLLoadingPlugin.TransformerExclusions({ "com.github.wohaopa.MyCTMLib.core" })
+@IFMLLoadingPlugin.TransformerExclusions({ "com.github.wohaopa.myCtmLib.core" })
 @IFMLLoadingPlugin.Name("MyCTMLib core plugin")
 public class EarlyCoreMod implements IFMLLoadingPlugin, IEarlyMixinLoader, IFMLCallHook {
 
@@ -53,9 +55,9 @@ public class EarlyCoreMod implements IFMLLoadingPlugin, IEarlyMixinLoader, IFMLC
     public String getMixinConfig() {
         int v = Runtime.version()
             .feature();
-        if (v >= 21) return "mixins.MyCTMLib.early.j21.json";
-        if (v >= 17) return "mixins.MyCTMLib.early.j17.json";
-        return "mixins.MyCTMLib.early.json";
+        if (v >= 21) return "mixins." + MODID + ".early.j21.json";
+        if (v >= 17) return "mixins." + MODID + ".early.j17.json";
+        return "mixins." + MODID + ".early.json";
     }
 
     @Override

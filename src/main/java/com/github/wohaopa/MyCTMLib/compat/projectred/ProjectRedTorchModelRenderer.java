@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.projectred;
+package com.github.wohaopa.myCtmLib.compat.projectred;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,8 +7,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.util.IIcon;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
 import com.gtnewhorizon.gtnhlib.client.renderer.cel.model.quad.ModelQuadView;
 
 import codechicken.lib.render.CCModel;

@@ -1,11 +1,11 @@
-package com.github.wohaopa.MyCTMLib.client.resource;
+package com.github.wohaopa.myCtmLib.client.resource;
 
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureMap;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

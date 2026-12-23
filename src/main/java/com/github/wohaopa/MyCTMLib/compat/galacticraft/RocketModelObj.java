@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import net.minecraftforge.client.model.IModelCustom;
 

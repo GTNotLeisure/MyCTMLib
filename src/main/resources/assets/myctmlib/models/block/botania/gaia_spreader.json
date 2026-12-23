@@ -1,0 +1,9 @@
+{
+  "parent": "myctmlib:block/botania/shapes/spreader",
+  "textures": {
+    "back": "myctmlib:blocks/botania/gaia_spreader_back",
+    "inside": "myctmlib:blocks/botania/gaia_spreader_inside",
+    "outside": "myctmlib:blocks/botania/gaia_spreader_outside",
+    "side": "myctmlib:blocks/botania/gaia_spreader_side"
+  }
+}

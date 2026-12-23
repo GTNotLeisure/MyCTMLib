@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.ae2.render;
+package com.github.wohaopa.myCtmLib.compat.ae2.render;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -16,12 +16,12 @@ import net.minecraftforge.client.MinecraftForgeClient;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel.BakedItem;
-import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
-import com.github.wohaopa.MyCTMLib.client.render.item.JsonItemModelRenderer;
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary;
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
+import com.github.wohaopa.myCtmLib.client.render.item.ISinglePassItemRenderer;
+import com.github.wohaopa.myCtmLib.client.render.item.JsonItemModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
 
 import appeng.api.util.AEColor;
 import appeng.block.misc.BlockSkyCompass;

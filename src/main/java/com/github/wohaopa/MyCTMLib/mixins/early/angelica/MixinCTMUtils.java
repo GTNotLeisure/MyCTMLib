@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.angelica;
+package com.github.wohaopa.myCtmLib.mixins.early.angelica;
 
 import net.minecraft.block.Block;
 import net.minecraft.util.IIcon;
@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
+import com.github.wohaopa.myCtmLib.client.ctm.Textures;
 import com.prupe.mcpatcher.ctm.CTMUtils;
 
 @Mixin(value = CTMUtils.class, remap = false)

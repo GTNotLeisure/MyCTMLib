@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.gendustry;
+package com.github.wohaopa.myCtmLib.mixins.late.gendustry;
 
 import net.bdew.lib.gui.BaseRect;
 import net.bdew.lib.gui.Color;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.forestry.BeeGuiItemLayerRenderer;
+import com.github.wohaopa.myCtmLib.compat.forestry.BeeGuiItemLayerRenderer;
 
 @Pseudo
 @Mixin(targets = "net.bdew.lib.gui.WidgetContainerWindow", remap = false)

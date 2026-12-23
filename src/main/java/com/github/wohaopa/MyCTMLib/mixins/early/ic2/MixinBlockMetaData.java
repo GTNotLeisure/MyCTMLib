@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.ic2;
+package com.github.wohaopa.myCtmLib.mixins.early.ic2;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.ic2.IC2TextureLoader;
+import com.github.wohaopa.myCtmLib.compat.ic2.IC2TextureLoader;
 
 import ic2.core.IC2;
 import ic2.core.block.BlockBase;

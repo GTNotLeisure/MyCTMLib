@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.ctm;
+package com.github.wohaopa.myCtmLib.client.ctm;
 
 import java.util.Arrays;
 import java.util.List;
@@ -13,9 +13,9 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.github.wohaopa.MyCTMLib.compat.gregtech.GTNHIntegrationHelper;
-import com.github.wohaopa.MyCTMLib.core.Mods;
-import com.github.wohaopa.MyCTMLib.util.FastRandom;
+import com.github.wohaopa.myCtmLib.compat.gregtech.GTNHIntegrationHelper;
+import com.github.wohaopa.myCtmLib.core.Mods;
+import com.github.wohaopa.myCtmLib.util.FastRandom;
 
 public class Textures {
 

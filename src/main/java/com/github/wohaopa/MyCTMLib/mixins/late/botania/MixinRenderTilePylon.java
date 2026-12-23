@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.botania;
+package com.github.wohaopa.myCtmLib.mixins.late.botania;
 
 import net.minecraft.tileentity.TileEntity;
 
@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.botania.BotaniaTileRenderer;
+import com.github.wohaopa.myCtmLib.compat.botania.BotaniaTileRenderer;
 
 import vazkii.botania.client.render.tile.RenderTilePylon;
 

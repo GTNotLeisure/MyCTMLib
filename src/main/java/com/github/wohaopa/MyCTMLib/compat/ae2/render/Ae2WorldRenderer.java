@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.ae2.render;
+package com.github.wohaopa.myCtmLib.compat.ae2.render;
 
 import java.util.Map;
 
@@ -15,11 +15,11 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
-import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary;
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.model.ModelOrientation;
+import com.github.wohaopa.myCtmLib.client.render.block.JsonBlockModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import appeng.api.util.AEColor;

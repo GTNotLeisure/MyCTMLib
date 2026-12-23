@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.render.block;
+package com.github.wohaopa.myCtmLib.client.render.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -6,8 +6,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
-import com.github.wohaopa.MyCTMLib.client.model.RedstoneTorchModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.client.model.RedstoneTorchModel;
 
 public class RedstoneTorchRenderer {
 

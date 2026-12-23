@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.appliedEnergistics;
+package com.github.wohaopa.myCtmLib.mixins.late.appliedEnergistics;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;

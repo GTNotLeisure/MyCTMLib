@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.config;
+package com.github.wohaopa.myCtmLib.client.config;
 
 import net.minecraft.client.gui.GuiScreen;
 

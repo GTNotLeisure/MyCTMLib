@@ -1,14 +1,14 @@
-package com.github.wohaopa.MyCTMLib.compat.ae2.render;
+package com.github.wohaopa.myCtmLib.compat.ae2.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureMap;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary;
-import com.github.wohaopa.MyCTMLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.render.block.JsonBlockModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary;
+import com.github.wohaopa.myCtmLib.compat.ae2.model.Ae2ModelLibrary.Snapshot;
 
 public class Ae2EntityModelRenderer {
 

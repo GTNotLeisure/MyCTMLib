@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.texture;
+package com.github.wohaopa.myCtmLib.client.texture;
 
 import java.util.ArrayList;
 import java.util.List;

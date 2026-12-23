@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -11,7 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 import net.minecraftforge.client.MinecraftForgeClient;
 
-import com.github.wohaopa.MyCTMLib.core.Mods;
+import com.github.wohaopa.myCtmLib.core.Mods;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

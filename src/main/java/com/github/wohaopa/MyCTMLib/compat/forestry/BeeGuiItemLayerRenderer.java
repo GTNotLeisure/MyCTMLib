@@ -1,8 +1,8 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry;
+package com.github.wohaopa.myCtmLib.compat.forestry;
 
 import net.minecraft.item.ItemStack;
 
-import com.github.wohaopa.MyCTMLib.client.resource.BeeJsonModelPackState;
+import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

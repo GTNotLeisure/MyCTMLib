@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.model;
+package com.github.wohaopa.myCtmLib.client.model;
 
 import java.util.Set;
 
@@ -7,12 +7,12 @@ import net.minecraft.util.IIcon;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
-import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
-import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.client.resource.JsonModelResources;
+import com.github.wohaopa.myCtmLib.client.resource.ResourcePackFeatureGroup;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureMap;
 import com.google.gson.JsonParseException;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;

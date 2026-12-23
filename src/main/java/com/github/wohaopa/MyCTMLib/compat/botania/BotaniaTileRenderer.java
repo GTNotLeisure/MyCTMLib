@@ -1,6 +1,6 @@
-package com.github.wohaopa.MyCTMLib.compat.botania;
+package com.github.wohaopa.myCtmLib.compat.botania;
 
-import static com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer.draw;
+import static com.github.wohaopa.myCtmLib.client.render.block.JsonBlockModelRenderer.draw;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -9,7 +9,7 @@ import net.minecraft.tileentity.TileEntity;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
 
 import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.client.core.handler.MultiblockRenderHandler;
@@ -23,10 +23,15 @@ public class BotaniaTileRenderer {
     }
 
     public static void renderBasin(BakedBlock model) {
+        renderModelBase(model, 0);
+    }
+
+    public static void renderModelBase(BakedBlock model, float angleRadians) {
         bindAtlas();
         GL11.glPushMatrix();
         try {
-            // Both legacy basin renderers use a ModelBase origin 24 pixels above the floor.
+            // Legacy ModelBase coordinates start 24 pixels above the floor.
+            if (angleRadians != 0) GL11.glRotatef((float) Math.toDegrees(angleRadians), 0, 1, 0);
             GL11.glScalef(1, -1, -1);
             GL11.glTranslatef(-0.5F, -1.5F, -0.5F);
             draw(model);

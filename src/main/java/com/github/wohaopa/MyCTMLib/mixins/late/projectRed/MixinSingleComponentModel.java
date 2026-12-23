@@ -1,11 +1,11 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.projectRed;
+package com.github.wohaopa.myCtmLib.mixins.late.projectRed;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import com.github.wohaopa.MyCTMLib.compat.projectred.ProjectRedTorchModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.projectred.ProjectRedTorchModelRenderer;
 
 import codechicken.lib.render.CCModel;
 import codechicken.lib.render.CCRenderState.IVertexOperation;

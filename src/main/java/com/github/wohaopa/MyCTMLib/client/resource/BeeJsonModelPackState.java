@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.resource;
+package com.github.wohaopa.myCtmLib.client.resource;
 
 import java.io.IOException;
 import java.util.List;
@@ -9,10 +9,10 @@ import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.client.resources.ResourcePackRepository;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
-import com.github.wohaopa.MyCTMLib.config.ModConfig;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorMinecraft;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
+import com.github.wohaopa.myCtmLib.config.ModConfig;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorMinecraft;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

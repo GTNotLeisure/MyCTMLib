@@ -1,9 +1,9 @@
-package com.github.wohaopa.MyCTMLib.client.texture;
+package com.github.wohaopa.myCtmLib.client.texture;
 
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.data.AnimationMetadataSection;
 
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureAtlasSprite;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureAtlasSprite;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

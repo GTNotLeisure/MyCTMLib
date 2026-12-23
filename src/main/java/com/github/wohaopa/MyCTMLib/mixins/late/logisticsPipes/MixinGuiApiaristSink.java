@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.logisticsPipes;
+package com.github.wohaopa.myCtmLib.mixins.late.logisticsPipes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.forestry.BeeGuiItemLayerRenderer;
-import com.github.wohaopa.MyCTMLib.compat.forestry.ForestryIntegration;
+import com.github.wohaopa.myCtmLib.compat.forestry.BeeGuiItemLayerRenderer;
+import com.github.wohaopa.myCtmLib.compat.forestry.ForestryIntegration;
 
 import forestry.api.apiculture.EnumBeeType;
 

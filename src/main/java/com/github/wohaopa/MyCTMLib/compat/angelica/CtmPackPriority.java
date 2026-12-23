@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.angelica;
+package com.github.wohaopa.myCtmLib.compat.angelica;
 
 import java.util.ArrayList;
 import java.util.Collections;

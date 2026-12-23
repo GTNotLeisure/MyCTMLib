@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.ctm;
+package com.github.wohaopa.myCtmLib.client.ctm;
 
 import java.util.ArrayList;
 import java.util.List;

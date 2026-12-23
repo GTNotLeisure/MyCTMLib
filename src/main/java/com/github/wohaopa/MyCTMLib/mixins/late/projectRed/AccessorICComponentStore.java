@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.projectRed;
+package com.github.wohaopa.myCtmLib.mixins.late.projectRed;
 
 import net.minecraft.util.IIcon;
 

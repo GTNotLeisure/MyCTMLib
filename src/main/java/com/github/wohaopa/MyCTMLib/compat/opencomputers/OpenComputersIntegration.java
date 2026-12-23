@@ -1,12 +1,12 @@
-package com.github.wohaopa.MyCTMLib.compat.opencomputers;
+package com.github.wohaopa.myCtmLib.compat.opencomputers;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 import net.minecraftforge.client.MinecraftForgeClient;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.compat.forestry.ForestryIntegration;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.compat.forestry.ForestryIntegration;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;

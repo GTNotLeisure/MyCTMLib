@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.render.item;
+package com.github.wohaopa.myCtmLib.client.render.item;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;

@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.minecraft;
+package com.github.wohaopa.myCtmLib.mixins.early.minecraft;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockPane;
@@ -14,12 +14,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmFaceRenderer;
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
-import com.github.wohaopa.MyCTMLib.client.ctm.LayeredFaceRender;
-import com.github.wohaopa.MyCTMLib.client.ctm.PaneCtmRenderer;
-import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
-import com.github.wohaopa.MyCTMLib.compat.angelica.AngelicaCtmBridge;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmFaceRenderer;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmIconManager;
+import com.github.wohaopa.myCtmLib.client.ctm.LayeredFaceRender;
+import com.github.wohaopa.myCtmLib.client.ctm.PaneCtmRenderer;
+import com.github.wohaopa.myCtmLib.client.ctm.Textures;
+import com.github.wohaopa.myCtmLib.compat.angelica.AngelicaCtmBridge;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 

@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.appliedEnergistics;
+package com.github.wohaopa.myCtmLib.mixins.late.appliedEnergistics;
 
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.github.wohaopa.MyCTMLib.compat.ae2.render.Ae2WorldRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.render.Ae2WorldRenderer;
 
 import appeng.block.grindstone.BlockCrank;
 import appeng.client.render.blocks.RenderBlockCrank;

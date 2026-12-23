@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.projectRed;
+package com.github.wohaopa.myCtmLib.mixins.late.projectRed;
 
 import net.minecraft.block.Block;
 import net.minecraft.util.IIcon;
@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import com.github.wohaopa.MyCTMLib.compat.projectred.ProjectRedTorchFeature;
+import com.github.wohaopa.myCtmLib.compat.projectred.ProjectRedTorchFeature;
 
 @Pseudo
 @Mixin(targets = "mrtjp.projectred.illumination.RenderFButton$", remap = false)

@@ -1,9 +1,9 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry;
+package com.github.wohaopa.myCtmLib.compat.forestry;
 
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.item.ItemStack;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
 import cpw.mods.fml.common.Optional;

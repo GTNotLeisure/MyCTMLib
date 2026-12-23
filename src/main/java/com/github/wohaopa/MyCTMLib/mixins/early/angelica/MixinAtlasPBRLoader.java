@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.angelica;
+package com.github.wohaopa.myCtmLib.mixins.early.angelica;
 
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
@@ -13,7 +13,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-import com.github.wohaopa.MyCTMLib.client.texture.CtmSheetSprite;
+import com.github.wohaopa.myCtmLib.client.texture.CtmSheetSprite;
 import com.gtnewhorizon.gtnhlib.client.model.loading.TexHelper.BaseCheckedTex;
 import com.gtnewhorizons.angelica.compat.mojang.NativeImage;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;

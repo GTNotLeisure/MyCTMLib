@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.thaumicenergistics;
+package com.github.wohaopa.myCtmLib.compat.thaumicenergistics;
 
 import java.util.Locale;
 

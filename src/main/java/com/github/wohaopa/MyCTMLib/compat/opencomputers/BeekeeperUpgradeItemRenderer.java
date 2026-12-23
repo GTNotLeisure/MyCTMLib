@@ -1,11 +1,11 @@
-package com.github.wohaopa.MyCTMLib.compat.opencomputers;
+package com.github.wohaopa.myCtmLib.compat.opencomputers;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
 
-import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
-import com.github.wohaopa.MyCTMLib.compat.forestry.BeeJsonModelItemRenderer;
+import com.github.wohaopa.myCtmLib.client.render.item.ISinglePassItemRenderer;
+import com.github.wohaopa.myCtmLib.compat.forestry.BeeJsonModelItemRenderer;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

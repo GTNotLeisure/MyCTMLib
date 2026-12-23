@@ -1,6 +1,6 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.botania;
+package com.github.wohaopa.myCtmLib.mixins.late.botania;
 
-import static com.github.wohaopa.MyCTMLib.compat.botania.BotaniaBlockRenderer.RUNIC_ALTAR;
+import static com.github.wohaopa.myCtmLib.compat.botania.BotaniaBlockRenderer.RUNIC_ALTAR;
 
 import net.minecraft.block.material.Material;
 

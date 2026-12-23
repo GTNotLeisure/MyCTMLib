@@ -1,6 +1,6 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.botania;
+package com.github.wohaopa.myCtmLib.mixins.late.botania;
 
-import static com.github.wohaopa.MyCTMLib.compat.botania.BotaniaBlockRenderer.DISTRIBUTOR;
+import static com.github.wohaopa.myCtmLib.compat.botania.BotaniaBlockRenderer.DISTRIBUTOR;
 
 import net.minecraft.block.material.Material;
 
@@ -25,5 +25,21 @@ public abstract class MixinBlockDistributor extends BlockModContainer<TileDistri
     @Override
     public boolean isOpaqueCube() {
         return !DISTRIBUTOR.isEnabled() && super.isOpaqueCube();
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return !DISTRIBUTOR.isEnabled() && super.renderAsNormalBlock();
+    }
+
+    @Override
+    public boolean func_149730_j() {
+        // Block caches opacity in its constructor, before the resource pack can select the open model.
+        return !DISTRIBUTOR.isEnabled() && super.func_149730_j();
+    }
+
+    @Override
+    public int getLightOpacity() {
+        return DISTRIBUTOR.isEnabled() ? 0 : super.getLightOpacity();
     }
 }

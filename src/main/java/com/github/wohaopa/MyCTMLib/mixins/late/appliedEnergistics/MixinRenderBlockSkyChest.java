@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.appliedEnergistics;
+package com.github.wohaopa.myCtmLib.mixins.late.appliedEnergistics;
 
 import net.minecraft.client.model.ModelChest;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.ae2.render.Ae2EntityModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.ae2.render.Ae2EntityModelRenderer;
 
 import appeng.block.storage.BlockSkyChest;
 import appeng.client.render.blocks.RenderBlockSkyChest;

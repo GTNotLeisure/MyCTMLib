@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.forestry;
+package com.github.wohaopa.myCtmLib.mixins.late.forestry;
 
 import net.minecraftforge.common.util.ForgeDirection;
 

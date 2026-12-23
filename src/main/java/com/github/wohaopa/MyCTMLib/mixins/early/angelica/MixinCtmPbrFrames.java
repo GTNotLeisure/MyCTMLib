@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.angelica;
+package com.github.wohaopa.myCtmLib.mixins.early.angelica;
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.client.texture.CtmSheetSprite;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureAtlasSprite;
+import com.github.wohaopa.myCtmLib.client.texture.CtmSheetSprite;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureAtlasSprite;
 
 @Mixin(TextureAtlasSprite.class)
 public abstract class MixinCtmPbrFrames {

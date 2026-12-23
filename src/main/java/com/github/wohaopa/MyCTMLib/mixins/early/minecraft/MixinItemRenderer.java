@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.minecraft;
+package com.github.wohaopa.myCtmLib.mixins.early.minecraft;
 
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.entity.EntityLivingBase;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
+import com.github.wohaopa.myCtmLib.client.render.item.ISinglePassItemRenderer;
 
 @Mixin(ItemRenderer.class)
 public abstract class MixinItemRenderer {

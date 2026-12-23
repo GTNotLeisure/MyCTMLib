@@ -1,12 +1,12 @@
-package com.github.wohaopa.MyCTMLib.client.render.block;
+package com.github.wohaopa.myCtmLib.client.render.block;
 
 import net.minecraft.block.BlockRedstoneComparator;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.IBlockAccess;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
-import com.github.wohaopa.MyCTMLib.client.model.RedstoneComparatorModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.client.model.RedstoneComparatorModel;
 
 public class RedstoneComparatorRenderer {
 

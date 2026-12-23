@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import java.util.List;
 
@@ -6,8 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
-import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.myCtmLib.client.resource.ResourcePackFeatureGroup;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureMap;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

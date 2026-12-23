@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.client.resource;
+package com.github.wohaopa.myCtmLib.client.resource;
 
 import java.lang.reflect.Type;
 

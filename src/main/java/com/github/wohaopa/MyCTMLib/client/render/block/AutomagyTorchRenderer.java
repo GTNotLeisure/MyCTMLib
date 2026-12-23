@@ -1,14 +1,14 @@
-package com.github.wohaopa.MyCTMLib.client.render.block;
+package com.github.wohaopa.myCtmLib.client.render.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-import com.github.wohaopa.MyCTMLib.client.model.AutomagyTorchModel;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
-import com.github.wohaopa.MyCTMLib.core.Mods;
-import com.github.wohaopa.MyCTMLib.mixins.late.automagy.AccessorBlockTorchInversion;
+import com.github.wohaopa.myCtmLib.client.model.AutomagyTorchModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.core.Mods;
+import com.github.wohaopa.myCtmLib.mixins.late.automagy.AccessorBlockTorchInversion;
 
 public class AutomagyTorchRenderer {
 

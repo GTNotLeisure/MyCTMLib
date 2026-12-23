@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.angelica;
+package com.github.wohaopa.myCtmLib.mixins.early.angelica;
 
 import java.util.List;
 
@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.angelica.CtmPackPriority;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorMinecraft;
+import com.github.wohaopa.myCtmLib.compat.angelica.CtmPackPriority;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorMinecraft;
 
 @Mixin(SimpleReloadableResourceManager.class)
 public abstract class MixinCtmResourceReload {

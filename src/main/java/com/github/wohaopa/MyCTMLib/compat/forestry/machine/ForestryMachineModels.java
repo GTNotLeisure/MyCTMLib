@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry.machine;
+package com.github.wohaopa.myCtmLib.compat.forestry.machine;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -13,12 +13,12 @@ import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
-import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.resource.JsonModelResources;
+import com.github.wohaopa.myCtmLib.client.resource.ResourcePackFeatureGroup;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureMap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

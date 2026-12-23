@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry.machine;
+package com.github.wohaopa.myCtmLib.compat.forestry.machine;
 
 import java.util.Locale;
 
@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.MinecraftForge;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;

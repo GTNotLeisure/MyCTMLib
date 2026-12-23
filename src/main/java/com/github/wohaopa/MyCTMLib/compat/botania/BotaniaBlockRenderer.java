@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.botania;
+package com.github.wohaopa.myCtmLib.compat.botania;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -6,7 +6,7 @@ import net.minecraft.world.IBlockAccess;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
+import com.github.wohaopa.myCtmLib.client.render.block.JsonBlockModelRenderer;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;

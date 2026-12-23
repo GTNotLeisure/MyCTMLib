@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.botania;
+package com.github.wohaopa.myCtmLib.mixins.late.botania;
 
 import net.minecraft.tileentity.TileEntity;
 
@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-import com.github.wohaopa.MyCTMLib.compat.botania.BotaniaModels;
-import com.github.wohaopa.MyCTMLib.compat.botania.BotaniaTileRenderer;
+import com.github.wohaopa.myCtmLib.compat.botania.BotaniaModels;
+import com.github.wohaopa.myCtmLib.compat.botania.BotaniaTileRenderer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 

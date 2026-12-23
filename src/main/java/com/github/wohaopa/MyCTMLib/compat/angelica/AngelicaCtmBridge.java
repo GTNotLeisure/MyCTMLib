@@ -1,10 +1,10 @@
-package com.github.wohaopa.MyCTMLib.compat.angelica;
+package com.github.wohaopa.myCtmLib.compat.angelica;
 
 import net.minecraft.block.Block;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-import com.github.wohaopa.MyCTMLib.core.Mods;
+import com.github.wohaopa.myCtmLib.core.Mods;
 import com.prupe.mcpatcher.ctm.CTMUtils;
 
 import cpw.mods.fml.common.Optional;

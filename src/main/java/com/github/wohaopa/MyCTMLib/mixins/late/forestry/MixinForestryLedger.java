@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.late.forestry;
+package com.github.wohaopa.myCtmLib.mixins.late.forestry;
 
 import net.minecraft.util.IIcon;
 
@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.github.wohaopa.MyCTMLib.compat.forestry.BeeGuiItemLayerRenderer;
+import com.github.wohaopa.myCtmLib.compat.forestry.BeeGuiItemLayerRenderer;
 
 import forestry.core.gui.ledgers.Ledger;
 

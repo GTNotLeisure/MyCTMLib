@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry.machine;
+package com.github.wohaopa.myCtmLib.compat.forestry.machine;
 
 import java.awt.Color;
 
@@ -12,12 +12,12 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
-import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
-import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
-import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Machine;
-import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Snapshot;
-import com.github.wohaopa.MyCTMLib.mixins.late.forestry.AccessorTileForestry;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.client.model.ModelOrientation;
+import com.github.wohaopa.myCtmLib.client.render.block.JsonBlockModelRenderer;
+import com.github.wohaopa.myCtmLib.compat.forestry.machine.ForestryMachineModels.Machine;
+import com.github.wohaopa.myCtmLib.compat.forestry.machine.ForestryMachineModels.Snapshot;
+import com.github.wohaopa.myCtmLib.mixins.late.forestry.AccessorTileForestry;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import cpw.mods.fml.relauncher.Side;

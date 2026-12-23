@@ -1,10 +1,10 @@
-package com.github.wohaopa.MyCTMLib.compat.galacticraft;
+package com.github.wohaopa.myCtmLib.compat.galacticraft;
 
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.QuadModel;
+import com.github.wohaopa.myCtmLib.client.model.QuadModel;
 import com.google.gson.JsonObject;
 
 public final class RocketModel extends QuadModel {

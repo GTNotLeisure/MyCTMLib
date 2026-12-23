@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.projectred;
+package com.github.wohaopa.myCtmLib.compat.projectred;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,18 +11,18 @@ import net.minecraft.util.IIcon;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
-import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
-import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
-import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
-import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
-import com.github.wohaopa.MyCTMLib.core.Mods;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorMinecraft;
-import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
-import com.github.wohaopa.MyCTMLib.mixins.late.projectRed.AccessorComponentStore;
-import com.github.wohaopa.MyCTMLib.mixins.late.projectRed.AccessorICComponentStore;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.BakedBlock;
+import com.github.wohaopa.myCtmLib.client.model.JsonBlockModel.Geometry;
+import com.github.wohaopa.myCtmLib.client.model.ModelOrientation;
+import com.github.wohaopa.myCtmLib.client.resource.JsonModelResources;
+import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
+import com.github.wohaopa.myCtmLib.core.Mods;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorMinecraft;
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.myCtmLib.mixins.late.projectRed.AccessorComponentStore;
+import com.github.wohaopa.myCtmLib.mixins.late.projectRed.AccessorICComponentStore;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;

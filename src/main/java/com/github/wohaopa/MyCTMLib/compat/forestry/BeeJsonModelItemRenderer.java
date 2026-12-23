@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.compat.forestry;
+package com.github.wohaopa.myCtmLib.compat.forestry;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -14,11 +14,11 @@ import net.minecraftforge.client.MinecraftForgeClient;
 
 import org.lwjgl.opengl.GL11;
 
-import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel;
-import com.github.wohaopa.MyCTMLib.client.model.JsonItemModel.BakedItem;
-import com.github.wohaopa.MyCTMLib.client.render.item.ISinglePassItemRenderer;
-import com.github.wohaopa.MyCTMLib.client.render.item.JsonItemModelRenderer;
-import com.github.wohaopa.MyCTMLib.client.resource.BeeJsonModelPackState;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
+import com.github.wohaopa.myCtmLib.client.render.item.ISinglePassItemRenderer;
+import com.github.wohaopa.myCtmLib.client.render.item.JsonItemModelRenderer;
+import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
 

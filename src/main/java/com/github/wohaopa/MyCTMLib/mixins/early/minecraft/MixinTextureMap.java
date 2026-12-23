@@ -1,9 +1,9 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.minecraft;
+package com.github.wohaopa.myCtmLib.mixins.early.minecraft;
 
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmAltMap;
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmIconMap;
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmRandomMap;
-import static com.github.wohaopa.MyCTMLib.client.ctm.Textures.ctmReplaceMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmAltMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmIconMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmRandomMap;
+import static com.github.wohaopa.myCtmLib.client.ctm.Textures.ctmReplaceMap;
 
 import java.awt.image.BufferedImage;
 import java.io.FileNotFoundException;
@@ -39,16 +39,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.github.wohaopa.MyCTMLib.MyCTMLib;
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmConfig;
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
-import com.github.wohaopa.MyCTMLib.client.ctm.CtmMethod;
-import com.github.wohaopa.MyCTMLib.client.ctm.Textures;
-import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
-import com.github.wohaopa.MyCTMLib.client.texture.CtmSheetSprite;
-import com.github.wohaopa.MyCTMLib.client.texture.InterpolatedIcon;
-import com.github.wohaopa.MyCTMLib.client.texture.NewTextureAtlasSprite;
-import com.github.wohaopa.MyCTMLib.config.ModConfig;
+import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmConfig;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmIconManager;
+import com.github.wohaopa.myCtmLib.client.ctm.CtmMethod;
+import com.github.wohaopa.myCtmLib.client.ctm.Textures;
+import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
+import com.github.wohaopa.myCtmLib.client.texture.CtmSheetSprite;
+import com.github.wohaopa.myCtmLib.client.texture.InterpolatedIcon;
+import com.github.wohaopa.myCtmLib.client.texture.NewTextureAtlasSprite;
+import com.github.wohaopa.myCtmLib.config.ModConfig;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 

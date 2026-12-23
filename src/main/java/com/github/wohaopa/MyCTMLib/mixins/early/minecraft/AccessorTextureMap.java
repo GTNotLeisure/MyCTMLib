@@ -1,4 +1,4 @@
-package com.github.wohaopa.MyCTMLib.mixins.early.minecraft;
+package com.github.wohaopa.myCtmLib.mixins.early.minecraft;
 
 import net.minecraft.client.renderer.texture.TextureMap;
 
