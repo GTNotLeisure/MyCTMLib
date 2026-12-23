@@ -3,9 +3,10 @@ Botania models and textures
 Botania was created by Vazkii. Credit goes to Vazkii and the Botania contributors,
 including Wiiv for the runic altar, mana distributor and mana pump models.
 
-MyCTMLib adapted the model paths and texture references for Minecraft 1.7.10
-and converted the three Java pylon meshes into separate crystal and ring JSON
-models. The textures are copied from upstream.
+MyCTMLib adapted the model paths and texture references for Minecraft 1.7.10.
+The three Java pylon meshes and the botanical brewery were converted into
+separate JSON parts. The brewery texture was padded to a square for the block
+atlas. Spreader padding uses the corresponding Minecraft 1.7.10 wool sprites.
 
 Source
 https://github.com/VazkiiMods/Botania/tree/98bc24b876950cf11a3f671ca501c8101ca38172/Xplat/src
