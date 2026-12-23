@@ -9,6 +9,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 import com.gtnewhorizon.gtnhlib.client.renderer.cel.model.quad.ModelQuadView;
@@ -38,6 +39,27 @@ public class JsonBlockModelRenderer {
                 | Math.max(interiorBrightness & 0xF0, brightness[face.ordinal()] & 0xF0);
         }
         if (block.getLightOpacity(world, x, y, z) < 255) interiorBrightness = brightness[6];
+    }
+
+    /** Draw a complete model with the caller's GL color and lighting. */
+    public static void draw(BakedBlock model) {
+        Tessellator tessellator = TessellatorManager.get();
+        tessellator.startDrawingQuads();
+        for (ModelQuadView quad : model.item()
+            .quads()) {
+            ForgeDirection face = quad.getLightFace()
+                .toForgeDir();
+            tessellator.setNormal(face.offsetX, face.offsetY, face.offsetZ);
+            for (int vertex = 0; vertex < 4; vertex++) {
+                tessellator.addVertexWithUV(
+                    quad.getX(vertex),
+                    quad.getY(vertex),
+                    quad.getZ(vertex),
+                    quad.getTexU(vertex),
+                    quad.getTexV(vertex));
+            }
+        }
+        tessellator.draw();
     }
 
     public void prepareInventory() {

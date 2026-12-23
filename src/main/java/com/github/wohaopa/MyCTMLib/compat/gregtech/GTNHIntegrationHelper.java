@@ -7,8 +7,8 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorGTMultiTextureRender;
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorGTSidedTextureRender;
+import com.github.wohaopa.MyCTMLib.mixins.late.gregtech.AccessorGTMultiTextureRender;
+import com.github.wohaopa.MyCTMLib.mixins.late.gregtech.AccessorGTSidedTextureRender;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import cpw.mods.fml.common.Optional;

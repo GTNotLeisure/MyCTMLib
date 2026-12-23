@@ -19,10 +19,10 @@ import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
 import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
 import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
 import com.github.wohaopa.MyCTMLib.core.Mods;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorMinecraft;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorTextureMap;
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorComponentStore;
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorICComponentStore;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorMinecraft;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.MyCTMLib.mixins.late.projectRed.AccessorComponentStore;
+import com.github.wohaopa.MyCTMLib.mixins.late.projectRed.AccessorICComponentStore;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;

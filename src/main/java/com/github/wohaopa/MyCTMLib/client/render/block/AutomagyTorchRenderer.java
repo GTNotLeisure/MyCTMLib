@@ -8,7 +8,7 @@ import net.minecraft.world.IBlockAccess;
 import com.github.wohaopa.MyCTMLib.client.model.AutomagyTorchModel;
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
 import com.github.wohaopa.MyCTMLib.core.Mods;
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorBlockTorchInversion;
+import com.github.wohaopa.MyCTMLib.mixins.late.automagy.AccessorBlockTorchInversion;
 
 public class AutomagyTorchRenderer {
 

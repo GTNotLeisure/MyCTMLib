@@ -21,7 +21,7 @@ import com.github.wohaopa.MyCTMLib.client.ctm.CtmIconManager;
 import com.github.wohaopa.MyCTMLib.client.texture.InterpolatedIcon;
 import com.github.wohaopa.MyCTMLib.client.texture.NewTextureAtlasSprite;
 import com.github.wohaopa.MyCTMLib.config.ModConfig;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorSimpleResource;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorSimpleResource;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 

@@ -18,7 +18,7 @@ import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel;
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
 import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
 import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorTextureMap;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

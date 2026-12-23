@@ -7,7 +7,7 @@ import net.minecraft.client.resources.IResourceManager;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
 import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorTextureMap;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

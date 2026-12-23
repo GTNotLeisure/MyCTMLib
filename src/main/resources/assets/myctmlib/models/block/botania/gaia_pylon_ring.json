@@ -1,0 +1,60 @@
+{
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/pylon_gaia",
+    "particle": "#sheet"
+  },
+  "elements": [
+    {
+      "name": "platel",
+      "to": [2, 11, 11],
+      "faces": {
+        "south": { "uv": [11.0, 0.5, 11.5, 2.0], "texture": "#sheet" },
+        "north": { "uv": [9.0, 0.5, 9.5, 2.0], "texture": "#sheet" },
+        "east": { "uv": [11.5, 0.5, 13.0, 2.0], "texture": "#sheet" },
+        "west": { "uv": [9.5, 0.5, 11.0, 2.0], "texture": "#sheet" },
+        "up": { "uv": [9.5, 0.0, 11.0, 0.5], "texture": "#sheet", "rotation": 90 },
+        "down": { "uv": [11.0, 0.5, 12.5, 0.0], "texture": "#sheet", "rotation": 270 }
+      },
+      "from": [0, 5, 5]
+    },
+    {
+      "name": "plater",
+      "to": [16, 11, 11],
+      "faces": {
+        "south": { "uv": [9.0, 0.5, 9.5, 2.0], "texture": "#sheet" },
+        "north": { "uv": [11.0, 0.5, 11.5, 2.0], "texture": "#sheet" },
+        "east": { "uv": [9.5, 0.5, 11.0, 2.0], "texture": "#sheet" },
+        "west": { "uv": [11.5, 0.5, 13.0, 2.0], "texture": "#sheet" },
+        "up": { "uv": [9.5, 0.0, 11.0, 0.5], "texture": "#sheet", "rotation": 270 },
+        "down": { "uv": [11.0, 0.5, 12.5, 0.0], "texture": "#sheet", "rotation": 90 }
+      },
+      "from": [14, 5, 5]
+    },
+    {
+      "name": "platef",
+      "to": [11, 11, 16],
+      "faces": {
+        "south": { "uv": [9.5, 0.5, 11.0, 2.0], "texture": "#sheet" },
+        "north": { "uv": [11.5, 0.5, 13.0, 2.0], "texture": "#sheet" },
+        "east": { "uv": [11.0, 0.5, 11.5, 2.0], "texture": "#sheet" },
+        "west": { "uv": [9.0, 0.5, 9.5, 2.0], "texture": "#sheet" },
+        "up": { "uv": [9.5, 0.0, 11.0, 0.5], "texture": "#sheet" },
+        "down": { "uv": [11.0, 0.5, 12.5, 0.0], "texture": "#sheet" }
+      },
+      "from": [5, 5, 14]
+    },
+    {
+      "name": "plateb",
+      "to": [11, 11, 2],
+      "faces": {
+        "south": { "uv": [11.5, 0.5, 13.0, 2.0], "texture": "#sheet" },
+        "north": { "uv": [9.5, 0.5, 11.0, 2.0], "texture": "#sheet" },
+        "east": { "uv": [9.0, 0.5, 9.5, 2.0], "texture": "#sheet" },
+        "west": { "uv": [11.0, 0.5, 11.5, 2.0], "texture": "#sheet" },
+        "up": { "uv": [9.5, 0.0, 11.0, 0.5], "texture": "#sheet", "rotation": 180 },
+        "down": { "uv": [11.0, 0.5, 12.5, 0.0], "texture": "#sheet", "rotation": 180 }
+      },
+      "from": [5, 5, 0]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.Geometry;
 import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
 import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorTextureMap;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
 import com.google.gson.JsonParseException;
 import com.gtnewhorizon.gtnhlib.client.model.ModelISBRH;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;

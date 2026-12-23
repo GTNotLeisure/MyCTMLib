@@ -14,6 +14,8 @@ import com.github.wohaopa.MyCTMLib.client.resource.MinecraftModelPackState;
 import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer;
 import com.github.wohaopa.MyCTMLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
 import com.github.wohaopa.MyCTMLib.compat.ae2.Ae2Integration;
+import com.github.wohaopa.MyCTMLib.compat.botania.BotaniaBlockRenderer;
+import com.github.wohaopa.MyCTMLib.compat.botania.BotaniaModels;
 import com.github.wohaopa.MyCTMLib.compat.forestry.ForestryIntegration;
 import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineIntegration;
 import com.github.wohaopa.MyCTMLib.compat.galacticraft.GalacticraftIntegration;
@@ -23,7 +25,7 @@ import com.github.wohaopa.MyCTMLib.compat.galacticraft.RocketModels;
 import com.github.wohaopa.MyCTMLib.compat.opencomputers.OpenComputersIntegration;
 import com.github.wohaopa.MyCTMLib.compat.projectred.ProjectRedTorchFeature;
 import com.github.wohaopa.MyCTMLib.core.Mods;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorMinecraft;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorMinecraft;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
@@ -43,6 +45,10 @@ public class ClientLifecycle {
         MinecraftForge.EVENT_BUS.register(RedstoneRepeaterModel.INSTANCE);
         MinecraftForge.EVENT_BUS.register(RedstoneComparatorModel.INSTANCE);
         MinecraftForge.EVENT_BUS.register(ProjectRedTorchFeature.INSTANCE);
+        if (Mods.Botania.isModLoaded()) {
+            MinecraftForge.EVENT_BUS.register(BotaniaModels.INSTANCE);
+            BotaniaBlockRenderer.register();
+        }
         if (Mods.Galacticraft.isModLoaded()) {
             MinecraftForge.EVENT_BUS.register(GalacticraftModels.INSTANCE);
             FMLCommonHandler.instance()

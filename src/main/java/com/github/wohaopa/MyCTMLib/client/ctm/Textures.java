@@ -1,5 +1,6 @@
 package com.github.wohaopa.MyCTMLib.client.ctm;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -225,9 +226,7 @@ public class Textures {
             return -1;
         }
         boolean[] connections = threadLocalConnections.get();
-        for (int i = 0; i < connections.length; i++) {
-            connections[i] = false;
-        }
+        Arrays.fill(connections, false);
         return manager.selectFaceTile(connections, forgeDirection, slotMask);
     }
 

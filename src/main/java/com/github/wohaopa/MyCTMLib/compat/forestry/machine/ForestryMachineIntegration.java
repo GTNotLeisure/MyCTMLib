@@ -4,7 +4,6 @@ import java.util.Locale;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -14,7 +13,6 @@ import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import forestry.core.blocks.BlockCoreType;
-import forestry.core.render.IBlockRenderer;
 import forestry.core.render.RenderBlock;
 import forestry.core.render.TileRendererIndex;
 import forestry.factory.blocks.BlockFactoryTesrType;
@@ -53,11 +51,10 @@ public class ForestryMachineIntegration {
     @SuppressWarnings("unchecked")
     private static void replace(Block block, int meta, Class<?> tileClass, String name) {
         Class<? extends TileEntity> key = (Class<? extends TileEntity>) tileClass;
-        TileEntitySpecialRenderer originalTile = TileEntityRendererDispatcher.instance.mapSpecialRenderers.get(key);
         TileEntityRendererDispatcher.instance.mapSpecialRenderers
-            .put(key, new ForestryMachineRenderer(name, originalTile));
+            .compute(key, (k1, originalTile) -> new ForestryMachineRenderer(name, originalTile));
         TileRendererIndex index = new TileRendererIndex(block, meta);
-        IBlockRenderer originalBlock = RenderBlock.byBlockRenderer.get(index);
-        RenderBlock.byBlockRenderer.put(index, new ForestryBlockRenderer(name, originalBlock));
+        RenderBlock.byBlockRenderer
+            .compute(index, (k, originalBlock) -> new ForestryBlockRenderer(name, originalBlock));
     }
 }

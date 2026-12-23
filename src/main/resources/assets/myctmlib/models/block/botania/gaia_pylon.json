@@ -1,0 +1,112 @@
+{
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/pylon_gaia",
+    "particle": "#sheet"
+  },
+  "elements": [
+    {
+      "name": "shardrft",
+      "to": [13, 14, 13],
+      "faces": {
+        "south": { "uv": [4.75, 8.75, 5.5, 9.25], "texture": "#sheet" },
+        "north": { "uv": [6.25, 8.75, 7.0, 9.25], "texture": "#sheet" },
+        "east": { "uv": [5.5, 8.75, 6.25, 9.25], "texture": "#sheet" },
+        "west": { "uv": [4.0, 8.75, 4.75, 9.25], "texture": "#sheet" },
+        "up": { "uv": [4.75, 8.0, 5.5, 8.75], "texture": "#sheet" },
+        "down": { "uv": [5.5, 8.75, 6.25, 8.0], "texture": "#sheet" }
+      },
+      "from": [10, 12, 10]
+    },
+    {
+      "name": "shardlbt",
+      "to": [9, 14, 8],
+      "faces": {
+        "south": { "uv": [1.25, 1.25, 2.75, 2.5], "texture": "#sheet" },
+        "north": { "uv": [4.0, 1.25, 5.5, 2.5], "texture": "#sheet" },
+        "east": { "uv": [2.75, 1.25, 4.0, 2.5], "texture": "#sheet" },
+        "west": { "uv": [0.0, 1.25, 1.25, 2.5], "texture": "#sheet" },
+        "up": { "uv": [1.25, 0.0, 2.75, 1.25], "texture": "#sheet" },
+        "down": { "uv": [2.75, 1.25, 4.25, 0.0], "texture": "#sheet" }
+      },
+      "from": [3, 9, 3]
+    },
+    {
+      "name": "shardrbt",
+      "to": [13, 13, 8],
+      "faces": {
+        "south": { "uv": [6.75, 3.5, 7.25, 4.5], "texture": "#sheet" },
+        "north": { "uv": [8.5, 3.5, 9.0, 4.5], "texture": "#sheet" },
+        "east": { "uv": [7.25, 3.5, 8.5, 4.5], "texture": "#sheet" },
+        "west": { "uv": [5.5, 3.5, 6.75, 4.5], "texture": "#sheet" },
+        "up": { "uv": [6.75, 2.25, 7.25, 3.5], "texture": "#sheet" },
+        "down": { "uv": [7.25, 3.5, 7.75, 2.25], "texture": "#sheet" }
+      },
+      "from": [11, 9, 3]
+    },
+    {
+      "name": "shardlft",
+      "to": [8, 15, 13],
+      "faces": {
+        "south": { "uv": [0.75, 8.75, 2.0, 10.25], "texture": "#sheet" },
+        "north": { "uv": [2.75, 8.75, 4.0, 10.25], "texture": "#sheet" },
+        "east": { "uv": [2.0, 8.75, 2.75, 10.25], "texture": "#sheet" },
+        "west": { "uv": [0.0, 8.75, 0.75, 10.25], "texture": "#sheet" },
+        "up": { "uv": [0.75, 8.0, 2.0, 8.75], "texture": "#sheet" },
+        "down": { "uv": [2.0, 8.75, 3.25, 8.0], "texture": "#sheet" }
+      },
+      "from": [3, 9, 10]
+    },
+    {
+      "name": "shardrfb",
+      "to": [13, 10, 13],
+      "faces": {
+        "south": { "uv": [4.75, 10.0, 5.5, 11.5], "texture": "#sheet" },
+        "north": { "uv": [6.25, 10.0, 7.0, 11.5], "texture": "#sheet" },
+        "east": { "uv": [5.5, 10.0, 6.25, 11.5], "texture": "#sheet" },
+        "west": { "uv": [4.0, 10.0, 4.75, 11.5], "texture": "#sheet" },
+        "up": { "uv": [4.75, 9.25, 5.5, 10.0], "texture": "#sheet" },
+        "down": { "uv": [5.5, 10.0, 6.25, 9.25], "texture": "#sheet" }
+      },
+      "from": [10, 4, 10]
+    },
+    {
+      "name": "shardlbb",
+      "to": [9, 7, 8],
+      "faces": {
+        "south": { "uv": [1.25, 3.75, 2.75, 4.5], "texture": "#sheet" },
+        "north": { "uv": [4.0, 3.75, 5.5, 4.5], "texture": "#sheet" },
+        "east": { "uv": [2.75, 3.75, 4.0, 4.5], "texture": "#sheet" },
+        "west": { "uv": [0.0, 3.75, 1.25, 4.5], "texture": "#sheet" },
+        "up": { "uv": [1.25, 2.5, 2.75, 3.75], "texture": "#sheet" },
+        "down": { "uv": [2.75, 3.75, 4.25, 2.5], "texture": "#sheet" }
+      },
+      "from": [3, 4, 3]
+    },
+    {
+      "name": "shardrbb",
+      "to": [13, 7, 8],
+      "faces": {
+        "south": { "uv": [6.75, 1.25, 7.25, 2.25], "texture": "#sheet" },
+        "north": { "uv": [8.5, 1.25, 9.0, 2.25], "texture": "#sheet" },
+        "east": { "uv": [7.25, 1.25, 8.5, 2.25], "texture": "#sheet" },
+        "west": { "uv": [5.5, 1.25, 6.75, 2.25], "texture": "#sheet" },
+        "up": { "uv": [6.75, 0.0, 7.25, 1.25], "texture": "#sheet" },
+        "down": { "uv": [7.25, 1.25, 7.75, 0.0], "texture": "#sheet" }
+      },
+      "from": [11, 3, 3]
+    },
+    {
+      "name": "shardlfb",
+      "to": [8, 7, 13],
+      "faces": {
+        "south": { "uv": [0.75, 11.0, 2.0, 11.5], "texture": "#sheet" },
+        "north": { "uv": [2.75, 11.0, 4.0, 11.5], "texture": "#sheet" },
+        "east": { "uv": [2.0, 11.0, 2.75, 11.5], "texture": "#sheet" },
+        "west": { "uv": [0.0, 11.0, 0.75, 11.5], "texture": "#sheet" },
+        "up": { "uv": [0.75, 10.25, 2.0, 11.0], "texture": "#sheet" },
+        "down": { "uv": [2.0, 11.0, 3.25, 10.25], "texture": "#sheet" }
+      },
+      "from": [3, 5, 10]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import com.github.wohaopa.MyCTMLib.client.model.ModelOrientation;
 import com.github.wohaopa.MyCTMLib.client.render.block.JsonBlockModelRenderer;
 import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Machine;
 import com.github.wohaopa.MyCTMLib.compat.forestry.machine.ForestryMachineModels.Snapshot;
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorTileForestry;
+import com.github.wohaopa.MyCTMLib.mixins.late.forestry.AccessorTileForestry;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import cpw.mods.fml.relauncher.Side;

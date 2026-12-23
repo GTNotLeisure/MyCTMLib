@@ -9,7 +9,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.IResourceManager;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 
 import com.google.gson.Gson;
@@ -18,6 +20,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelDeserializer;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
+import com.gtnewhorizon.gtnhlib.client.model.loading.TexHelper.BaseCheckedTex;
 import com.gtnewhorizon.gtnhlib.client.model.unbaked.JSONModel;
 
 public class JsonModelResources {
@@ -30,6 +33,15 @@ public class JsonModelResources {
 
     public JsonModelResources(IResourceManager manager) {
         this.manager = manager;
+    }
+
+    public static void registerTexture(TextureMap atlas, String texture) {
+        IIcon icon = atlas.registerIcon(texture);
+        int pathStart = texture.indexOf(':') + 1;
+        if (icon instanceof BaseCheckedTex explicit
+            && (texture.startsWith("blocks/", pathStart) || texture.startsWith("items/", pathStart))) {
+            explicit.nhlib$setHasBase(false);
+        }
     }
 
     public JsonObject readObject(ResourceLocation location) {

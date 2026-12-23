@@ -15,7 +15,6 @@ public final class RocketModel extends QuadModel {
 
     /**
      * Renders the model turned by {@code yawOffset} degrees about its vertical axis.
-     *
      * Every Galacticraft rocket renderer mirrors X and Y before drawing the model,
      * and a mirror conjugates rotations, so the angle is negated here to keep a
      * positive offset a counter clockwise turn on screen.

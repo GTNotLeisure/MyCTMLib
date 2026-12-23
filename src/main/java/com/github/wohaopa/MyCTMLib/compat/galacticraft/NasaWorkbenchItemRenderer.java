@@ -28,15 +28,10 @@ public class NasaWorkbenchItemRenderer implements IItemRenderer {
 
     @Override
     public boolean handleRenderType(ItemStack item, ItemRenderType type) {
-        switch (type) {
-            case INVENTORY:
-            case EQUIPPED:
-            case EQUIPPED_FIRST_PERSON:
-            case ENTITY:
-                return true;
-            default:
-                return false;
-        }
+        return switch (type) {
+            case INVENTORY, EQUIPPED, EQUIPPED_FIRST_PERSON, ENTITY -> true;
+            default -> false;
+        };
     }
 
     @Override

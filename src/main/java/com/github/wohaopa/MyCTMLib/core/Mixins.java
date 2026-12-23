@@ -7,105 +7,121 @@ public enum Mixins implements IMixins {
 
     MINECRAFT_CLIENT(new MixinBuilder("Client texture mixins")
         .addClientMixins(
-            "AccessorTextureAtlasSprite",
-            "AccessorTextureMap",
-            "AccessorMinecraft",
-            "AccessorSimpleResource",
-            "MixinItemRenderer",
-            "MixinRenderBlocks",
-            "MixinRenderBlocksComparator",
-            "MixinRenderBlocksRepeater",
-            "MixinRenderBlocksTorch",
-            "MixinTextureMap",
-            "MixinSimpleReloadableResourceManager")
+            "minecraft.AccessorTextureAtlasSprite",
+            "minecraft.AccessorTextureMap",
+            "minecraft.AccessorMinecraft",
+            "minecraft.AccessorSimpleResource",
+            "minecraft.MixinItemRenderer",
+            "minecraft.MixinRenderBlocks",
+            "minecraft.MixinRenderBlocksComparator",
+            "minecraft.MixinRenderBlocksRepeater",
+            "minecraft.MixinRenderBlocksTorch",
+            "minecraft.MixinTextureMap",
+            "minecraft.MixinSimpleReloadableResourceManager")
         .setPhase(Phase.EARLY)),
 
-    INDUSTRIAL_CRAFT_2(new MixinBuilder("IndustrialCraft 2 compatibility mixin").addCommonMixins("MixinBlockMetaData")
-        .setPhase(Phase.EARLY)
-        .addRequiredMod(Mods.IndustrialCraft2)),
+    INDUSTRIAL_CRAFT_2(
+        new MixinBuilder("IndustrialCraft 2 compatibility mixin").addCommonMixins("ic2.MixinBlockMetaData")
+            .setPhase(Phase.EARLY)
+            .addRequiredMod(Mods.IndustrialCraft2)),
 
-    FORESTRY(new MixinBuilder("Forestry client mixins").addClientMixins("MixinForestryLedger", "AccessorTileForestry")
+    FORESTRY(new MixinBuilder("Forestry client mixins")
+        .addClientMixins("forestry.MixinForestryLedger", "forestry.AccessorTileForestry")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Forestry)),
 
+    BOTANIA(new MixinBuilder("Botania JSON block models")
+        .addClientMixins(
+            "botania.MixinBlockRuneAltar",
+            "botania.MixinBlockDistributor",
+            "botania.MixinRenderTileAltar",
+            "botania.MixinRenderTilePool",
+            "botania.MixinRenderTilePump",
+            "botania.MixinRenderTilePylon")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Botania)),
+
     APPLIED_ENERGISTICS_2(new MixinBuilder("AE2 JSON device models")
         .addClientMixins(
-            "MixinRenderDrive",
-            "MixinRenderMEChest",
-            "MixinRenderBlockWireless",
-            "MixinRenderBlockCharger",
-            "MixinRenderBlockInscriber",
-            "MixinRenderBlockAssembler",
-            "MixinRenderBlockCrank",
-            "MixinRenderTinyTNT",
-            "MixinRenderQuartzTorch",
-            "MixinRenderBlockSkyChest",
-            "MixinModelCompass",
-            "MixinBaseBlockRender",
-            "AccessorAEBaseBlock")
+            "appliedEnergistics.MixinRenderDrive",
+            "appliedEnergistics.MixinRenderMEChest",
+            "appliedEnergistics.MixinRenderBlockWireless",
+            "appliedEnergistics.MixinRenderBlockCharger",
+            "appliedEnergistics.MixinRenderBlockInscriber",
+            "appliedEnergistics.MixinRenderBlockAssembler",
+            "appliedEnergistics.MixinRenderBlockCrank",
+            "appliedEnergistics.MixinRenderTinyTNT",
+            "appliedEnergistics.MixinRenderQuartzTorch",
+            "appliedEnergistics.MixinRenderBlockSkyChest",
+            "appliedEnergistics.MixinModelCompass",
+            "appliedEnergistics.MixinBaseBlockRender",
+            "appliedEnergistics.AccessorAEBaseBlock")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.AppliedEnergistics2)),
 
     LOGISTICS_PIPES(new MixinBuilder("LogisticsPipes bee GUI item layer mixins")
-        .addClientMixins("MixinGuiApiaristSinkTypeSlot", "MixinGuiApiaristSink")
+        .addClientMixins("logisticsPipes.MixinGuiApiaristSinkTypeSlot", "logisticsPipes.MixinGuiApiaristSink")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.LogisticsPipes)),
 
-    GENDUSTRY(
-        new MixinBuilder("gendustry bee GUI item layer mixin").addClientMixins("MixinGendustryWidgetContainerWindow")
-            .setPhase(Phase.LATE)
-            .addRequiredMod(Mods.Gendustry)),
+    GENDUSTRY(new MixinBuilder("gendustry bee GUI item layer mixin")
+        .addClientMixins("gendustry.MixinGendustryWidgetContainerWindow")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Gendustry)),
 
     GREGTECH(new MixinBuilder("GregTech compatibility mixins")
-        .addCommonMixins("AccessorGTSidedTextureRender", "AccessorGTMultiTextureRender")
-        .addClientMixins("MixinSBRWorldContext")
+        .addCommonMixins("gregtech.AccessorGTSidedTextureRender", "gregtech.AccessorGTMultiTextureRender")
+        .addClientMixins("gregtech.MixinSBRWorldContext")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Gregtech)),
 
-    AUTOMAGY(new MixinBuilder("Automagy client models").addClientMixins("AccessorBlockTorchInversion")
+    AUTOMAGY(new MixinBuilder("Automagy client models").addClientMixins("automagy.AccessorBlockTorchInversion")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Automagy)),
 
     GALACTICRAFT(new MixinBuilder("Galacticraft client models")
-        .addClientMixins("MixinRenderTier1Rocket", "MixinItemRendererTier1Rocket")
+        .addClientMixins("galacticraft.MixinRenderTier1Rocket", "galacticraft.MixinItemRendererTier1Rocket")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Galacticraft)),
 
     GALACTICRAFT_PLANETS(new MixinBuilder("GalacticraftPlanets client models")
-        .addClientMixins("MixinRenderTier3Rocket", "MixinItemRendererTier3Rocket")
+        .addClientMixins(
+            "galacticraftPlanets.MixinRenderTier3Rocket",
+            "galacticraftPlanets.MixinItemRendererTier3Rocket")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.GalacticraftPlanets)),
 
-    GALAXY_SPACE(new MixinBuilder("GalaxySpace client models").addClientMixins("MixinGalaxySpaceRocketRenderer")
-        .setPhase(Phase.LATE)
-        .addRequiredMod(Mods.GalaxySpace)),
-
-    SG_CRAFT(
-        new MixinBuilder("SG Craft stargate base faces").addClientMixins("AccessorSGRenderTarget", "MixinSGBaseModel")
+    GALAXY_SPACE(
+        new MixinBuilder("GalaxySpace client models").addClientMixins("galaxySpace.MixinGalaxySpaceRocketRenderer")
             .setPhase(Phase.LATE)
-            .addRequiredMod(Mods.SGCraft)),
+            .addRequiredMod(Mods.GalaxySpace)),
+
+    SG_CRAFT(new MixinBuilder("SG Craft stargate base faces")
+        .addClientMixins("sgCraft.AccessorSGRenderTarget", "sgCraft.MixinSGBaseModel")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.SGCraft)),
 
     PROJECT_RED_FABRICATION(
-        new MixinBuilder("ProjectRedFabrication client models").addClientMixins("AccessorICComponentStore")
+        new MixinBuilder("ProjectRedFabrication client models").addClientMixins("projectRed.AccessorICComponentStore")
             .setPhase(Phase.LATE)
             .addRequiredMod(Mods.ProjectRedFabrication)),
 
     PROJECT_RED_INTEGRATION(new MixinBuilder("ProjectRed lit torch JSON model mixin")
-        .addClientMixins("MixinSingleComponentModel", "AccessorComponentStore")
+        .addClientMixins("projectRed.MixinSingleComponentModel", "projectRed.AccessorComponentStore")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.ProjectRedIntegration)),
 
-    PROJECT_RED(new MixinBuilder("ProjectRed torch texture mixin").addClientMixins("MixinRenderFButton")
+    PROJECT_RED(new MixinBuilder("ProjectRed torch texture mixin").addClientMixins("projectRed.MixinRenderFButton")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.ProjectRedIllumination)),
 
     ANGELICA(new MixinBuilder("Angelica connected texture priority mixin")
         .addClientMixins(
-            "MixinCTMUtils",
-            "MixinCtmResourceReload",
-            "MixinTileOverrideIterator",
-            "MixinAtlasPBRLoader",
-            "MixinCtmPbrFrames")
+            "angelica.MixinCTMUtils",
+            "angelica.MixinCtmResourceReload",
+            "angelica.MixinTileOverrideIterator",
+            "angelica.MixinAtlasPBRLoader",
+            "angelica.MixinCtmPbrFrames")
         .setPhase(Phase.EARLY)
         .addRequiredMod(Mods.Angelica));
 

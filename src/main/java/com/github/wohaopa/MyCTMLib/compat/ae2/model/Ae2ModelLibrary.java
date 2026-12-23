@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.TextureStitchEvent;
@@ -18,13 +17,12 @@ import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel;
 import com.github.wohaopa.MyCTMLib.client.model.JsonBlockModel.BakedBlock;
 import com.github.wohaopa.MyCTMLib.client.resource.JsonModelResources;
 import com.github.wohaopa.MyCTMLib.client.resource.ResourcePackFeatureGroup;
-import com.github.wohaopa.MyCTMLib.mixins.early.AccessorTextureMap;
-import com.github.wohaopa.MyCTMLib.mixins.late.AccessorAEBaseBlock;
+import com.github.wohaopa.MyCTMLib.mixins.early.minecraft.AccessorTextureMap;
+import com.github.wohaopa.MyCTMLib.mixins.late.appliedEnergistics.AccessorAEBaseBlock;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ResourceLoc.ModelLoc;
-import com.gtnewhorizon.gtnhlib.client.model.loading.TexHelper.BaseCheckedTex;
 
 import appeng.api.AEApi;
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -156,14 +154,14 @@ public class Ae2ModelLibrary {
                     if (owner != null && !loaded.contains(owner)) continue;
                     String texture = entry.getValue()
                         .getAsString();
-                    registerTexture(event.map, texture);
+                    JsonModelResources.registerTexture(event.map, texture);
                     sprites.put(entry.getKey(), texture);
                 }
             }
             for (JsonBlockModel model : pending.values()) {
                 for (String texture : model.getTextures()
                     .values()) {
-                    if (!texture.startsWith("#")) registerTexture(event.map, texture);
+                    if (!texture.startsWith("#")) JsonModelResources.registerTexture(event.map, texture);
                 }
             }
         } catch (RuntimeException exception) {
@@ -230,15 +228,6 @@ public class Ae2ModelLibrary {
             pending.clear();
             sprites.clear();
             manifest = null;
-        }
-    }
-
-    private static void registerTexture(TextureMap atlas, String texture) {
-        IIcon icon = atlas.registerIcon(texture);
-        int pathStart = texture.indexOf(':') + 1;
-        if (icon instanceof BaseCheckedTex explicit
-            && (texture.startsWith("blocks/", pathStart) || texture.startsWith("items/", pathStart))) {
-            explicit.nhlib$setHasBase(false);
         }
     }
 

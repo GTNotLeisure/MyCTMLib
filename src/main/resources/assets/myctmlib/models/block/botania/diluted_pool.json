@@ -1,0 +1,9 @@
+{
+  "parent": "myctmlib:block/botania/shapes/diluted_mana_pool",
+  "textures": {
+    "bottom": "myctmlib:blocks/botania/mana_pool_bottom",
+    "inside": "myctmlib:blocks/botania/diluted_pool_inside",
+    "side": "myctmlib:blocks/botania/diluted_pool_side",
+    "top": "myctmlib:blocks/botania/diluted_pool_top"
+  }
+}

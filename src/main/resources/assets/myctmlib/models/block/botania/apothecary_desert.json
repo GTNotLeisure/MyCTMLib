@@ -1,0 +1,8 @@
+{
+  "parent": "myctmlib:block/botania/shapes/petal_apothecary",
+  "textures": {
+    "bottom": "myctmlib:blocks/botania/apothecary_desert_bottom",
+    "side": "myctmlib:blocks/botania/apothecary_desert_side",
+    "top": "myctmlib:blocks/botania/apothecary_desert_top"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/pylon_mana",
+    "particle": "#sheet"
+  },
+  "elements": [
+    {
+      "name": "shardlf",
+      "to": [8, 17, 13],
+      "faces": {
+        "south": { "uv": [0.75, 6.0, 2.0, 10.0], "texture": "#sheet" },
+        "north": { "uv": [2.75, 6.0, 4.0, 10.0], "texture": "#sheet" },
+        "east": { "uv": [2.0, 6.0, 2.75, 10.0], "texture": "#sheet" },
+        "west": { "uv": [0.0, 6.0, 0.75, 10.0], "texture": "#sheet" },
+        "up": { "uv": [0.75, 5.25, 2.0, 6.0], "texture": "#sheet" },
+        "down": { "uv": [2.0, 6.0, 3.25, 5.25], "texture": "#sheet" }
+      },
+      "from": [3, 1, 10]
+    },
+    {
+      "name": "shardrf",
+      "to": [13, 20, 13],
+      "faces": {
+        "south": { "uv": [4.75, 6.0, 5.5, 10.0], "texture": "#sheet" },
+        "north": { "uv": [6.25, 6.0, 7.0, 10.0], "texture": "#sheet" },
+        "east": { "uv": [5.5, 6.0, 6.25, 10.0], "texture": "#sheet" },
+        "west": { "uv": [4.0, 6.0, 4.75, 10.0], "texture": "#sheet" },
+        "up": { "uv": [4.75, 5.25, 5.5, 6.0], "texture": "#sheet" },
+        "down": { "uv": [5.5, 6.0, 6.25, 5.25], "texture": "#sheet" }
+      },
+      "from": [10, 4, 10]
+    },
+    {
+      "name": "shardlb",
+      "to": [9, 18, 8],
+      "faces": {
+        "south": { "uv": [1.25, 1.25, 2.75, 5.25], "texture": "#sheet" },
+        "north": { "uv": [4.0, 1.25, 5.5, 5.25], "texture": "#sheet" },
+        "east": { "uv": [2.75, 1.25, 4.0, 5.25], "texture": "#sheet" },
+        "west": { "uv": [0.0, 1.25, 1.25, 5.25], "texture": "#sheet" },
+        "up": { "uv": [1.25, 0.0, 2.75, 1.25], "texture": "#sheet" },
+        "down": { "uv": [2.75, 1.25, 4.25, 0.0], "texture": "#sheet" }
+      },
+      "from": [3, 2, 3]
+    },
+    {
+      "name": "shardrb",
+      "to": [13, 19, 8],
+      "faces": {
+        "south": { "uv": [6.75, 1.25, 7.25, 5.25], "texture": "#sheet" },
+        "north": { "uv": [8.5, 1.25, 9.0, 5.25], "texture": "#sheet" },
+        "east": { "uv": [7.25, 1.25, 8.5, 5.25], "texture": "#sheet" },
+        "west": { "uv": [5.5, 1.25, 6.75, 5.25], "texture": "#sheet" },
+        "up": { "uv": [6.75, 0.0, 7.25, 1.25], "texture": "#sheet" },
+        "down": { "uv": [7.25, 1.25, 7.75, 0.0], "texture": "#sheet" }
+      },
+      "from": [11, 3, 3]
+    }
+  ]
+}

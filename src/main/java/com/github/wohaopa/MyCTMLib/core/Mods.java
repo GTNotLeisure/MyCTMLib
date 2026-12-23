@@ -11,6 +11,7 @@ import cpw.mods.fml.common.Loader;
 public enum Mods implements IMod, ITargetMod {
 
     Automagy("Automagy"),
+    Botania("Botania"),
     Forestry("Forestry"),
     LogisticsPipes("LogisticsPipes"),
     Gendustry("gendustry"),
