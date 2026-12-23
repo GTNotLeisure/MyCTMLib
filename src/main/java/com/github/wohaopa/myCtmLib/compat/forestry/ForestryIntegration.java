@@ -5,7 +5,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.github.wohaopa.myCtmLib.MyCTMLib;
-import com.github.wohaopa.myCtmLib.core.Mods;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -67,7 +66,7 @@ public class ForestryIntegration {
         ModelRegistry.registerModid(MyCTMLib.MODID);
         manager.registerReloadListener(BeeJsonModelItemRenderer.INSTANCE);
         MinecraftForge.EVENT_BUS.register(BeeVariantTextures.INSTANCE);
-        if (Mods.Gregtech.isModLoaded()) manager.registerReloadListener(BeeGuiTexture::reload);
+        manager.registerReloadListener(BeeGuiTexture::reload);
         FMLCommonHandler.instance()
             .bus()
             .register(BeeJsonModelItemRenderer.INSTANCE);

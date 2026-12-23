@@ -69,7 +69,6 @@ public class JsonItemModelRenderer {
     public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel, int[] tints, int argb,
         IntPredicate preserveColor, float scale, IntPredicate backgroundPass) {
         renderModel(stack, model, tints, argb, preserveColor, false, backgroundPass, () -> {
-            // Keep the model beside the slot layer so the original species texture can remain the top pass.
             // Depth testing is disabled below because container backgrounds may already occupy this depth.
             GL11.glTranslatef(x + 8.0F, y + 8.0F, zLevel + 0.01F);
             GL11.glScalef(16.0F, -16.0F, 16.0F);

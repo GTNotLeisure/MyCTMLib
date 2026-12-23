@@ -101,10 +101,22 @@ Each switch defaults to `false` independently. Existing packs that want GUI bees
 | Switch | Scope |
 | --- | --- |
 | `enableBeeJsonModels` | Actual bee items in inventories, hands, frames and the world |
-| `enableBeeGuiJsonModels` | Empty slots, filters, hints, buttons, the Binnie Field Kit bee background and the OpenComputers beekeeper upgrade icon |
+| `enableBeeGuiJsonModels` | Empty slots, filters, hints, buttons, the Beealyzer fertility icon, the Binnie Field Kit bee background and the OpenComputers beekeeper upgrade icon |
 | `enableKubaTechJsonModels.mega_industrial_apiary` | Four flying bees in an active Mega Industrial Apiary |
 
 The Binnie Field Kit shows the bee being analyzed behind the chromosome buttons. Only the bee region of `assets/binniecore/textures/gui/breeding.png` is replaced. Keep the original image for other species and for fallback when the GUI switch is off or the bee model is unavailable.
+
+For layered GUI icons, the bee appears behind the icon by default. To draw it in front, set `myctmlib.beeInFront` in the matching **`.png.mcmeta`** file beside the image. For example, both Modernity UI packs use this setting for `bee_list.png.mcmeta` and `bees.png.mcmeta`.
+
+```json
+{
+  "myctmlib": {
+    "beeInFront": true
+  }
+}
+```
+
+Set the flag to `false` or omit it to keep marks such as crosses above the model. Press **F3 + T** to reload. This setting changes the order of the two layers. The Beealyzer and Binnie Field Kit replace a region of a larger image and have no second icon layer.
 
 Bee slot colors can be supplied by the same `pack.mcmeta`. The `light` and `dark` objects are selected from the slot texture brightness, so resource packs can keep separate colors for bright and dark UI themes.
 

@@ -34,7 +34,6 @@ import forestry.api.apiculture.BeeManager;
 import forestry.api.apiculture.EnumBeeType;
 import forestry.api.apiculture.IAlleleBeeSpecies;
 import forestry.apiculture.genetics.BeeGenome;
-import forestry.apiculture.items.ItemBeeGE;
 
 @SideOnly(Side.CLIENT)
 public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResourceManagerReloadListener {
@@ -100,7 +99,6 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
                 modelRenderer.render(type, stack, pose, colors);
                 if (effect != null) effect.drawStars(stack, type, pose, 0, 0, 0, 1F);
             });
-            if (type == ItemRenderType.INVENTORY && !model.hasOverrides()) drawSpeciesIcons(stack, species, 0, 0, 0);
             return;
         }
         IItemRenderer fallback = getFallbackRenderer(stack, type);
@@ -138,7 +136,6 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
             scale,
             model::isGlow);
         if (effect != null) effect.drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, zLevel, scale);
-        if (!model.hasOverrides()) drawSpeciesIcons(stack, species, x, y, zLevel);
         return true;
     }
 
@@ -158,6 +155,12 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     public void renderWithOverlay(ItemRenderType type, ItemStack stack, IIcon overlay) {
         BeeFlightModel model = getOverlayModel(stack, type);
         if (model != null) {
+            if (type == ItemRenderType.INVENTORY && overlay != null
+                && BeeGuiTexture.isBeeInFront(overlay.getIconName())) {
+                ItemIconOverlayRenderer.drawGuiIcon(overlay, 0, 0, 0, 0xFFFFFFFF);
+                modelRenderer.render(type, stack, model.pose(tick));
+                return;
+            }
             renderWithEntityRotation(
                 type,
                 () -> modelRenderer.renderWithOverlay(type, stack, model.pose(tick), overlay));
@@ -170,20 +173,6 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
         }
         IItemRenderer fallback = fallbackRenderers.get(stack.getItem());
         return fallback != null && fallback.handleRenderType(stack, type) ? fallback : null;
-    }
-
-    private static void drawSpeciesIcons(ItemStack stack, IAlleleBeeSpecies species, int x, int y, float z) {
-        if (species == null || !(stack.getItem() instanceof ItemBeeGE item)) return;
-        IIcon outline = item.getIconFromSpecies(species, 0);
-        // Only species with their own sprites add a foreground to the shared Forestry model.
-        if (outline == null || outline.getIconName()
-            .startsWith("forestry:bees/default/")) return;
-        int passes = item.getRenderPasses(stack.getItemDamage());
-        for (int pass = 0; pass < passes; pass++) {
-            IIcon icon = pass == 0 ? outline : item.getIconFromSpecies(species, pass);
-            int color = species.getIconColour(pass);
-            ItemIconOverlayRenderer.drawGuiIcon(icon, x, y, z, 0xFF000000 | color);
-        }
     }
 
     private void renderWithEntityRotation(ItemRenderType type, Runnable render) {

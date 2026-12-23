@@ -1,20 +1,29 @@
 package com.github.wohaopa.myCtmLib.compat.forestry;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.FloatBuffer;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import javax.imageio.ImageIO;
 
+import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.IResourceManager;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
+import com.github.wohaopa.myCtmLib.client.render.item.ItemIconOverlayRenderer;
 import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
+import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
+import com.github.wohaopa.myCtmLib.core.Mods;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -31,6 +40,7 @@ public enum BeeGuiTexture {
     private static final int DEFAULT_SLOT_COLOR = 0xC7C7C7;
     private static final float SLOT_BRIGHTNESS = 0.7F;
     private static final Map<ResourceLocation, BeeGuiTexture> TEXTURES = new HashMap<>();
+    private static final Set<String> FRONT_ICONS = new HashSet<>();
     private static final FloatBuffer THEME = BufferUtils.createFloatBuffer(16);
 
     static {
@@ -47,6 +57,7 @@ public enum BeeGuiTexture {
     private int lightColor = DEFAULT_SLOT_COLOR;
     private int darkColor = DEFAULT_SLOT_COLOR;
     private boolean darkUi;
+    private boolean beeInFront;
 
     private BeeGuiTexture(String path, String icon) {
         this.location = new ResourceLocation(path);
@@ -68,16 +79,70 @@ public enum BeeGuiTexture {
     }
 
     public static void reload(IResourceManager resources) {
-        if (!BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return;
+        FRONT_ICONS.clear();
+        boolean enabled = BeeJsonModelPackState.INSTANCE.isGuiEnabled();
         for (var texture : values()) {
-            if (!texture.slot) continue;
-            int detectedColor = texture.readSlotColor(resources);
-            texture.darkUi = luminance(detectedColor) < 128;
-            String key = texture.name()
-                .toLowerCase(Locale.ROOT);
-            texture.lightColor = colorSetting(key, false, detectedColor);
-            texture.darkColor = colorSetting(key, true, multiply(texture.lightColor, 0.7F));
+            texture.beeInFront = false;
+            if (enabled && Mods.Gregtech.isModLoaded()) texture.loadTexture(resources);
         }
+        if (!enabled) return;
+        // Item atlas sprites use short names at draw time. Resolve the matching PNG only on reload.
+        for (String type : new String[] { "bee", "drone", "item", "princess", "pure_breed", "queen" }) {
+            loadIcon(resources, "forestry", "analyzer/" + type);
+            loadIcon(resources, "buildcraftcompat", "propolisPipe/" + type);
+        }
+        for (String path : new String[] { "errors/noDrone", "errors/noQueen", "errors/noSpecimen",
+            "triggers/missingDrone", "triggers/missingQueen" }) {
+            loadIcon(resources, "forestry", path);
+        }
+        for (String hint : new String[] { "drone", "drone_pollen", "drone_sapling", "queen", "queen_sapling" }) {
+            loadIcon(resources, "gendustry", "hints/" + hint);
+        }
+        loadIcon(resources, "opencomputers", "UpgradeBeekeeper");
+    }
+
+    public static boolean isBeeInFront(String icon) {
+        return FRONT_ICONS.contains(icon);
+    }
+
+    private static void loadIcon(IResourceManager resources, String domain, String path) {
+        if (!resources.getResourceDomains()
+            .contains(domain)) return;
+        try {
+            var resource = resources.getResource(new ResourceLocation(domain, "textures/items/" + path + ".png"));
+            try (var stream = resource.getInputStream()) {
+                if (readOrder(resource)) FRONT_ICONS.add(domain + ":" + path);
+            }
+        } catch (IOException ignored) {
+            // Optional icons may be absent in older mod versions.
+        }
+    }
+
+    private static boolean readOrder(IResource resource) {
+        try {
+            return resource.getMetadata("myctmlib") instanceof MyCTMLibMetadataSection metadata
+                && Boolean.TRUE.equals(metadata.getBooleanSetting("beeInFront"));
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    private void loadTexture(IResourceManager resources) {
+        int detectedColor = DEFAULT_SLOT_COLOR;
+        try {
+            var resource = resources.getResource(location);
+            try (var stream = resource.getInputStream()) {
+                beeInFront = readOrder(resource);
+                if (slot) detectedColor = readSlotColor(stream);
+            }
+        } catch (IOException ignored) {
+            // Keep the default slot color when the texture is missing.
+        }
+        if (!slot) return;
+        darkUi = luminance(detectedColor) < 128;
+        String key = name().toLowerCase(Locale.ROOT);
+        lightColor = colorSetting(key, false, detectedColor);
+        darkColor = colorSetting(key, true, multiply(lightColor, 0.7F));
     }
 
     private static int colorSetting(String key, boolean dark, int fallback) {
@@ -88,45 +153,76 @@ public enum BeeGuiTexture {
         return color == null ? fallback : color;
     }
 
-    private int readSlotColor(IResourceManager resources) {
-        try (var stream = resources.getResource(location)
-            .getInputStream()) {
-            var image = ImageIO.read(stream);
-            if (image == null) return DEFAULT_SLOT_COLOR;
-            // Prefer the body over small details such as the queen's crown.
-            var weights = new Int2IntOpenHashMap();
-            int best = 0;
-            int color = DEFAULT_SLOT_COLOR;
-            for (int y = 0; y < image.getHeight(); y++) {
-                for (int x = 0; x < image.getWidth(); x++) {
-                    int pixel = image.getRGB(x, y);
-                    int alpha = pixel >>> 24;
-                    if (alpha == 0) continue;
-                    int rgb = pixel & 0xFFFFFF;
-                    int weight = weights.addTo(rgb, alpha) + alpha;
-                    if (weight > best) {
-                        color = rgb;
-                        best = weight;
-                    }
+    private static int readSlotColor(InputStream stream) throws IOException {
+        var image = ImageIO.read(stream);
+        if (image == null) return DEFAULT_SLOT_COLOR;
+        // Prefer the body over small details such as the queen's crown.
+        var weights = new Int2IntOpenHashMap();
+        int best = 0;
+        int color = DEFAULT_SLOT_COLOR;
+        for (int y = 0; y < image.getHeight(); y++) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                int pixel = image.getRGB(x, y);
+                int alpha = pixel >>> 24;
+                if (alpha == 0) continue;
+                int rgb = pixel & 0xFFFFFF;
+                int weight = weights.addTo(rgb, alpha) + alpha;
+                if (weight > best) {
+                    color = rgb;
+                    best = weight;
                 }
             }
-            return color;
-        } catch (IOException ignored) {
-            return DEFAULT_SLOT_COLOR;
         }
+        return color;
     }
 
     public static boolean render(ResourceLocation location, float x, float y, float width, float height) {
         var texture = TEXTURES.get(location);
         if (texture == null || !BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return false;
         var stack = ForestryIntegration.getGuiIconStack(texture.icon);
+        return stack != null && texture.drawBee(stack, x, y, width, height);
+    }
+
+    public static boolean renderWithIcon(ResourceLocation location, float x, float y, float width, float height,
+        float u0, float v0, float u1, float v1) {
+        var texture = TEXTURES.get(location);
+        if (texture == null || !BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return false;
+        var stack = ForestryIntegration.getGuiIconStack(texture.icon);
         if (stack == null) return false;
-        float scale = Math.min(width, height) * texture.size / 16F;
+        if (texture.beeInFront) {
+            if (!BeeJsonModelItemRenderer.INSTANCE.canRenderOverlay(stack, ItemRenderType.INVENTORY)) return false;
+            texture.drawIcon(x, y, width, height, u0, v0, u1, v1);
+            GL11.glPushAttrib(GL11.GL_TEXTURE_BIT);
+            try {
+                texture.drawBee(stack, x, y, width, height);
+            } finally {
+                GL11.glPopAttrib();
+            }
+        } else {
+            if (!texture.drawBee(stack, x, y, width, height)) return false;
+            texture.drawIcon(x, y, width, height, u0, v0, u1, v1);
+        }
+        return true;
+    }
+
+    private boolean drawBee(ItemStack stack, float x, float y, float width, float height) {
+        float scale = Math.min(width, height) * size / 16F;
         GL11.glPushMatrix();
         try {
-            GL11.glTranslatef(x + width * texture.centerX, y + height * texture.centerY, 0);
+            GL11.glTranslatef(x + width * centerX, y + height * centerY, 0);
             GL11.glScalef(scale, scale, scale);
-            return BeeJsonModelItemRenderer.INSTANCE.renderGui(stack, -8, -8, 0, texture.tints, texture.themeColor());
+            return BeeJsonModelItemRenderer.INSTANCE.renderGui(stack, -8, -8, 0, tints, themeColor());
+        } finally {
+            GL11.glPopMatrix();
+        }
+    }
+
+    private void drawIcon(float x, float y, float width, float height, float u0, float v0, float u1, float v1) {
+        GL11.glPushMatrix();
+        try {
+            GL11.glTranslatef(x, y, 0);
+            GL11.glScalef(width / 16F, height / 16F, 1);
+            ItemIconOverlayRenderer.drawGuiTexture(location, u0, v0, u1, v1);
         } finally {
             GL11.glPopMatrix();
         }
