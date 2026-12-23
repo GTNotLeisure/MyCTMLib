@@ -32,7 +32,6 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
     private volatile boolean enabled;
     @Getter
     private volatile boolean guiEnabled;
-    private volatile Map<String, Integer> beeGuiColors = Map.of();
     private volatile Map<String, Integer> variantColors = Map.of();
     private volatile Map<String, Boolean> variantSwitches = Map.of();
 
@@ -44,12 +43,6 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
         return variantColors.getOrDefault(variant + "." + layer, 0xFFFFFF);
     }
 
-    public static Integer getBeeGuiColor(String texture, boolean dark) {
-        String theme = dark ? "dark" : "light";
-        String key = theme + "." + texture.toLowerCase(Locale.ROOT);
-        return INSTANCE.beeGuiColors.get(key);
-    }
-
     @Override
     public void onResourceManagerReload(IResourceManager resourceManager) {
         ResourcePackRepository repository = Minecraft.getMinecraft()
@@ -57,7 +50,6 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
         List<ResourcePackRepository.Entry> entries = repository.getRepositoryEntries();
         Boolean items = null;
         Boolean gui = null;
-        Map<String, Integer> colors = new HashMap<>();
         Map<String, Integer> variants = new HashMap<>();
         Map<String, Boolean> switches = new HashMap<>();
         // Resolve each switch and color independently, starting with the server pack.
@@ -70,7 +62,6 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
             if (metadata == null) continue;
             if (items == null) items = metadata.getBeeJsonModelsEnabledSetting();
             if (gui == null) gui = metadata.getBooleanSetting("enableBeeGuiJsonModels");
-            readColors(metadata.getObjectSetting("beeGuiColors"), colors, "light", "dark");
             JsonObject palettes = metadata.getObjectSetting("beeVariantColors");
             if (palettes != null) {
                 for (var entry : palettes.entrySet()) {
@@ -97,7 +88,6 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
         }
         enabled = Boolean.TRUE.equals(items);
         guiEnabled = Boolean.TRUE.equals(gui);
-        beeGuiColors = Map.copyOf(colors);
         variantColors = Map.copyOf(variants);
         variantSwitches = Map.copyOf(switches);
         if (ModConfig.debug) {
@@ -120,40 +110,16 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
         }
     }
 
-    private static void readColors(JsonObject colors, Map<String, Integer> parsed, String... groups) {
-        if (colors == null) return;
-        for (String group : groups) {
-            JsonElement values = colors.get(group);
-            if (values == null) values = colors.get(group + "_ui");
-            readPalette(values, parsed, group);
-        }
-    }
-
     private static void readPalette(JsonElement values, Map<String, Integer> parsed, String group) {
         if (values == null || !values.isJsonObject()) return;
         for (var entry : values.getAsJsonObject()
             .entrySet()) {
-            Integer color = parseColor(entry.getValue());
+            Integer color = MyCTMLibMetadataSection.parseColor(entry.getValue());
             if (color != null) parsed.putIfAbsent(
                 group + "."
                     + entry.getKey()
                         .toLowerCase(Locale.ROOT),
                 color);
-        }
-    }
-
-    private static Integer parseColor(JsonElement element) {
-        try {
-            if (element.isJsonPrimitive() && element.getAsJsonPrimitive()
-                .isNumber()) return element.getAsInt() & 0xFFFFFF;
-            if (!element.isJsonPrimitive()) return null;
-            String value = element.getAsString()
-                .trim()
-                .replace("#", "");
-            if (value.startsWith("0x") || value.startsWith("0X")) value = value.substring(2);
-            return Integer.parseUnsignedInt(value, 16) & 0xFFFFFF;
-        } catch (RuntimeException ignored) {
-            return null;
         }
     }
 }

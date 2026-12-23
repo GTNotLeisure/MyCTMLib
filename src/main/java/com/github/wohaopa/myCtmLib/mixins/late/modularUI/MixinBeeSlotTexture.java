@@ -18,11 +18,11 @@ import com.github.wohaopa.myCtmLib.compat.forestry.BeeGuiTexture;
     remap = false)
 public abstract class MixinBeeSlotTexture {
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     public ResourceLocation location;
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     public float u0, v0, u1, v1;
 

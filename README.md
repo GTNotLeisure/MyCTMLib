@@ -106,37 +106,36 @@ Each switch defaults to `false` independently. Existing packs that want GUI bees
 
 The Binnie Field Kit shows the bee being analyzed behind the chromosome buttons. Only the bee region of `assets/binniecore/textures/gui/breeding.png` is replaced. Keep the original image for other species and for fallback when the GUI switch is off or the bee model is unavailable.
 
-For layered GUI icons, the bee appears behind the icon by default. To draw it in front, set `myctmlib.beeInFront` in the matching **`.png.mcmeta`** file beside the image. For example, both Modernity UI packs use this setting for `bee_list.png.mcmeta` and `bees.png.mcmeta`.
+The Forestry Genome Imprinter draws a drone hint in each empty input and output slot. Both hints use `assets/forestry/textures/gui/imprinter.png.mcmeta`, with coordinates relative to each 16 × 16 slot. Forestry supplies the slot positions. Adding a specimen hides only that slot's hint. The species previews and occupied slots use the regular item renderer.
+
+#### Positioning and coloring a GUI bee
+
+Place a `.png.mcmeta` next to the icon. Keep `enableBeeGuiJsonModels` in `pack.mcmeta` and move any old `beeGuiColors` settings into the drone and queen PNG metadata. Press **F3 + T** to reload. For example, `assets/vendingmachine/textures/gui/icons/bees.png.mcmeta` positions the bee on the left of the 20 × 16 icon.
 
 ```json
 {
   "myctmlib": {
+    "beeRegion": [0, 0, 20, 16],
+    "beeCenter": [5, 9.5],
+    "beeSize": 10,
+    "beeScale": 0.82,
+    "beeOutlineColor": "#19D0EC",
+    "beeBodyColor": "#FFDC16",
     "beeInFront": true
   }
 }
 ```
 
-Set the flag to `false` or omit it to keep marks such as crosses above the model. Press **F3 + T** to reload. This setting changes the order of the two layers. The Beealyzer and Binnie Field Kit replace a region of a larger image and have no second icon layer.
+| Field in `myctmlib` | Meaning | Default |
+| --- | --- | --- |
+| `beeRegion` | Reference rectangle in texture pixels, ordered as left, top, width, height | `[0, 0, 16, 16]` |
+| `beeCenter` | Center measured from the top left of the texture, with positive Y down | Center of the region |
+| `beeSize` | Nominal size in the same pixels | Shorter side of the region |
+| `beeScale` | Multiplier applied to the nominal size | `1` |
+| `beeOutlineColor`, `beeBodyColor` | RGB colors of the two model layers | Native colors when both are absent |
+| `beeColor`, `beeBrightness` | Overall RGB multiplier and brightness, excluding the crown | `"#FFFFFF"`, `1` |
+| `beeInFront` | Draw the bee above a layered icon | `false` |
 
-Bee slot colors can be supplied by the same `pack.mcmeta`. The `light` and `dark` objects are selected from the slot texture brightness, so resource packs can keep separate colors for bright and dark UI themes.
-
-```json
-{
-  "myctmlib": {
-    "enableBeeGuiJsonModels": true,
-    "beeGuiColors": {
-      "light": {
-        "drone_slot": "#C7C7C7",
-        "queen_slot": "#C7C7C7"
-      },
-      "dark": {
-        "drone_slot": "#686868",
-        "queen_slot": "#686868"
-      }
-    }
-  }
-}
-```
 
 ### Bee species textures
 

@@ -59,6 +59,13 @@ public class JsonItemDisplayTransform {
         applyDisplay(model.getDisplay(Position.GUI, null));
     }
 
+    public static void applyGui(BakedModel model, int x, int y, float z, float scale) {
+        // Keep the entire mesh just in front of the slot, even for large previews. The mask uses the same depth.
+        GL11.glTranslatef(x + 8F, y + 8F, z + 1F);
+        GL11.glScalef(16F * scale, -16F * scale, 1F);
+        applyGui(model);
+    }
+
     private static void applyDisplay(ModelDisplay display) {
         Vector3f translation = display.translation();
         Vector3f rotation = display.rotation();

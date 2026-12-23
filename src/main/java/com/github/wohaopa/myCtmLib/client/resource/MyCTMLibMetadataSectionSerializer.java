@@ -55,6 +55,22 @@ public class MyCTMLibMetadataSectionSerializer implements IMetadataSectionSerial
                 .isJsonObject() ? json.getAsJsonObject(key) : null;
         }
 
+        public static Integer parseColor(JsonElement element) {
+            if (element == null || !element.isJsonPrimitive()) return null;
+            try {
+                var primitive = element.getAsJsonPrimitive();
+                if (primitive.isNumber()) return primitive.getAsInt() & 0xFFFFFF;
+                if (!primitive.isString()) return null;
+                String value = primitive.getAsString()
+                    .trim();
+                if (value.startsWith("#")) value = value.substring(1);
+                if (value.startsWith("0x") || value.startsWith("0X")) value = value.substring(2);
+                return Integer.parseUnsignedInt(value, 16) & 0xFFFFFF;
+            } catch (NumberFormatException ignored) {
+                return null;
+            }
+        }
+
         public Boolean getBooleanSetting(String key) {
             if (!json.has(key) || !json.get(key)
                 .isJsonPrimitive()) {

@@ -68,21 +68,22 @@ public class JsonItemModelRenderer {
 
     public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel, int[] tints, int argb,
         IntPredicate preserveColor, float scale, IntPredicate backgroundPass) {
-        renderModel(stack, model, tints, argb, preserveColor, false, backgroundPass, () -> {
-            // Depth testing is disabled below because container backgrounds may already occupy this depth.
-            GL11.glTranslatef(x + 8.0F, y + 8.0F, zLevel + 0.01F);
-            GL11.glScalef(16.0F, -16.0F, 16.0F);
-            GL11.glScalef(scale, scale, scale);
-            JsonItemDisplayTransform.applyGui(model.model());
-        });
+        renderModel(
+            stack,
+            model,
+            tints,
+            argb,
+            preserveColor,
+            backgroundPass,
+            () -> JsonItemDisplayTransform.applyGui(model.model(), x, y, zLevel, scale));
     }
 
     private void renderModel(ItemStack stack, BakedItem model, int[] tints, Runnable transform) {
-        renderModel(stack, model, tints, 0xFFFFFFFF, null, true, null, transform);
+        renderModel(stack, model, tints, 0xFFFFFFFF, null, null, transform);
     }
 
     private void renderModel(ItemStack stack, BakedItem model, int[] tints, int argb, IntPredicate preserveColor,
-        boolean depthTest, IntPredicate backgroundPass, Runnable transform) {
+        IntPredicate backgroundPass, Runnable transform) {
         Tessellator tessellator = Tessellator.instance;
         GL11.glPushAttrib(
             GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT | GL11.GL_DEPTH_BUFFER_BIT);
@@ -96,18 +97,10 @@ public class JsonItemModelRenderer {
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             GL11.glEnable(GL11.GL_ALPHA_TEST);
             GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
-            if (depthTest) {
-                GL11.glEnable(GL11.GL_CULL_FACE);
-                GL11.glEnable(GL11.GL_DEPTH_TEST);
-                GL11.glDepthMask(true);
-                GL11.glDepthFunc(GL11.GL_LEQUAL);
-            } else {
-                // GUI slots are already clipped by their container. Depth testing here cuts wings and antennae
-                // against the slot background, especially when a resource pack rotates the bee display pose.
-                GL11.glDisable(GL11.GL_CULL_FACE);
-                GL11.glDisable(GL11.GL_DEPTH_TEST);
-                GL11.glDepthMask(false);
-            }
+            GL11.glEnable(GL11.GL_CULL_FACE);
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            GL11.glDepthMask(true);
+            GL11.glDepthFunc(GL11.GL_LEQUAL);
             GL11.glDisable(GL11.GL_LIGHTING);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             transform.run();

@@ -105,6 +105,16 @@ public class AvaritiaBeeEffect implements Effect, ICosmicRenderItem, IHaloRender
 
     @Override
     public void drawStars(ItemStack stack, ItemRenderType type, BakedItem pose, int x, int y, float z, float scale) {
+        drawStars(stack, type, pose, x, y, z, scale, false);
+    }
+
+    @Override
+    public void drawGuiStars(ItemStack stack, BakedItem pose, int x, int y, float z, float scale) {
+        drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, z, scale, true);
+    }
+
+    private void drawStars(ItemStack stack, ItemRenderType type, BakedItem pose, int x, int y, float z, float scale,
+        boolean gui) {
         if (shaderFailed || !GLContext.getCapabilities().OpenGL20 || GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM) != 0)
             return;
         boolean inventory = type == ItemRenderType.INVENTORY;
@@ -144,14 +154,11 @@ public class AvaritiaBeeEffect implements Effect, ICosmicRenderItem, IHaloRender
                 GL11.glDisable(GL11.GL_LIGHTING);
                 GL11.glEnable(GL11.GL_CULL_FACE);
                 GL11.glDepthMask(false);
-                if (inventory && scale != 1F) {
-                    GL11.glDisable(GL11.GL_DEPTH_TEST);
-                    GL11.glTranslatef(x + 8F, y + 8F, z + 0.01F);
-                    GL11.glScalef(16F * scale, -16F * scale, 16F * scale);
-                    JsonItemDisplayTransform.applyGui(pose.model());
+                GL11.glEnable(GL11.GL_DEPTH_TEST);
+                GL11.glDepthFunc(GL11.GL_LEQUAL);
+                if (gui) {
+                    JsonItemDisplayTransform.applyGui(pose.model(), x, y, z, scale);
                 } else {
-                    GL11.glEnable(GL11.GL_DEPTH_TEST);
-                    GL11.glDepthFunc(GL11.GL_LEQUAL);
                     JsonItemDisplayTransform.apply(type, pose.model());
                 }
                 drawMask(pose, getMaskTexture(stack, player));

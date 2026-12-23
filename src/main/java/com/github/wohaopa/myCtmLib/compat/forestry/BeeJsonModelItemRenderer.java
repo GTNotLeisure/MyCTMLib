@@ -117,12 +117,16 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
 
     public boolean renderGui(ItemStack stack, int x, int y, float zLevel, int[] tints, int argb,
         IAlleleBeeSpecies species) {
+        return renderGui(stack, x, y, zLevel, tints, argb, species, 1F);
+    }
+
+    public boolean renderGui(ItemStack stack, int x, int y, float zLevel, int[] tints, int argb,
+        IAlleleBeeSpecies species, float scale) {
         BeeFlightModel model = getGuiModel(stack);
         if (model == null) return false;
         if (species == null && stack.hasTagCompound()) species = BeeGenome.getSpecies(stack);
         var pose = model.pose(tick, BeeVariantTextures.INSTANCE.find(species));
         var effect = model.effect();
-        float scale = 0.82F;
         if (effect != null) effect.drawHaloAt(stack, x, y, zLevel, scale);
         modelRenderer.renderGui(
             stack,
@@ -133,9 +137,8 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
             colors(model, species, tints),
             argb,
             argb == 0xFFFFFFFF ? null : model::isCrown,
-            scale,
-            model::isGlow);
-        if (effect != null) effect.drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, zLevel, scale);
+            scale);
+        if (effect != null) effect.drawGuiStars(stack, pose, x, y, zLevel, scale);
         return true;
     }
 
@@ -155,10 +158,11 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     public void renderWithOverlay(ItemRenderType type, ItemStack stack, IIcon overlay) {
         BeeFlightModel model = getOverlayModel(stack, type);
         if (model != null) {
-            if (type == ItemRenderType.INVENTORY && overlay != null
-                && BeeGuiTexture.isBeeInFront(overlay.getIconName())) {
-                ItemIconOverlayRenderer.drawGuiIcon(overlay, 0, 0, 0, 0xFFFFFFFF);
-                modelRenderer.render(type, stack, model.pose(tick));
+            if (type == ItemRenderType.INVENTORY && overlay != null) {
+                var layout = BeeGuiTexture.getLayout(overlay.getIconName());
+                if (layout.isInFront()) ItemIconOverlayRenderer.drawGuiIcon(overlay, 0, 0, 0, 0xFFFFFFFF);
+                layout.draw(stack, 0, 0, 0, 16, 16, 0xFFFFFFFF, null);
+                if (!layout.isInFront()) ItemIconOverlayRenderer.drawGuiIcon(overlay, 0, 0, 0, 0xFFFFFFFF);
                 return;
             }
             renderWithEntityRotation(

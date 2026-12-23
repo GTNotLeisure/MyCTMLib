@@ -66,7 +66,6 @@ public class ForestryIntegration {
         ModelRegistry.registerModid(MyCTMLib.MODID);
         manager.registerReloadListener(BeeJsonModelItemRenderer.INSTANCE);
         MinecraftForge.EVENT_BUS.register(BeeVariantTextures.INSTANCE);
-        manager.registerReloadListener(BeeGuiTexture::reload);
         FMLCommonHandler.instance()
             .bus()
             .register(BeeJsonModelItemRenderer.INSTANCE);

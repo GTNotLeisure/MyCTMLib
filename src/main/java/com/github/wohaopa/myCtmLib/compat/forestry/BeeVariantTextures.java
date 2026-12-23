@@ -51,6 +51,8 @@ public class BeeVariantTextures {
             .getResourceManager();
         var settings = BeeJsonModelPackState.INSTANCE;
         settings.onResourceManagerReload(resources);
+        // A separate reload listener can run before the first atlas stitch reads the GUI switch.
+        BeeGuiTexture.reload(resources);
         if (!settings.isEnabled() && !settings.isGuiEnabled()) return;
         var index = BeeTextureIndex.scan(resources);
         index.getFolders()
@@ -143,6 +145,10 @@ public class BeeVariantTextures {
         void drawHaloAt(ItemStack stack, int x, int y, float z, float scale);
 
         void drawStars(ItemStack stack, ItemRenderType type, BakedItem pose, int x, int y, float z, float scale);
+
+        default void drawGuiStars(ItemStack stack, BakedItem pose, int x, int y, float z, float scale) {
+            drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, z, scale);
+        }
     }
 
     public static class Skin {

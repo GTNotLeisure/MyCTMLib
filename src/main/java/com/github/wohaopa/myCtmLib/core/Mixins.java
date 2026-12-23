@@ -29,7 +29,11 @@ public enum Mixins implements IMixins {
             .addRequiredMod(Mods.IndustrialCraft2)),
 
     FORESTRY(new MixinBuilder("Forestry client mixins")
-        .addClientMixins("forestry.MixinForestryLedger", "forestry.MixinGuiAlyzer", "forestry.AccessorTileForestry")
+        .addClientMixins(
+            "forestry.MixinForestryLedger",
+            "forestry.MixinGuiAlyzer",
+            "forestry.MixinGuiImprinter",
+            "forestry.AccessorTileForestry")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Forestry)),
 

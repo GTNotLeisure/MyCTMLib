@@ -17,8 +17,6 @@ import forestry.api.genetics.AlleleManager;
 @SideOnly(Side.CLIENT)
 public class BeeGuiItemLayerRenderer {
 
-    private static final int[] FILTER_TINTS = { 0xFFFFFF, 0xFFDC16 };
-
     public static void clearSpecies() {
         BeeVariantTextures.INSTANCE.clearSpecies();
     }
@@ -28,7 +26,8 @@ public class BeeGuiItemLayerRenderer {
         if (!(AlleleManager.alleleRegistry.getAllele(allele) instanceof IAlleleBeeSpecies species)) return false;
         // The filter already knows the species. Reuse the generic drone instead of building a genome per UID.
         var drone = ForestryIntegration.getGuiIconStack("forestry:analyzer/drone");
-        return BeeJsonModelItemRenderer.INSTANCE.renderGui(drone, x, y, zLevel, null, 0xFFFFFFFF, species);
+        return BeeGuiTexture.getLayout("forestry:analyzer/drone")
+            .draw(drone, x, y, zLevel, 16, 16, 0xFFFFFFFF, species);
     }
 
     public static boolean render(ItemStack stack, int x, int y, float zLevel) {
@@ -44,31 +43,22 @@ public class BeeGuiItemLayerRenderer {
             default -> null;
         };
         if (bee == null) return false;
-        boolean hint = name.startsWith("gendustry:");
-        return renderLayers(
-            icon,
-            bee,
-            x,
-            y,
-            zLevel,
-            0xFFFFFFFF,
-            hint ? 0xFF8B8B8B : 0xFFFFFFFF,
-            hint && name.contains("_"));
+        return renderLayers(icon, bee, x, y, zLevel, 0xFFFFFFFF);
     }
 
     public static boolean renderIcon(IIcon icon, int x, int y, float zLevel, int argb) {
-        return icon != null && renderLayers(icon, icon.getIconName(), x, y, zLevel, argb, argb, false);
+        return icon != null && renderLayers(icon, icon.getIconName(), x, y, zLevel, argb);
     }
 
-    private static boolean renderLayers(IIcon icon, String bee, int x, int y, float zLevel, int iconColor, int beeColor,
-        boolean split) {
+    private static boolean renderLayers(IIcon icon, String bee, int x, int y, float zLevel, int iconColor) {
         var settings = BeeJsonModelPackState.INSTANCE;
         if (!settings.isGuiEnabled()) return false;
         ItemStack stack = ForestryIntegration.getGuiIconStack(bee);
         if (stack == null) return false;
 
         var renderer = BeeJsonModelItemRenderer.INSTANCE;
-        boolean front = BeeGuiTexture.isBeeInFront(icon.getIconName());
+        var layout = BeeGuiTexture.getLayout(icon.getIconName());
+        boolean front = layout.isInFront();
         if (front) {
             if (!renderer.canRenderOverlay(stack, ItemRenderType.INVENTORY)) return false;
             ItemIconOverlayRenderer.drawGuiIcon(icon, x, y, zLevel, iconColor);
@@ -76,16 +66,8 @@ public class BeeGuiItemLayerRenderer {
         }
         boolean rendered;
         try {
-            if (split) {
-                // Only the bee occupies the top-left quadrant. The icon always spans the full slot.
-                GL11.glPushMatrix();
-                GL11.glTranslatef(x, y, zLevel);
-                GL11.glScalef(0.5F, 0.5F, 0.5F);
-            }
-            rendered = renderer
-                .renderGui(stack, split ? 0 : x, split ? 0 : y, split ? 0 : zLevel, FILTER_TINTS, beeColor);
+            rendered = layout.draw(stack, x, y, zLevel, 16, 16, iconColor, null);
         } finally {
-            if (split) GL11.glPopMatrix();
             if (front) GL11.glPopAttrib();
         }
         if (rendered && !front) ItemIconOverlayRenderer.drawGuiIcon(icon, x, y, zLevel, iconColor);
@@ -95,7 +77,7 @@ public class BeeGuiItemLayerRenderer {
     public static boolean render(String iconName, int x, int y, float zLevel) {
         if (!BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return false;
         ItemStack stack = ForestryIntegration.getGuiIconStack(iconName);
-        return stack != null
-            && BeeJsonModelItemRenderer.INSTANCE.renderGui(stack, x, y, zLevel, FILTER_TINTS, 0xFFFFFFFF);
+        return stack != null && BeeGuiTexture.getLayout(iconName)
+            .draw(stack, x, y, zLevel, 16, 16, 0xFFFFFFFF, null);
     }
 }
