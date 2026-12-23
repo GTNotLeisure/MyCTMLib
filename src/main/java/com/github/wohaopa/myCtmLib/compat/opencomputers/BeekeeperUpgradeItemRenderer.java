@@ -35,13 +35,14 @@ public class BeekeeperUpgradeItemRenderer implements ISinglePassItemRenderer {
     public boolean rendersAllPasses(ItemStack stack, ItemRenderType type) {
         return stack != null && stack.getItem() == item
             && stack.getItemDamage() == metadata
-            && BeeJsonModelItemRenderer.INSTANCE.rendersAllPasses(beeStack, type);
+            && BeeJsonModelItemRenderer.INSTANCE.canRenderOverlay(beeStack, type);
     }
 
     @Override
     public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
         if (rendersAllPasses(stack, type)) {
-            return BeeJsonModelItemRenderer.INSTANCE.shouldUseRenderHelper(type, beeStack, helper);
+            return type != ItemRenderType.INVENTORY
+                && BeeJsonModelItemRenderer.INSTANCE.shouldUseRenderHelper(type, beeStack, helper);
         }
         return canRenderFallback(stack, type) && fallbackRenderer.shouldUseRenderHelper(type, stack, helper);
     }

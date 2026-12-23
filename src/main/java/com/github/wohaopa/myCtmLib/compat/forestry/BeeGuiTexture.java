@@ -68,7 +68,7 @@ public enum BeeGuiTexture {
     }
 
     public static void reload(IResourceManager resources) {
-        if (!BeeJsonModelPackState.INSTANCE.isEnabled()) return;
+        if (!BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return;
         for (var texture : values()) {
             if (!texture.slot) continue;
             int detectedColor = texture.readSlotColor(resources);
@@ -118,7 +118,7 @@ public enum BeeGuiTexture {
 
     public static boolean render(ResourceLocation location, float x, float y, float width, float height) {
         var texture = TEXTURES.get(location);
-        if (texture == null || !BeeJsonModelPackState.INSTANCE.isEnabled()) return false;
+        if (texture == null || !BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return false;
         var stack = ForestryIntegration.getGuiIconStack(texture.icon);
         if (stack == null) return false;
         float scale = Math.min(width, height) * texture.size / 16F;

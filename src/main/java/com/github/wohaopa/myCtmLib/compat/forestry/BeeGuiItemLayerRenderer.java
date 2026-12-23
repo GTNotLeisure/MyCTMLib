@@ -1,8 +1,5 @@
 package com.github.wohaopa.myCtmLib.compat.forestry;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
@@ -13,22 +10,24 @@ import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import forestry.api.apiculture.EnumBeeType;
+import forestry.api.apiculture.IAlleleBeeSpecies;
+import forestry.api.genetics.AlleleManager;
 
 @SideOnly(Side.CLIENT)
 public class BeeGuiItemLayerRenderer {
 
     private static final int[] FILTER_TINTS = { 0xFFFFFF, 0xFFDC16 };
-    private static final Map<String, ItemStack> DRONES = new HashMap<>();
 
     public static void clearSpecies() {
-        DRONES.clear();
+        BeeVariantTextures.INSTANCE.clearSpecies();
     }
 
     public static boolean renderSpecies(String allele, int x, int y, float zLevel) {
-        if (!BeeJsonModelPackState.INSTANCE.isEnabled() || allele == null || allele.isEmpty()) return false;
-        var stack = DRONES.computeIfAbsent(allele, id -> ForestryIntegration.getAlleleStack(id, EnumBeeType.DRONE));
-        return render(stack, x, y, zLevel);
+        if (!BeeJsonModelPackState.INSTANCE.isGuiEnabled() || allele == null || allele.isEmpty()) return false;
+        if (!(AlleleManager.alleleRegistry.getAllele(allele) instanceof IAlleleBeeSpecies species)) return false;
+        // The filter already knows the species. Reuse the generic drone instead of building a genome per UID.
+        var drone = ForestryIntegration.getGuiIconStack("forestry:analyzer/drone");
+        return BeeJsonModelItemRenderer.INSTANCE.renderGui(drone, x, y, zLevel, null, 0xFFFFFFFF, species);
     }
 
     public static boolean render(ItemStack stack, int x, int y, float zLevel) {
@@ -69,7 +68,7 @@ public class BeeGuiItemLayerRenderer {
     }
 
     private static boolean render(String iconName, int x, int y, float zLevel, int argb) {
-        if (!BeeJsonModelPackState.INSTANCE.isEnabled()) {
+        if (!BeeJsonModelPackState.INSTANCE.isGuiEnabled()) {
             return false;
         }
         ItemStack stack = ForestryIntegration.getGuiIconStack(iconName);

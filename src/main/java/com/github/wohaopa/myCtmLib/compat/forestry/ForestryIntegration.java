@@ -2,6 +2,7 @@ package com.github.wohaopa.myCtmLib.compat.forestry;
 
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.github.wohaopa.myCtmLib.MyCTMLib;
 import com.github.wohaopa.myCtmLib.core.Mods;
@@ -65,6 +66,7 @@ public class ForestryIntegration {
     public static void registerResources(IReloadableResourceManager manager) {
         ModelRegistry.registerModid(MyCTMLib.MODID);
         manager.registerReloadListener(BeeJsonModelItemRenderer.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(BeeVariantTextures.INSTANCE);
         if (Mods.Gregtech.isModLoaded()) manager.registerReloadListener(BeeGuiTexture::reload);
         FMLCommonHandler.instance()
             .bus()

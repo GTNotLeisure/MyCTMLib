@@ -9,7 +9,6 @@ import com.github.wohaopa.myCtmLib.client.model.AutomagyTorchModel;
 import com.github.wohaopa.myCtmLib.client.model.RedstoneComparatorModel;
 import com.github.wohaopa.myCtmLib.client.model.RedstoneRepeaterModel;
 import com.github.wohaopa.myCtmLib.client.model.RedstoneTorchModel;
-import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 import com.github.wohaopa.myCtmLib.client.resource.MinecraftModelPackState;
 import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer;
 import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
@@ -65,7 +64,6 @@ public class ClientLifecycle {
             Ae2Integration.registerResources();
         }
         if (minecraft.getResourceManager() instanceof IReloadableResourceManager manager) {
-            manager.registerReloadListener(BeeJsonModelPackState.INSTANCE);
             if (Mods.Forestry.isModLoaded()) {
                 ForestryIntegration.registerResources(manager);
                 if (Mods.Gregtech.isModLoaded()) manager.registerReloadListener(MegaApiaryBeeRenderer.INSTANCE);

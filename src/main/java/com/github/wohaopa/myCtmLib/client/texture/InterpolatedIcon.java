@@ -31,7 +31,8 @@ public class InterpolatedIcon extends NewTextureAtlasSprite {
     @Override
     public void updateAnimation() {
         super.updateAnimation();
-        updateAnimationInterpolated();
+        // Vanilla already uploaded the exact frame at a frame boundary.
+        if (tickCounter != 0) updateAnimationInterpolated();
     }
 
     private void updateAnimationInterpolated() throws IllegalArgumentException {

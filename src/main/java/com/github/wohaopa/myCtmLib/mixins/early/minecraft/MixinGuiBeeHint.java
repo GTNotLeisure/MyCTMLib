@@ -21,7 +21,7 @@ public abstract class MixinGuiBeeHint {
 
     @Inject(method = "drawTexturedModelRectFromIcon", at = @At("HEAD"), cancellable = true)
     private void myctmlib$drawBeeHint(int x, int y, IIcon icon, int width, int height, CallbackInfo callback) {
-        if (width != 16 || height != 16 || icon == null || !BeeJsonModelPackState.INSTANCE.isEnabled()) return;
+        if (width != 16 || height != 16 || icon == null || !BeeJsonModelPackState.INSTANCE.isGuiEnabled()) return;
         if (Mods.Forestry.isModLoaded() && BeeGuiItemLayerRenderer.renderHint(icon, x, y, zLevel)) callback.cancel();
     }
 }

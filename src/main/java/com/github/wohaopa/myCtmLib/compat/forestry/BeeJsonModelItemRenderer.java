@@ -32,6 +32,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import forestry.api.apiculture.BeeManager;
 import forestry.api.apiculture.EnumBeeType;
+import forestry.api.apiculture.IAlleleBeeSpecies;
+import forestry.apiculture.genetics.BeeGenome;
+import forestry.apiculture.items.ItemBeeGE;
 
 @SideOnly(Side.CLIENT)
 public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResourceManagerReloadListener {
@@ -42,11 +45,13 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     private final EnumSet<EnumBeeType> failed = EnumSet.noneOf(EnumBeeType.class);
     private float tick;
     private final Map<Item, IItemRenderer> fallbackRenderers = new IdentityHashMap<>();
-    private final JsonItemModelRenderer modelRenderer = new JsonItemModelRenderer();
+    private final int[] speciesTints = new int[2];
+    private JsonItemModelRenderer modelRenderer = new JsonItemModelRenderer();
 
     @SubscribeEvent
     public void startFrame(TickEvent.RenderTickEvent event) {
-        if (event.phase != TickEvent.Phase.START || !BeeJsonModelPackState.INSTANCE.isEnabled()) return;
+        var settings = BeeJsonModelPackState.INSTANCE;
+        if (event.phase != TickEvent.Phase.START || !(settings.isEnabled() || settings.isGuiEnabled())) return;
         var gui = Minecraft.getMinecraft().ingameGUI;
         if (gui != null) tick = gui.getUpdateCounter() + event.renderTickTime;
     }
@@ -86,8 +91,16 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
         BeeFlightModel model = getModel(stack, type);
         if (model != null) {
-            renderWithEntityRotation(type, () -> modelRenderer.render(type, stack, model.pose(tick)));
-            if (type == ItemRenderType.INVENTORY) drawSpeciesIcons(stack, 0, 0, 0);
+            var species = stack.hasTagCompound() ? BeeGenome.getSpecies(stack) : null;
+            var pose = model.pose(tick, BeeVariantTextures.INSTANCE.find(species));
+            var effect = model.effect();
+            int[] colors = colors(model, species, null);
+            if (effect != null && type == ItemRenderType.INVENTORY) effect.drawHaloAt(stack, 0, 0, 0, 1F);
+            renderWithEntityRotation(type, () -> {
+                modelRenderer.render(type, stack, pose, colors);
+                if (effect != null) effect.drawStars(stack, type, pose, 0, 0, 0, 1F);
+            });
+            if (type == ItemRenderType.INVENTORY && !model.hasOverrides()) drawSpeciesIcons(stack, species, 0, 0, 0);
             return;
         }
         IItemRenderer fallback = getFallbackRenderer(stack, type);
@@ -101,26 +114,49 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     }
 
     public boolean renderGui(ItemStack stack, int x, int y, float zLevel, int[] tints, int argb) {
-        BeeFlightModel model = getModel(stack, ItemRenderType.INVENTORY);
+        return renderGui(stack, x, y, zLevel, tints, argb, null);
+    }
+
+    public boolean renderGui(ItemStack stack, int x, int y, float zLevel, int[] tints, int argb,
+        IAlleleBeeSpecies species) {
+        BeeFlightModel model = getGuiModel(stack);
         if (model == null) return false;
+        if (species == null && stack.hasTagCompound()) species = BeeGenome.getSpecies(stack);
+        var pose = model.pose(tick, BeeVariantTextures.INSTANCE.find(species));
+        var effect = model.effect();
+        float scale = 0.82F;
+        if (effect != null) effect.drawHaloAt(stack, x, y, zLevel, scale);
         modelRenderer.renderGui(
             stack,
-            model.pose(tick),
+            pose,
             x,
             y,
             zLevel,
-            tints,
+            colors(model, species, tints),
             argb,
             argb == 0xFFFFFFFF ? null : model::isCrown,
-            0.82F,
+            scale,
             model::isGlow);
-        drawSpeciesIcons(stack, x, y, zLevel);
+        if (effect != null) effect.drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, zLevel, scale);
+        if (!model.hasOverrides()) drawSpeciesIcons(stack, species, x, y, zLevel);
         return true;
+    }
+
+    private int[] colors(BeeFlightModel model, IAlleleBeeSpecies species, int[] defaults) {
+        if (species == null) return defaults;
+        if (defaults != null) return model.tints(defaults);
+        speciesTints[0] = species.getIconColour(0);
+        speciesTints[1] = species.getIconColour(1);
+        return model.tints(speciesTints);
+    }
+
+    public boolean canRenderOverlay(ItemStack stack, ItemRenderType type) {
+        return getOverlayModel(stack, type) != null;
     }
 
     @Optional.Method(modid = "Forestry")
     public void renderWithOverlay(ItemRenderType type, ItemStack stack, IIcon overlay) {
-        BeeFlightModel model = getModel(stack, type);
+        BeeFlightModel model = getOverlayModel(stack, type);
         if (model != null) {
             renderWithEntityRotation(
                 type,
@@ -136,17 +172,16 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
         return fallback != null && fallback.handleRenderType(stack, type) ? fallback : null;
     }
 
-    private static void drawSpeciesIcons(ItemStack stack, int x, int y, float z) {
-        if (!stack.hasTagCompound()) return;
-        Item item = stack.getItem();
-        IIcon outline = item.getIcon(stack, 0);
+    private static void drawSpeciesIcons(ItemStack stack, IAlleleBeeSpecies species, int x, int y, float z) {
+        if (species == null || !(stack.getItem() instanceof ItemBeeGE item)) return;
+        IIcon outline = item.getIconFromSpecies(species, 0);
         // Only species with their own sprites add a foreground to the shared Forestry model.
         if (outline == null || outline.getIconName()
             .startsWith("forestry:bees/default/")) return;
         int passes = item.getRenderPasses(stack.getItemDamage());
         for (int pass = 0; pass < passes; pass++) {
-            IIcon icon = pass == 0 ? outline : item.getIcon(stack, pass);
-            int color = item.getColorFromItemStack(stack, pass);
+            IIcon icon = pass == 0 ? outline : item.getIconFromSpecies(species, pass);
+            int color = species.getIconColour(pass);
             ItemIconOverlayRenderer.drawGuiIcon(icon, x, y, z, 0xFF000000 | color);
         }
     }
@@ -174,16 +209,29 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
     }
 
     public void clearModels() {
+        // The overlay renderer holds the last posed model for its cached bounds.
+        modelRenderer = new JsonItemModelRenderer();
         models.clear();
         failed.clear();
-        BeeGuiItemLayerRenderer.clearSpecies();
+        BeeVariantTextures.INSTANCE.clearSpecies();
+    }
+
+    private BeeFlightModel getOverlayModel(ItemStack stack, ItemRenderType type) {
+        return type == ItemRenderType.INVENTORY ? getGuiModel(stack) : getModel(stack, type);
+    }
+
+    private BeeFlightModel getGuiModel(ItemStack stack) {
+        return BeeJsonModelPackState.INSTANCE.isGuiEnabled() ? getOrBakeModel(stack) : null;
+    }
+
+    private BeeFlightModel getModel(ItemStack stack, ItemRenderType renderType) {
+        if (renderType == ItemRenderType.FIRST_PERSON_MAP || !BeeJsonModelPackState.INSTANCE.isEnabled()) return null;
+        return getOrBakeModel(stack);
     }
 
     @Optional.Method(modid = "Forestry")
-    private BeeFlightModel getModel(ItemStack stack, ItemRenderType renderType) {
-        if (renderType == ItemRenderType.FIRST_PERSON_MAP || !BeeJsonModelPackState.INSTANCE.isEnabled()
-            || stack == null
-            || !fallbackRenderers.containsKey(stack.getItem())) return null;
+    private BeeFlightModel getOrBakeModel(ItemStack stack) {
+        if (stack == null || !fallbackRenderers.containsKey(stack.getItem())) return null;
         EnumBeeType type = getBeeType(stack);
         if (type == null || type == EnumBeeType.NONE || failed.contains(type)) return null;
         BeeFlightModel model = models.get(type);

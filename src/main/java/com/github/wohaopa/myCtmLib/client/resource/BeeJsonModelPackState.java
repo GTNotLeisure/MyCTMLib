@@ -30,7 +30,19 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
 
     @Getter
     private volatile boolean enabled;
+    @Getter
+    private volatile boolean guiEnabled;
     private volatile Map<String, Integer> beeGuiColors = Map.of();
+    private volatile Map<String, Integer> variantColors = Map.of();
+    private volatile Map<String, Boolean> variantSwitches = Map.of();
+
+    public boolean isVariantEnabled(String key, boolean fallback) {
+        return variantSwitches.getOrDefault(key, fallback);
+    }
+
+    public int getVariantColor(String variant, String layer) {
+        return variantColors.getOrDefault(variant + "." + layer, 0xFFFFFF);
+    }
 
     public static Integer getBeeGuiColor(String texture, boolean dark) {
         String theme = dark ? "dark" : "light";
@@ -40,56 +52,63 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
 
     @Override
     public void onResourceManagerReload(IResourceManager resourceManager) {
-        IResourcePack pack = findHighestPriorityPackWithSetting();
-        if (!ModConfig.debug) return;
-        if (pack != null) {
-            MyCTMLib.LOG.info(
-                "JSON bee item models {} by highest-priority resource pack declaring the setting '{}'.",
-                enabled ? "enabled" : "disabled",
-                pack.getPackName());
-        } else {
-            MyCTMLib.LOG.info("JSON bee item models disabled: no active resource pack.");
-        }
-    }
-
-    private IResourcePack findHighestPriorityPackWithSetting() {
-        beeGuiColors = Map.of();
         ResourcePackRepository repository = Minecraft.getMinecraft()
             .getResourcePackRepository();
-        IResourcePack serverPack = repository.func_148530_e();
-        if (serverPack != null && applySetting(serverPack)) {
-            return serverPack;
-        }
-        // Minecraft loads selected packs in this order; the final pack overrides earlier ones.
         List<ResourcePackRepository.Entry> entries = repository.getRepositoryEntries();
-        for (int index = entries.size() - 1; index >= 0; index--) {
-            IResourcePack pack = entries.get(index)
-                .getResourcePack();
-            if (applySetting(pack)) {
-                return pack;
+        Boolean items = null;
+        Boolean gui = null;
+        Map<String, Integer> colors = new HashMap<>();
+        Map<String, Integer> variants = new HashMap<>();
+        Map<String, Boolean> switches = new HashMap<>();
+        // Resolve each switch and color independently, starting with the server pack.
+        for (int index = entries.size(); index >= 0; index--) {
+            IResourcePack pack = index == entries.size() ? repository.func_148530_e()
+                : entries.get(index)
+                    .getResourcePack();
+            if (pack == null) continue;
+            var metadata = readMetadata(pack);
+            if (metadata == null) continue;
+            if (items == null) items = metadata.getBeeJsonModelsEnabledSetting();
+            if (gui == null) gui = metadata.getBooleanSetting("enableBeeGuiJsonModels");
+            readColors(metadata.getObjectSetting("beeGuiColors"), colors, "light", "dark");
+            JsonObject palettes = metadata.getObjectSetting("beeVariantColors");
+            if (palettes != null) {
+                for (var entry : palettes.entrySet()) {
+                    readPalette(
+                        entry.getValue(),
+                        variants,
+                        entry.getKey()
+                            .toLowerCase(Locale.ROOT));
+                }
+            }
+            JsonObject flags = metadata.getObjectSetting("enableBeeVariants");
+            if (flags != null) {
+                for (var entry : flags.entrySet()) {
+                    JsonElement value = entry.getValue();
+                    if (value.isJsonPrimitive() && value.getAsJsonPrimitive()
+                        .isBoolean()) {
+                        switches.putIfAbsent(
+                            entry.getKey()
+                                .toLowerCase(Locale.ROOT),
+                            value.getAsBoolean());
+                    }
+                }
             }
         }
-        enabled = false;
-        beeGuiColors = Map.of();
-        return null;
+        enabled = Boolean.TRUE.equals(items);
+        guiEnabled = Boolean.TRUE.equals(gui);
+        beeGuiColors = Map.copyOf(colors);
+        variantColors = Map.copyOf(variants);
+        variantSwitches = Map.copyOf(switches);
+        if (ModConfig.debug) {
+            MyCTMLib.LOG.info("JSON bee models: items={}, GUI={}", enabled, guiEnabled);
+        }
     }
 
-    private boolean applySetting(IResourcePack pack) {
+    private static MyCTMLibMetadataSection readMetadata(IResourcePack pack) {
         try {
-            MyCTMLibMetadataSection metadata = (MyCTMLibMetadataSection) pack
+            return (MyCTMLibMetadataSection) pack
                 .getPackMetadata(((AccessorMinecraft) Minecraft.getMinecraft()).getMetadataSerializer(), "myctmlib");
-            if (metadata == null) {
-                return false;
-            }
-            Boolean setting = metadata.getBeeJsonModelsEnabledSetting();
-            JsonObject colors = metadata.getObjectSetting("beeGuiColors");
-            if (setting == null) {
-                if (colors != null) readBeeGuiColors(colors);
-                return false;
-            }
-            enabled = setting;
-            if (colors != null) readBeeGuiColors(colors);
-            return true;
         } catch (IOException | RuntimeException exception) {
             if (ModConfig.debug) {
                 MyCTMLib.LOG.warn(
@@ -97,31 +116,30 @@ public class BeeJsonModelPackState implements IResourceManagerReloadListener {
                     pack.getPackName(),
                     exception);
             }
-            return false;
+            return null;
         }
     }
 
-    private void readBeeGuiColors(JsonObject colors) {
-        if (colors == null) {
-            beeGuiColors = Map.of();
-            return;
+    private static void readColors(JsonObject colors, Map<String, Integer> parsed, String... groups) {
+        if (colors == null) return;
+        for (String group : groups) {
+            JsonElement values = colors.get(group);
+            if (values == null) values = colors.get(group + "_ui");
+            readPalette(values, parsed, group);
         }
-        Map<String, Integer> parsed = new HashMap<>();
-        for (var theme : new String[] { "light", "dark" }) {
-            JsonElement values = colors.get(theme);
-            if (values == null) values = colors.get(theme + "_ui");
-            if (values == null || !values.isJsonObject()) continue;
-            for (var entry : values.getAsJsonObject()
-                .entrySet()) {
-                Integer color = parseColor(entry.getValue());
-                if (color != null) parsed.put(
-                    theme + "."
-                        + entry.getKey()
-                            .toLowerCase(Locale.ROOT),
-                    color);
-            }
+    }
+
+    private static void readPalette(JsonElement values, Map<String, Integer> parsed, String group) {
+        if (values == null || !values.isJsonObject()) return;
+        for (var entry : values.getAsJsonObject()
+            .entrySet()) {
+            Integer color = parseColor(entry.getValue());
+            if (color != null) parsed.putIfAbsent(
+                group + "."
+                    + entry.getKey()
+                        .toLowerCase(Locale.ROOT),
+                color);
         }
-        beeGuiColors = Map.copyOf(parsed);
     }
 
     private static Integer parseColor(JsonElement element) {

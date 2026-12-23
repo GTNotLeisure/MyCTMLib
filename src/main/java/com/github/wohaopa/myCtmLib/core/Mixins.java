@@ -10,6 +10,8 @@ public enum Mixins implements IMixins {
             "minecraft.AccessorTextureAtlasSprite",
             "minecraft.AccessorTextureMap",
             "minecraft.AccessorMinecraft",
+            "minecraft.AccessorAbstractResourcePack",
+            "minecraft.AccessorFileResourcePack",
             "minecraft.AccessorSimpleResource",
             "minecraft.MixinGuiBeeHint",
             "minecraft.MixinItemRenderer",
@@ -29,6 +31,11 @@ public enum Mixins implements IMixins {
     FORESTRY(new MixinBuilder("Forestry client mixins")
         .addClientMixins("forestry.MixinForestryLedger", "forestry.AccessorTileForestry")
         .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.Forestry)),
+
+    BINNIE_FORESTRY(new MixinBuilder("Binnie field kit bee background").addClientMixins("binnie.MixinControlChromosome")
+        .setPhase(Phase.LATE)
+        .addRequiredMod(Mods.BinnieCore)
         .addRequiredMod(Mods.Forestry)),
 
     BUILDCRAFT_FORESTRY(new MixinBuilder("BuildCraft Compat propolis pipe bee icons")

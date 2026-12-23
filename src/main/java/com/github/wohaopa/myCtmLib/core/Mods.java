@@ -11,6 +11,8 @@ import cpw.mods.fml.common.Loader;
 public enum Mods implements IMod, ITargetMod {
 
     Automagy("Automagy"),
+    Avaritia("Avaritia"),
+    BinnieCore("BinnieCore"),
     Botania("Botania"),
     Forestry("Forestry"),
     BuildCraftCompat("BuildCraft|Compat"),
