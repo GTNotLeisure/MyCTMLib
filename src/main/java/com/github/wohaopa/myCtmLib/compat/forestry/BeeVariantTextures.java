@@ -11,11 +11,9 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.SimpleResource;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.IItemRenderer.ItemRenderType;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
 import com.github.wohaopa.myCtmLib.MyCTMLib;
-import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
 import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 import com.github.wohaopa.myCtmLib.client.resource.JsonModelResources;
 import com.github.wohaopa.myCtmLib.client.texture.InterpolatedIcon;
@@ -147,13 +145,6 @@ public class BeeVariantTextures {
         default float pulseScale() {
             return 0F;
         }
-
-        default void drawStars(ItemStack stack, ItemRenderType type, BakedItem pose, int x, int y, float z,
-            float scale) {}
-
-        default void drawGuiStars(ItemStack stack, BakedItem pose, int x, int y, float z, float scale) {
-            drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, z, scale);
-        }
     }
 
     public static class Skin {
@@ -185,10 +176,10 @@ public class BeeVariantTextures {
             return new int[] { 0, 0, pack.getVariantColor(key, "outline"), pack.getVariantColor(key, "body") };
         }
 
-        public Effect createEffect(String body) {
-            if (!effects || body == null) return null;
+        public Effect createEffect() {
+            if (!effects) return null;
             try {
-                return AvaritiaBeeEffect.create(body, key.equals("infinity"));
+                return AvaritiaBeeEffect.create(key.equals("infinity"));
             } catch (LinkageError | RuntimeException error) {
                 MyCTMLib.LOG.warn("Cannot load Avaritia effects for {}", key, error);
                 return null;

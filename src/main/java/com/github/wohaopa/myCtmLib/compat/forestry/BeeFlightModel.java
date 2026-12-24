@@ -114,7 +114,6 @@ public class BeeFlightModel extends JsonItemModel {
 
     private Appearance bakeAppearance(Skin skin) {
         Surface[] surfaces = null;
-        String bodyTexture = null;
         try {
             for (int i = 0; i < layers.size(); i++) {
                 Layer layer = layers.get(i);
@@ -122,14 +121,12 @@ public class BeeFlightModel extends JsonItemModel {
                 if (texture == null) continue;
                 if (surfaces == null) surfaces = new Surface[layers.size()];
                 surfaces[i] = bakeSurface(layer, texture);
-                if (texture.endsWith("_body")) bodyTexture = texture;
             }
         } catch (RuntimeException error) {
             MyCTMLib.LOG.warn("Cannot apply bee textures, keeping the original model", error);
             return DEFAULT;
         }
-        return surfaces == null ? DEFAULT
-            : new Appearance(surfaces, skin.createTints(), skin.createEffect(bodyTexture));
+        return surfaces == null ? DEFAULT : new Appearance(surfaces, skin.createTints(), skin.createEffect());
     }
 
     // Only the atlas coordinates of replaced faces vary. Geometry and joints belong to the bee type.

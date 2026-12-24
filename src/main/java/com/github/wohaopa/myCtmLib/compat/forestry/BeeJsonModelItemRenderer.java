@@ -98,10 +98,7 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
             if (effect != null && type == ItemRenderType.INVENTORY) {
                 drawBackground(effect, stack, pose, colors, 0, 0, 0, 1F);
             }
-            renderWithEntityRotation(type, () -> {
-                modelRenderer.render(type, stack, pose, colors);
-                if (effect != null) effect.drawStars(stack, type, pose, 0, 0, 0, 1F);
-            });
+            renderWithEntityRotation(type, () -> modelRenderer.render(type, stack, pose, colors));
             return;
         }
         IItemRenderer fallback = getFallbackRenderer(stack, type);
@@ -134,7 +131,6 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
         if (effect != null) drawBackground(effect, stack, pose, colors, x, y, zLevel, scale);
         modelRenderer
             .renderGui(stack, pose, x, y, zLevel, colors, argb, argb == 0xFFFFFFFF ? null : model::isCrown, scale);
-        if (effect != null) effect.drawGuiStars(stack, pose, x, y, zLevel, scale);
         return true;
     }
 
