@@ -101,12 +101,8 @@ Each switch defaults to `false` independently. Existing packs that want GUI bees
 | Switch | Scope |
 | --- | --- |
 | `enableBeeJsonModels` | Actual bee items in inventories, hands, frames and the world |
-| `enableBeeGuiJsonModels` | Empty slots, filters, hints, buttons, the Beealyzer fertility icon, the Binnie Field Kit bee background and the OpenComputers beekeeper upgrade icon |
+| `enableBeeGuiJsonModels` | Empty slots, filters, hints, buttons |
 | `enableKubaTechJsonModels.mega_industrial_apiary` | Four flying bees in an active Mega Industrial Apiary |
-
-The Binnie Field Kit shows the bee being analyzed behind the chromosome buttons. Only the bee region of `assets/binniecore/textures/gui/breeding.png` is replaced. Keep the original image for other species and for fallback when the GUI switch is off or the bee model is unavailable.
-
-The Forestry Genome Imprinter draws a drone hint in each empty input and output slot. Both hints use `assets/forestry/textures/gui/imprinter.png.mcmeta`, with coordinates relative to each 16 × 16 slot. Forestry supplies the slot positions. Adding a specimen hides only that slot's hint. The species previews and occupied slots use the regular item renderer.
 
 #### Positioning and coloring a GUI bee
 

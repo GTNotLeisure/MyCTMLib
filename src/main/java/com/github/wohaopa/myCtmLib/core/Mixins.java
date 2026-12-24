@@ -37,6 +37,13 @@ public enum Mixins implements IMixins {
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Forestry)),
 
+    MAGIC_BEES_RESEARCH(
+        new MixinBuilder("Magic Bees research icons").addClientMixins("thaumcraft.MixinGuiResearchBrowser")
+            .setPhase(Phase.LATE)
+            .addRequiredMod(Mods.Thaumcraft)
+            .addRequiredMod(Mods.MagicBees)
+            .addRequiredMod(Mods.Forestry)),
+
     BINNIE_FORESTRY(new MixinBuilder("Binnie field kit bee background").addClientMixins("binnie.MixinControlChromosome")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.BinnieCore)

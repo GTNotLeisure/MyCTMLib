@@ -25,6 +25,7 @@ public enum BeeGuiTexture {
     QUEEN_SLOT("gregtech:textures/gui/overlay_slot/bee_queen.png", "forestry:analyzer/queen"),
     BEE_LIST("kubatech:textures/gui/overlay_button/bee_list.png", "forestry:analyzer/drone"),
     BEES_TAB("vendingmachine:textures/gui/icons/bees.png", "forestry:analyzer/drone"),
+    BEE_INFUSION("magicbees:textures/items/beeInfusion.png", "forestry:analyzer/queen"),
     BEEALYZER("forestry:textures/gui/beealyzer2.png", null),
     IMPRINTER("forestry:textures/gui/imprinter.png", null),
     FIELD_KIT("binniecore:textures/gui/breeding.png", null);
