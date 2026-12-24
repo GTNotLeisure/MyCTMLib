@@ -18,6 +18,7 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import org.lwjgl.opengl.GL11;
 
 import com.github.wohaopa.myCtmLib.MyCTMLib;
+import com.github.wohaopa.myCtmLib.client.model.JsonItemModel.BakedItem;
 import com.github.wohaopa.myCtmLib.client.render.item.ISinglePassItemRenderer;
 import com.github.wohaopa.myCtmLib.client.render.item.ItemIconOverlayRenderer;
 import com.github.wohaopa.myCtmLib.client.render.item.JsonItemModelRenderer;
@@ -94,7 +95,9 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
             var pose = model.pose(tick, BeeVariantTextures.INSTANCE.find(species));
             var effect = model.effect();
             int[] colors = colors(model, species, null);
-            if (effect != null && type == ItemRenderType.INVENTORY) effect.drawHaloAt(stack, 0, 0, 0, 1F);
+            if (effect != null && type == ItemRenderType.INVENTORY) {
+                drawBackground(effect, stack, pose, colors, 0, 0, 0, 1F);
+            }
             renderWithEntityRotation(type, () -> {
                 modelRenderer.render(type, stack, pose, colors);
                 if (effect != null) effect.drawStars(stack, type, pose, 0, 0, 0, 1F);
@@ -127,19 +130,19 @@ public class BeeJsonModelItemRenderer implements ISinglePassItemRenderer, IResou
         if (species == null && stack.hasTagCompound()) species = BeeGenome.getSpecies(stack);
         var pose = model.pose(tick, BeeVariantTextures.INSTANCE.find(species));
         var effect = model.effect();
-        if (effect != null) effect.drawHaloAt(stack, x, y, zLevel, scale);
-        modelRenderer.renderGui(
-            stack,
-            pose,
-            x,
-            y,
-            zLevel,
-            colors(model, species, tints),
-            argb,
-            argb == 0xFFFFFFFF ? null : model::isCrown,
-            scale);
+        int[] colors = colors(model, species, tints);
+        if (effect != null) drawBackground(effect, stack, pose, colors, x, y, zLevel, scale);
+        modelRenderer
+            .renderGui(stack, pose, x, y, zLevel, colors, argb, argb == 0xFFFFFFFF ? null : model::isCrown, scale);
         if (effect != null) effect.drawGuiStars(stack, pose, x, y, zLevel, scale);
         return true;
+    }
+
+    private void drawBackground(BeeVariantTextures.Effect effect, ItemStack stack, BakedItem pose, int[] colors, int x,
+        int y, float z, float scale) {
+        effect.drawHaloAt(stack, x, y, z, scale);
+        float pulse = effect.pulseScale();
+        if (pulse > 0F) modelRenderer.renderGuiPulse(pose, colors, x, y, z, scale * pulse);
     }
 
     private int[] colors(BeeFlightModel model, IAlleleBeeSpecies species, int[] defaults) {

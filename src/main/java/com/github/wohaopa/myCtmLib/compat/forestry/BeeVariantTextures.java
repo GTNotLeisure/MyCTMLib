@@ -144,7 +144,12 @@ public class BeeVariantTextures {
 
         void drawHaloAt(ItemStack stack, int x, int y, float z, float scale);
 
-        void drawStars(ItemStack stack, ItemRenderType type, BakedItem pose, int x, int y, float z, float scale);
+        default float pulseScale() {
+            return 0F;
+        }
+
+        default void drawStars(ItemStack stack, ItemRenderType type, BakedItem pose, int x, int y, float z,
+            float scale) {}
 
         default void drawGuiStars(ItemStack stack, BakedItem pose, int x, int y, float z, float scale) {
             drawStars(stack, ItemRenderType.INVENTORY, pose, x, y, z, scale);

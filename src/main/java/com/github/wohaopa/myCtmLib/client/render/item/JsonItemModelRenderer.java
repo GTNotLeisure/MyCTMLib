@@ -52,6 +52,15 @@ public class JsonItemModelRenderer {
         if (type == ItemRenderType.INVENTORY) ItemIconOverlayRenderer.drawGuiIcon(overlay, 0, 0, 0, 0xFFFFFFFF);
     }
 
+    public void renderGuiPulse(BakedItem model, int[] tints, int x, int y, float z, float scale) {
+        renderModel(null, model, tints, 0x99FFFFFF, null, null, () -> {
+            // The translucent pulse must never occlude the opaque model drawn next.
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
+            GL11.glDepthMask(false);
+            JsonItemDisplayTransform.applyGui(model.model(), x, y, z, scale);
+        });
+    }
+
     public void renderGui(ItemStack stack, BakedItem model, int x, int y, float zLevel) {
         renderGui(stack, model, x, y, zLevel, null, 0xFFFFFFFF, null, 1.0F);
     }
