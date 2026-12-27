@@ -1,0 +1,21 @@
+{
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/hovering_hourglass",
+    "particle": "#sheet"
+  },
+  "elements": [
+    {
+      "name": "sand",
+      "from": [6, 0, 6],
+      "to": [10, 4, 10],
+      "faces": {
+        "south": { "uv": [6.0, 4.5, 7.0, 5.5], "texture": "#sheet" },
+        "north": { "uv": [8.0, 4.5, 9.0, 5.5], "texture": "#sheet" },
+        "east": { "uv": [7.0, 4.5, 8.0, 5.5], "texture": "#sheet" },
+        "west": { "uv": [5.0, 4.5, 6.0, 5.5], "texture": "#sheet" },
+        "up": { "uv": [6.0, 3.5, 7.0, 4.5], "texture": "#sheet" },
+        "down": { "uv": [7.0, 4.5, 8.0, 3.5], "texture": "#sheet" }
+      }
+    }
+  ]
+}

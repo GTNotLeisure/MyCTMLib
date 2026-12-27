@@ -1,0 +1,8 @@
+{
+  "parent": "myctmlib:block/botania/shapes/spreader_padding",
+  "textures": {
+    "back": "blocks/wool_colored_black",
+    "front": "blocks/wool_colored_black",
+    "side": "blocks/wool_colored_black"
+  }
+}

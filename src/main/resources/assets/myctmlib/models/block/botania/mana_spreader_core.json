@@ -1,0 +1,6 @@
+{
+  "parent": "myctmlib:block/botania/shapes/spreader_core",
+  "textures": {
+    "core": "myctmlib:blocks/botania/mana_spreader_core"
+  }
+}

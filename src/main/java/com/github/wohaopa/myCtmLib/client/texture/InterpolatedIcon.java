@@ -1,0 +1,79 @@
+package com.github.wohaopa.myCtmLib.client.texture;
+
+import net.minecraft.client.renderer.texture.TextureUtil;
+import net.minecraft.client.resources.data.AnimationMetadataSection;
+
+import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorTextureAtlasSprite;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * Originally created by ganymedes01 for Et Futurum.
+ * Ported to NotFine and cleaned up by Roadhog360.
+ *
+ * @author ganymedes01
+ * @author Roadhog360
+ */
+@SideOnly(Side.CLIENT)
+public class InterpolatedIcon extends NewTextureAtlasSprite {
+
+    protected int[][] interpolatedFrameData;
+
+    public InterpolatedIcon(String name) {
+        this(name, 1, 1);
+    }
+
+    public InterpolatedIcon(String name, int gridWidth, int gridHeight) {
+        super(name, gridWidth, gridHeight);
+    }
+
+    @Override
+    public void updateAnimation() {
+        super.updateAnimation();
+        // Vanilla already uploaded the exact frame at a frame boundary.
+        if (tickCounter != 0) updateAnimationInterpolated();
+    }
+
+    private void updateAnimationInterpolated() throws IllegalArgumentException {
+        AnimationMetadataSection animationMetadata = ((AccessorTextureAtlasSprite) this).getAnimationMetadata();
+        if (animationMetadata == null) return;
+        double d0 = 1.0D - tickCounter / (double) animationMetadata.getFrameTimeSingle(frameCounter);
+        int i = animationMetadata.getFrameIndex(frameCounter);
+        int j = animationMetadata.getFrameCount() == 0 ? framesTextureData.size() : animationMetadata.getFrameCount();
+        int k = animationMetadata.getFrameIndex((frameCounter + 1) % j);
+
+        if (i >= 0 && i < framesTextureData.size() && i != k && k >= 0 && k < framesTextureData.size()) {
+            int[][] aint = framesTextureData.get(i);
+            int[][] aint1 = framesTextureData.get(k);
+            if (aint == null || aint1 == null) return;
+
+            if (interpolatedFrameData == null || interpolatedFrameData.length != aint.length)
+                interpolatedFrameData = new int[aint.length][];
+
+            for (int l = 0; l < aint.length; l++) {
+                if (aint[l] == null) {
+                    interpolatedFrameData[l] = null;
+                    continue;
+                }
+                if (interpolatedFrameData[l] == null || interpolatedFrameData[l].length != aint[l].length)
+                    interpolatedFrameData[l] = new int[aint[l].length];
+
+                if (l >= aint1.length || aint1[l] == null || aint1[l].length != aint[l].length) {
+                    System.arraycopy(aint[l], 0, interpolatedFrameData[l], 0, aint[l].length);
+                    continue;
+                }
+                for (int i1 = 0; i1 < aint[l].length; ++i1) {
+                    int j1 = aint[l][i1];
+                    int k1 = aint1[l][i1];
+                    int l1 = (int) (((j1 & 16711680) >> 16) * d0 + ((k1 & 16711680) >> 16) * (1.0D - d0));
+                    int i2 = (int) (((j1 & 65280) >> 8) * d0 + ((k1 & 65280) >> 8) * (1.0D - d0));
+                    int j2 = (int) ((j1 & 255) * d0 + (k1 & 255) * (1.0D - d0));
+                    interpolatedFrameData[l][i1] = j1 & -16777216 | l1 << 16 | i2 << 8 | j2;
+                }
+            }
+
+            TextureUtil.uploadTextureMipmap(interpolatedFrameData, width, height, originX, originY, false, false);
+        }
+    }
+}

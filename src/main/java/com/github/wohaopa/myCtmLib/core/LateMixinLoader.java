@@ -1,0 +1,28 @@
+package com.github.wohaopa.myCtmLib.core;
+
+import static com.github.wohaopa.myCtmLib.Tags.MODID;
+
+import java.util.List;
+import java.util.Set;
+
+import com.gtnewhorizon.gtnhmixins.ILateMixinLoader;
+import com.gtnewhorizon.gtnhmixins.LateMixin;
+import com.gtnewhorizon.gtnhmixins.builders.IMixins;
+
+@LateMixin
+public class LateMixinLoader implements ILateMixinLoader {
+
+    @Override
+    public String getMixinConfig() {
+        int v = Runtime.version()
+            .feature();
+        if (v >= 21) return "mixins." + MODID + ".late.j21.json";
+        if (v >= 17) return "mixins." + MODID + ".late.j17.json";
+        return "mixins." + MODID + ".late.json";
+    }
+
+    @Override
+    public List<String> getMixins(Set<String> loadedMods) {
+        return IMixins.getLateMixins(Mixins.class, loadedMods);
+    }
+}

@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/brewery",
+    "particle": "#sheet"
+  },
+  "elements": [
+    {
+      "name": "top",
+      "from": [6, 14, 6],
+      "to": [10, 15, 10],
+      "faces": {
+        "south": { "uv": [6.0, 2.0, 8.0, 2.5], "texture": "#sheet" },
+        "north": { "uv": [10.0, 2.0, 12.0, 2.5], "texture": "#sheet" },
+        "east": { "uv": [8.0, 2.0, 10.0, 2.5], "texture": "#sheet" },
+        "west": { "uv": [4.0, 2.0, 6.0, 2.5], "texture": "#sheet" },
+        "up": { "uv": [6.0, 0.0, 8.0, 2.0], "texture": "#sheet" },
+        "down": { "uv": [8.0, 2.0, 10.0, 0.0], "texture": "#sheet" }
+      }
+    },
+    {
+      "name": "pole",
+      "from": [7, 4, 7],
+      "to": [9, 14, 9],
+      "faces": {
+        "south": { "uv": [1.0, 1.0, 2.0, 6.0], "texture": "#sheet" },
+        "north": { "uv": [3.0, 1.0, 4.0, 6.0], "texture": "#sheet" },
+        "east": { "uv": [2.0, 1.0, 3.0, 6.0], "texture": "#sheet" },
+        "west": { "uv": [0.0, 1.0, 1.0, 6.0], "texture": "#sheet" },
+        "up": { "uv": [1.0, 0.0, 2.0, 1.0], "texture": "#sheet" },
+        "down": { "uv": [2.0, 1.0, 3.0, 0.0], "texture": "#sheet" }
+      }
+    },
+    {
+      "name": "bottom",
+      "from": [6, 3, 6],
+      "to": [10, 4, 10],
+      "faces": {
+        "south": { "uv": [6.0, 4.5, 8.0, 5.0], "texture": "#sheet" },
+        "north": { "uv": [10.0, 4.5, 12.0, 5.0], "texture": "#sheet" },
+        "east": { "uv": [8.0, 4.5, 10.0, 5.0], "texture": "#sheet" },
+        "west": { "uv": [4.0, 4.5, 6.0, 5.0], "texture": "#sheet" },
+        "up": { "uv": [6.0, 2.5, 8.0, 4.5], "texture": "#sheet" },
+        "down": { "uv": [8.0, 4.5, 10.0, 2.5], "texture": "#sheet" }
+      }
+    }
+  ]
+}

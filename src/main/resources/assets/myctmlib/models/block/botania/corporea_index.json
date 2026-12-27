@@ -1,0 +1,21 @@
+{
+  "textures": {
+    "sheet": "myctmlib:blocks/botania/corporea_index",
+    "particle": "#sheet"
+  },
+  "elements": [
+    {
+      "name": "ring",
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "south": { "uv": [2.0, 2.0, 4.0, 4.0], "texture": "#sheet" },
+        "north": { "uv": [6.0, 2.0, 8.0, 4.0], "texture": "#sheet" },
+        "east": { "uv": [4.0, 2.0, 6.0, 4.0], "texture": "#sheet" },
+        "west": { "uv": [0.0, 2.0, 2.0, 4.0], "texture": "#sheet" },
+        "up": { "uv": [2.0, 0.0, 4.0, 2.0], "texture": "#sheet" },
+        "down": { "uv": [4.0, 2.0, 6.0, 0.0], "texture": "#sheet" }
+      }
+    }
+  ]
+}
