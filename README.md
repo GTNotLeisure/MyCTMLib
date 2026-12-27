@@ -18,6 +18,7 @@ Edit `pack.mcmeta` at the root of an active resource pack using UTF-8. For an ex
       "repeater": true,
       "comparator": true
     },
+    "enableTorchModelAdjustment": true,
     "enableProjectRedJsonModels": true,
     "enableBeeJsonModels": true,
     "enableBeeGuiJsonModels": true,
@@ -163,7 +164,7 @@ These two skins are opt-in. The existing drone, princess, queen and larvae model
 }
 ```
 
-## Credit
+## Credit and models / textures License
 
 | Model and Texture Original Repositories | License |
 | --- | --- |
