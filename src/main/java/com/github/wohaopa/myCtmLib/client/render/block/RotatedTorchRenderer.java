@@ -79,8 +79,8 @@ public final class RotatedTorchRenderer {
         return true;
     }
 
-    private static void vertex(Tessellator tessellator, double x, double y, double z, double u, double v,
-        double pivotX, double pivotY, double pivotZ, double kx, double kz, double sin, double cos) {
+    private static void vertex(Tessellator tessellator, double x, double y, double z, double u, double v, double pivotX,
+        double pivotY, double pivotZ, double kx, double kz, double sin, double cos) {
         double dot = kx * x + kz * z;
         double rotatedX = x * cos + (-kz * y) * sin + kx * dot * (1.0D - cos);
         double rotatedY = y * cos + (kz * x - kx * z) * sin;

@@ -35,8 +35,8 @@ public abstract class MixinRenderBlocksTorch {
     }
 
     @Inject(method = "renderTorchAtAngle", at = @At("HEAD"), cancellable = true, require = 1)
-    private void myctmlib$renderRotatedTorch(Block block, double x, double y, double z, double a, double b, int metadata,
-        CallbackInfo ci) {
+    private void myctmlib$renderRotatedTorch(Block block, double x, double y, double z, double a, double b,
+        int metadata, CallbackInfo ci) {
         if (a == 0.0D && b == 0.0D) return;
         RenderBlocks renderer = (RenderBlocks) (Object) this;
         IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, metadata);
