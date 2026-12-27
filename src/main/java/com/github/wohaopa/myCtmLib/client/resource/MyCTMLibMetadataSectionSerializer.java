@@ -72,17 +72,10 @@ public class MyCTMLibMetadataSectionSerializer implements IMetadataSectionSerial
         }
 
         public Boolean getBooleanSetting(String key) {
-            if (!json.has(key) || !json.get(key)
-                .isJsonPrimitive()) {
-                return null;
-            }
-
-            if (!json.getAsJsonPrimitive(key)
-                .isBoolean()) {
-                return null;
-            }
-            return json.getAsJsonPrimitive(key)
-                .getAsBoolean();
+            JsonElement value = json.get(key);
+            if (value == null || !value.isJsonPrimitive()) return null;
+            var primitive = value.getAsJsonPrimitive();
+            return primitive.isBoolean() ? primitive.getAsBoolean() : null;
         }
     }
 }

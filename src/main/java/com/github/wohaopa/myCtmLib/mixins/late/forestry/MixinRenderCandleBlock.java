@@ -19,9 +19,8 @@ public abstract class MixinRenderCandleBlock {
         at = @At("HEAD"),
         cancellable = true,
         require = 1)
-    private static void myctmlib$renderRotatedCandle(IIcon icon, double x, double y, double z, double a, double b,
-        int color, CallbackInfo ci) {
-        if (a == 0.0D && b == 0.0D) return;
-        if (RotatedTorchRenderer.render(icon, x, y, z, a, b, color)) ci.cancel();
+    private static void myctmlib$renderRotatedCandle(IIcon icon, double x, double y, double z, double leanX,
+        double leanZ, int color, CallbackInfo ci) {
+        if (RotatedTorchRenderer.render(icon, x, y, z, leanX, leanZ, color)) ci.cancel();
     }
 }

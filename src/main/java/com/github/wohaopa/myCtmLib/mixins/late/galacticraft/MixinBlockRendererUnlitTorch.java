@@ -2,7 +2,6 @@ package com.github.wohaopa.myCtmLib.mixins.late.galacticraft;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.util.IIcon;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,11 +17,7 @@ public abstract class MixinBlockRendererUnlitTorch {
 
     @Inject(method = "renderTorchAtAngle", at = @At("HEAD"), cancellable = true, require = 1)
     private static void myctmlib$renderRotatedTorch(RenderBlocks renderer, Block block, double x, double y, double z,
-        double a, double b, CallbackInfo ci) {
-        if (a == 0.0D && b == 0.0D) return;
-        IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, 0);
-        if (renderer.hasOverrideBlockTexture()) icon = renderer.overrideBlockTexture;
-        if (icon == null) return;
-        if (RotatedTorchRenderer.render(icon, x, y, z, a, b)) ci.cancel();
+        double leanX, double leanZ, CallbackInfo ci) {
+        if (RotatedTorchRenderer.render(renderer, block, 0, x, y, z, leanX, leanZ)) ci.cancel();
     }
 }

@@ -1,10 +1,8 @@
 package com.github.wohaopa.myCtmLib.client.resource;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,7 +17,6 @@ import com.github.wohaopa.myCtmLib.MyCTMLib;
 import com.github.wohaopa.myCtmLib.client.resource.MyCTMLibMetadataSectionSerializer.MyCTMLibMetadataSection;
 import com.github.wohaopa.myCtmLib.mixins.early.minecraft.AccessorMinecraft;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 
 public class ResourcePackFeatureGroup implements IResourceManagerReloadListener {
 
@@ -42,22 +39,39 @@ public class ResourcePackFeatureGroup implements IResourceManagerReloadListener 
 
     @Override
     public void onResourceManagerReload(IResourceManager manager) {
+        reloadWithFlag(null);
+    }
+
+    boolean reloadWithFlag(String flagKey) {
+        Boolean flag = null;
         ResourcePackRepository repository = Minecraft.getMinecraft()
             .getResourcePackRepository();
         // The server pack wins over the selected packs, and later selected packs win over earlier ones.
-        List<IResourcePack> packs = new ArrayList<>();
-        packs.add(repository.func_148530_e());
         List<ResourcePackRepository.Entry> entries = repository.getRepositoryEntries();
-        for (int i = entries.size() - 1; i >= 0; i--) {
-            packs.add(
-                entries.get(i)
-                    .getResourcePack());
-        }
         Map<String, Boolean> settings = new HashMap<>();
-        for (IResourcePack pack : packs) {
-            JsonObject switches = read(pack);
+        for (int i = entries.size(); i >= 0; i--) {
+            // An explicit false also settles a switch. Missing keys still inherit from lower packs.
+            boolean complete = settings.size() == keys.size();
+            if (complete && (flagKey == null || flag != null)) break;
+            IResourcePack pack = i == entries.size() ? repository.func_148530_e()
+                : entries.get(i)
+                    .getResourcePack();
+            MyCTMLibMetadataSection section = read(pack);
+            if (section == null) continue;
+            if (flagKey != null && flag == null) flag = section.getBooleanSetting(flagKey);
+            if (complete) continue;
+            JsonElement switches = section.getJson()
+                .get(group);
             if (switches == null) continue;
-            for (Map.Entry<String, JsonElement> entry : switches.entrySet()) {
+            if (!switches.isJsonObject()) {
+                MyCTMLib.LOG.warn(
+                    "{} in resource pack {} must be an object of per-model switches; ignoring it",
+                    group,
+                    pack.getPackName());
+                continue;
+            }
+            for (Map.Entry<String, JsonElement> entry : switches.getAsJsonObject()
+                .entrySet()) {
                 String key = entry.getKey();
                 JsonElement value = entry.getValue();
                 if (!keys.contains(key)) {
@@ -72,29 +86,18 @@ public class ResourcePackFeatureGroup implements IResourceManagerReloadListener 
                 settings.putIfAbsent(key, value.getAsBoolean());
             }
         }
-        Set<String> result = new LinkedHashSet<>();
-        for (Map.Entry<String, Boolean> entry : settings.entrySet()) {
-            if (entry.getValue()) result.add(entry.getKey());
-        }
-        enabled = Set.copyOf(result);
-        MyCTMLib.LOG.info("Resource-pack feature group {}: {}", group, result);
+        settings.values()
+            .removeIf(Boolean.FALSE::equals);
+        enabled = Set.copyOf(settings.keySet());
+        MyCTMLib.LOG.info("Resource-pack feature group {}: {}", group, enabled);
+        return Boolean.TRUE.equals(flag);
     }
 
-    private JsonObject read(IResourcePack pack) {
+    private MyCTMLibMetadataSection read(IResourcePack pack) {
         if (pack == null) return null;
         try {
-            MyCTMLibMetadataSection section = (MyCTMLibMetadataSection) pack
+            return (MyCTMLibMetadataSection) pack
                 .getPackMetadata(((AccessorMinecraft) Minecraft.getMinecraft()).getMetadataSerializer(), "myctmlib");
-            if (section == null || !section.getJson()
-                .has(group)) return null;
-            JsonObject switches = section.getObjectSetting(group);
-            if (switches == null) {
-                MyCTMLib.LOG.warn(
-                    "{} in resource pack {} must be an object of per-model switches; ignoring it",
-                    group,
-                    pack.getPackName());
-            }
-            return switches;
         } catch (IOException | RuntimeException exception) {
             MyCTMLib.LOG.warn("Cannot read {} from resource pack {}", group, pack.getPackName(), exception);
             return null;

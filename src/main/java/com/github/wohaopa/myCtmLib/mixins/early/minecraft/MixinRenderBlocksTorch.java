@@ -2,7 +2,6 @@ package com.github.wohaopa.myCtmLib.mixins.early.minecraft;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,13 +34,9 @@ public abstract class MixinRenderBlocksTorch {
     }
 
     @Inject(method = "renderTorchAtAngle", at = @At("HEAD"), cancellable = true, require = 1)
-    private void myctmlib$renderRotatedTorch(Block block, double x, double y, double z, double a, double b,
+    private void myctmlib$renderRotatedTorch(Block block, double x, double y, double z, double leanX, double leanZ,
         int metadata, CallbackInfo ci) {
-        if (a == 0.0D && b == 0.0D) return;
         RenderBlocks renderer = (RenderBlocks) (Object) this;
-        IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, 0, metadata);
-        if (renderer.hasOverrideBlockTexture()) icon = renderer.overrideBlockTexture;
-        if (icon == null) return;
-        if (RotatedTorchRenderer.render(icon, x, y, z, a, b)) ci.cancel();
+        if (RotatedTorchRenderer.render(renderer, block, metadata, x, y, z, leanX, leanZ)) ci.cancel();
     }
 }
