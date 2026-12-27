@@ -33,6 +33,7 @@ public enum Mixins implements IMixins {
             "forestry.MixinForestryLedger",
             "forestry.MixinGuiAlyzer",
             "forestry.MixinGuiImprinter",
+            "forestry.MixinRenderCandleBlock",
             "forestry.AccessorTileForestry")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Forestry)),
@@ -124,7 +125,10 @@ public enum Mixins implements IMixins {
         .addRequiredMod(Mods.Automagy)),
 
     GALACTICRAFT(new MixinBuilder("Galacticraft client models")
-        .addClientMixins("galacticraft.MixinRenderTier1Rocket", "galacticraft.MixinItemRendererTier1Rocket")
+        .addClientMixins(
+            "galacticraft.MixinRenderTier1Rocket",
+            "galacticraft.MixinItemRendererTier1Rocket",
+            "galacticraft.MixinBlockRendererUnlitTorch")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.Galacticraft)),
 
