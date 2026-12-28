@@ -590,8 +590,8 @@ public class CtmIconManager {
         boolean down = connections[CONNECT_DOWN];
         boolean left = connections[CONNECT_LEFT];
 
-        boolean reverseBottom = direction == ForgeDirection.DOWN
-            && (faceTileOffsets == null || !bottomFaceIsFlipped(direction.ordinal()));
+        // Only the bottom UV orientation changes which neighbour is on the left, regardless of the sheet used.
+        boolean reverseBottom = direction == ForgeDirection.DOWN && !bottomFaceIsFlipped(direction.ordinal());
         int[] slots = reverseBottom ? BOTTOM_CONNECT_SLOTS : FACE_CONNECT_SLOTS;
         int neighborBits = 0;
         for (int bit = 0; bit < slots.length; bit++) {
