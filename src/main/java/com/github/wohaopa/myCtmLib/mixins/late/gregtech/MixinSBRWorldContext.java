@@ -51,26 +51,26 @@ public abstract class MixinSBRWorldContext {
 
     @Unique
     private void myctmlib$renderLayers(ITexture[] textures, Operation<Void> original, ForgeDirection direction) {
-        ISBRWorldContext context = (ISBRWorldContext) this;
-        // Every layer of the stack has to agree on one tessellation, so this is decided before any layer is drawn.
-        boolean split = myctmlib$plansQuadrantSplit(context, textures, direction);
-        try (LayeredFaceRender ignored = LayeredFaceRender
-            .begin(context.getRenderBlocks(), direction, context.getX(), context.getY(), context.getZ(), split)) {
+        try (LayeredFaceRender ignored = myctmlib$beginCtmFace((ISBRWorldContext) this, textures, direction)) {
             original.call((Object) textures);
         }
     }
 
     @Unique
-    private boolean myctmlib$plansQuadrantSplit(ISBRWorldContext context, ITexture[] textures,
+    private LayeredFaceRender myctmlib$beginCtmFace(ISBRWorldContext context, ITexture[] textures,
         ForgeDirection direction) {
-        if (textures == null) {
-            return false;
-        }
+        if (textures == null || context.getRenderBlocks()
+            .hasOverrideBlockTexture()) return null;
+        // All layers on a CTM face must share both its perimeter and its tessellation.
+        boolean connected = false;
+        boolean split = false;
         for (ITexture texture : textures) {
             if (texture == null || !texture.isValidTexture()) {
                 continue;
             }
             IIcon icon = GTNHIntegrationHelper.resolveTextureIcon(texture, direction);
+            if (Textures.findConnectionManager(icon) == null) continue;
+            connected = true;
             if (Textures.facePlansQuadrantSplit(
                 context.getBlockAccess(),
                 context.getX(),
@@ -78,9 +78,13 @@ public abstract class MixinSBRWorldContext {
                 context.getZ(),
                 icon,
                 direction)) {
-                return true;
+                split = true;
+                break;
             }
         }
-        return false;
+        return connected
+            ? LayeredFaceRender
+                .begin(context.getRenderBlocks(), direction, context.getX(), context.getY(), context.getZ(), split)
+            : null;
     }
 }

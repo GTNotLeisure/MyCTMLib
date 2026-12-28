@@ -50,6 +50,11 @@ public class LayeredFaceRender implements AutoCloseable {
         return scope.splitIntoQuadrants && scope.matches(renderer, direction, x, y, z);
     }
 
+    public static boolean isActive(RenderBlocks renderer, ForgeDirection direction, double x, double y, double z) {
+        return scopes.get()
+            .matches(renderer, direction, x, y, z);
+    }
+
     private boolean matches(RenderBlocks renderer, ForgeDirection direction, double x, double y, double z) {
         return this.renderer == renderer && this.direction == direction && this.x == x && this.y == y && this.z == z;
     }
