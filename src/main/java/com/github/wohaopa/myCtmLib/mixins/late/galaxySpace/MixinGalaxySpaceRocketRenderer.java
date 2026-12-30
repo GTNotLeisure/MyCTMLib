@@ -19,7 +19,7 @@ import galaxyspace.core.render.item.ItemRendererRocket;
 @Mixin(value = { RenderRocket.class, ItemRendererRocket.class }, remap = false)
 public abstract class MixinGalaxySpaceRocketRenderer implements IRocketModelBinding {
 
-    @Shadow
+    @Shadow(remap = false)
     @Final
     @Mutable
     private IModelCustom model;
