@@ -45,6 +45,14 @@ public enum Mixins implements IMixins {
             .addRequiredMod(Mods.MagicBees)
             .addRequiredMod(Mods.Forestry)),
 
+    ASPECT_RECIPE_INDEX(
+        new MixinBuilder("Magic Bees research icons in NEI").addClientMixins("aspectrecipeindex.MixinResearchInfo")
+            .setPhase(Phase.LATE)
+            .addRequiredMod(Mods.AspectRecipeIndex)
+            .addRequiredMod(Mods.Thaumcraft)
+            .addRequiredMod(Mods.MagicBees)
+            .addRequiredMod(Mods.Forestry)),
+
     BINNIE_FORESTRY(new MixinBuilder("Binnie field kit bee background").addClientMixins("binnie.MixinControlChromosome")
         .setPhase(Phase.LATE)
         .addRequiredMod(Mods.BinnieCore)

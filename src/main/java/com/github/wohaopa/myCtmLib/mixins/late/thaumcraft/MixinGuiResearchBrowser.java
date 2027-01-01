@@ -25,8 +25,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public abstract class MixinGuiResearchBrowser {
 
     @Unique
-    private static final ResourceLocation myctmlib$infusion = new ResourceLocation(
-        "magicbees:textures/items/beeInfusion.png");
+    private static final ResourceLocation myctmlib$infusion = BeeGuiTexture.BEE_INFUSION.getLocation();
     @Unique
     private final Item myctmlib$resources = GameRegistry.findItem("MagicBees", "miscResources");
     @Unique

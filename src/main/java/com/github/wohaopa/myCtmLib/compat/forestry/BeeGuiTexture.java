@@ -17,6 +17,7 @@ import com.github.wohaopa.myCtmLib.client.resource.BeeJsonModelPackState;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import lombok.Getter;
 
 @SideOnly(Side.CLIENT)
 public enum BeeGuiTexture {
@@ -41,6 +42,7 @@ public enum BeeGuiTexture {
         }
     }
 
+    @Getter
     private final ResourceLocation location;
     private final String icon;
     private BeeGuiLayout layout = BeeGuiLayout.DEFAULT;

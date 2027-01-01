@@ -17,6 +17,7 @@ public enum Mods implements IMod, ITargetMod {
     Forestry("Forestry"),
     MagicBees("MagicBees"),
     Thaumcraft("Thaumcraft"),
+    AspectRecipeIndex("aspectrecipeindex"),
     BuildCraftCompat("BuildCraft|Compat"),
     LogisticsPipes("LogisticsPipes"),
     Gendustry("gendustry"),
